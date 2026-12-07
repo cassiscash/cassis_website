@@ -1,18 +1,113 @@
 +++
 title = "Quickstart"
-description = "Send your first interlayer payment with Cassis in a few steps."
+description = "Get a wallet, grab some test sats and pay your first merchant across layers."
 weight = 1
 +++
 
-> **Experimental software.** Cassis is early-stage and under active
-> development. Only deposit money you are comfortable losing, for now.
+> **Test money only, for now.** Everything on this page runs on bitcoin test
+> networks (Mutinynet and Liquid testnet): the sats are free and worth
+> nothing. Cassis is experimental software under active development.
 
-This guide uses **mutinynet**, a bitcoin test network with 30-second
-blocks and a [faucet](https://faucet.mutinynet.com), so nothing here
-costs real money. Swap the network ids for their mainnet ones (see
-[layers](@/docs/layers.md)) once you are comfortable.
+The quickest way to see Cassis at work is to pick a wallet that speaks it,
+fill it from a faucet and spend those sats in the
+[demo stores](https://demo-stores.cassis.cash/). The stores and the wallets
+live on different layers; Cassis routes each payment between them.
 
-## 1. Install cassis-wallet
+## 1. Get a wallet
+
+There are two, on two different layers. Pick either one, or both, to pay
+one from the other.
+
+- **Arkade, in the browser**:
+  [arkade.mutinynet.cassis.cash](https://arkade.mutinynet.cassis.cash) is an
+  [Arkade](https://arkadeos.com) web wallet on Mutinynet with Cassis built
+  in. There is nothing to install: open it and you are in.
+- **Crème, on desktop and Android**: [Crème](https://github.com/andunieee/creme)
+  is a [Liquid](https://liquid.net) wallet whose main way to pay is Cassis.
+  Get the **testnet** build from its
+  [latest release](https://github.com/andunieee/creme/releases/latest)
+  (the files with `testnet` in their name: `.deb`, `.rpm`, `.AppImage`,
+  `.tar.gz` or the Android `.apk`; the Crème
+  [README](https://github.com/andunieee/creme#install) has one-line installs).
+  It lives beside the mainnet build with its own data and recovery phrase, so
+  the two never mix.
+
+<div class="shots">
+  <figure><img src="/quickstart/arkade-home.webp" alt="The Arkade wallet home screen, with Receive, Send, Contacts and Scan buttons and two demo stores below" loading="lazy"><figcaption>Arkade, with two demo stores to try</figcaption></figure>
+  <figure><img src="/quickstart/creme-wallet.webp" alt="The Crème wallet screen on mobile, showing balance and recent payments" loading="lazy"><figcaption>Crème, the wallet screen</figcaption></figure>
+</div>
+
+## 2. Get some test sats
+
+Each wallet fills from its own network's faucet:
+
+- **Arkade (Mutinynet)**: tap **Receive**, copy the `tb1…` address and paste
+  it into the [Mutinynet faucet](https://faucet.mutinynet.com). Mutinynet
+  mines a block every 30 seconds, so the sats show up in the balance within
+  a minute or so.
+- **Crème (Liquid testnet)**: open **Receive**, choose **Liquid address**,
+  copy it and paste it into the
+  [Liquid testnet faucet](https://liquidtestnet.com/faucet).
+
+The demo stores also have a **Faucet** of their own, paid out over Cassis
+to whichever layer your wallet is on: up to 500 sats a request and 2,000
+per wallet a day.
+
+<div class="shots">
+  <figure><img src="/quickstart/arkade-faucet.webp" alt="The demo Faucet store open inside the Arkade wallet, with a field for up to 500 sats and a Request button" loading="lazy"><figcaption>The demo Faucet, opened in the Arkade wallet</figcaption></figure>
+</div>
+
+## 3. Shop at the demo stores
+
+[demo-stores.cassis.cash](https://demo-stores.cassis.cash/) lists a few
+toy merchants that take Cassis payments through the
+[Cassis Order Protocol](@/docs/cop.md): a chat room at 1 sat a message, a
+pixel wall, a pizzeria that bills by the ingredient, a casino and more.
+Each has a `cop://` address and a QR code.
+
+<div class="shots shots-wide">
+  <figure><img src="/quickstart/demo-stores.webp" alt="The demo stores page listing Chat, Faucet, Pizzeria and Compute, each with Open and QR code links and a cop:// address" loading="lazy"><figcaption>The demo stores</figcaption></figure>
+</div>
+
+To open a store:
+
+- **On the same device as your wallet**, click **Open**: the `cop://` link
+  opens in Crème if it is installed. For the Arkade web wallet, copy the
+  `cop://` address and paste it into **Send**.
+- **From your phone**, click **QR code** on the computer and scan it with
+  the wallet's **Scan** button.
+- **In the Arkade wallet**, two of the stores are also right on the home
+  screen.
+
+<div class="shots shots-wide">
+  <figure><img src="/quickstart/demo-store-qr.webp" alt="The Pizzeria page on the demo stores site, with a QR code and its cop:// address" loading="lazy"><figcaption>A store's QR code, ready to scan</figcaption></figure>
+</div>
+
+The store's page then opens inside your wallet, drawn with the wallet's own
+widgets. Build your order there; when the store asks for payment, the
+wallet shows its own payment screen with the amount, and once you confirm
+it finds a route from your layer to the store's and pays. When a store
+gives money back (a refund, the casino's winnings, the faucet) the wallet
+makes the invoice for it on its own.
+
+<div class="shots">
+  <figure><img src="/quickstart/arkade-order.webp" alt="The Pizzeria order page inside the Arkade wallet, with pickers for base and ingredients" loading="lazy"><figcaption>The Pizzeria in the Arkade wallet</figcaption></figure>
+  <figure><img src="/quickstart/creme-order.webp" alt="A pizza order page streamed by a merchant inside Crème on mobile" loading="lazy"><figcaption>The same in Crème</figcaption></figure>
+</div>
+
+With both wallets, you can also pay one from the other: make a **Cassis
+link** on Crème's **Receive** screen (or the Arkade wallet's *Other
+formats*) and scan it from the other wallet.
+
+## From the command line
+
+The rest of this page does the same with **cassis-wallet**, the reference
+command-line wallet, and shows how to run a router of your own. It also
+uses Mutinynet and its [faucet](https://faucet.mutinynet.com); swap the
+network ids for their mainnet ones (see [layers](@/docs/layers.md)) once
+you are comfortable.
+
+### 1. Install cassis-wallet
 
 The reference wallet is **cassis-wallet**:
 
@@ -26,7 +121,7 @@ You will need **two instances**, each on a different network &mdash; one to pay
 and one to receive. They can run on the same machine with different node
 directories (`--home`).
 
-## 2. Enable a network on each instance
+### 2. Enable a network on each instance
 
 This example pays from the public mutinynet _Arkade_ operator to the
 mutinynet _Cashu_ mint (see [layers](@/docs/layers.md) for every network
@@ -37,7 +132,7 @@ $ cassis-wallet --home ~/.cassis-sender enable arkade::mutinynet
 $ cassis-wallet --home ~/.cassis-receiver enable cashu::cashu.mutinynet.com
 ```
 
-## 3. Deposit into the sender wallet
+### 3. Deposit into the sender wallet
 
 Get a boarding address, send it some sats from the
 [faucet](https://faucet.mutinynet.com) and, once it confirms, onboard it
@@ -52,7 +147,7 @@ $ cassis-wallet --home ~/.cassis-sender arkade --network arkade::mutinynet balan
 Arkade coins expire with their batch: if the balance reads 0 some hours
 later, run `onboard` again to move them into a new one.
 
-## 4. Check there is a route
+### 4. Check there is a route
 
 Routers announce themselves on Nostr (see [path finding](@/docs/path-finding.md)).
 Because this guide uses test money, tell the wallet to use the test relays
@@ -70,7 +165,7 @@ A payment only works if some router bridges your networks, directly or
 through other routers. If there is none, the command says so. You can then
 [run a router](#run-a-router) yourself, or pick networks that are connected.
 
-## 5. Create an invoice on the receiver wallet
+### 5. Create an invoice on the receiver wallet
 
 On the receiving instance, ask for a payment:
 
@@ -86,7 +181,7 @@ carrying only the hash `H = sha256(R)`. `receive` keeps the node running
 until the invoice is paid, so it can claim the payment; with `--gateway` it
 returns at once and you claim later with `redeem`.
 
-## 6. Pay the invoice on the sender wallet
+### 6. Pay the invoice on the sender wallet
 
 Hand the invoice to the sender and pay:
 

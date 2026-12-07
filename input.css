@@ -132,6 +132,34 @@
       padding: 0.1em 0.35em;
     }
 
+    .shots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin: 1.6rem 0;
+
+      figure {
+        flex: 0 1 240px;
+        margin: 0;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        border: 3px solid var(--color-ink);
+        box-shadow: 5px 5px 0 var(--color-ink);
+      }
+
+      figcaption {
+        margin-top: 0.7rem;
+        font-family: var(--font-fira);
+        font-size: 0.72rem;
+        color: var(--color-ink2);
+      }
+    }
+
+    .shots-wide figure { flex-basis: 560px; }
+
     pre {
       border: 3px solid var(--color-ink);
       background: var(--color-dark);
