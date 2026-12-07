@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" type="image/png" href="https://cassis.cash/logo.png" /><meta name="description" content="Send your first interlayer payment with Cassis in a few steps." />
+    <link rel="icon" type="image/png" href="https://cassis.cash/logo.png" /><meta name="description" content="Get a wallet, grab some test sats and pay your first merchant across layers." />
     <meta property="og:site_name" content="Cassis" />
     <meta property="og:title" content="Quickstart | Cassis" />
-    <meta property="og:description" content="Send your first interlayer payment with Cassis in a few steps." />
+    <meta property="og:description" content="Get a wallet, grab some test sats and pay your first merchant across layers." />
     <meta property="og:url" content="https://cassis.cash/docs/quickstart/" />
     <meta property="og:image" content="https://cassis.cash/logo.png" />
     <meta property="og:type" content="website" />
@@ -187,18 +187,105 @@
       <div class="min-w-0">
         <div class="mb-10 border-[3px] border-ink bg-cream px-7 py-6 shadow-m">
           <h1 class="m-0 font-outfit text-[clamp(1.9rem,3.5vw,2.8rem)] leading-none font-black tracking-[-0.03em] uppercase">Quickstart</h1>
-          <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">Send your first interlayer payment with Cassis in a few steps.</p>
+          <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">Get a wallet, grab some test sats and pay your first merchant across layers.</p>
         </div>
         <div class="prose">
           <blockquote>
-<p><strong>Experimental software.</strong> Cassis is early-stage and under active
-development. Only deposit money you are comfortable losing, for now.</p>
+<p><strong>Test money only, for now.</strong> Everything on this page runs on bitcoin test
+networks (Mutinynet and Liquid testnet): the sats are free and worth
+nothing. Cassis is experimental software under active development.</p>
 </blockquote>
-<p>This guide uses <strong>mutinynet</strong>, a bitcoin test network with 30-second
-blocks and a <a rel="external" href="https://faucet.mutinynet.com">faucet</a>, so nothing here
-costs real money. Swap the network ids for their mainnet ones (see
-<a href="https://cassis.cash/docs/layers/">layers</a>) once you are comfortable.</p>
-<h2 id="1-install-cassis-wallet">1. Install cassis-wallet</h2>
+<p>The quickest way to see Cassis at work is to pick a wallet that speaks it,
+fill it from a faucet and spend those sats in the
+<a rel="external" href="https://demo-stores.cassis.cash/">demo stores</a>. The stores and the wallets
+live on different layers; Cassis routes each payment between them.</p>
+<h2 id="1-get-a-wallet">1. Get a wallet</h2>
+<p>There are two, on two different layers. Pick either one, or both, to pay
+one from the other.</p>
+<h3 id="arkade-in-the-browser">Arkade, in the browser</h3>
+<p><a rel="external" href="https://arkade.mutinynet.cassis.cash">arkade.mutinynet.cassis.cash</a> is an
+<a rel="external" href="https://arkadeos.com">Arkade</a> web wallet on Mutinynet with Cassis built
+in. There is nothing to install: open it, tap <strong>Create wallet</strong> and you land
+on the home screen. The wallet lives in that browser: save its recovery
+phrase from <strong>Settings → Backup</strong> if you want to get back to it from
+anywhere else.</p>
+<div class="shots">
+  <figure><img src="/quickstart/arkade-home.webp" alt="The Arkade wallet home screen, with Receive, Send, Contacts and Scan buttons and two demo stores below" loading="lazy"><figcaption>Home, with two demo stores to try</figcaption></figure>
+  <figure><img src="/quickstart/arkade-receive.webp" alt="The Arkade wallet receive screen showing a QR code and a bitcoin address" loading="lazy"><figcaption>Receive: an address for the faucet</figcaption></figure>
+</div>
+<h3 id="creme-on-desktop-and-android">Crème, on desktop and Android</h3>
+<p><a rel="external" href="https://github.com/andunieee/creme">Crème</a> is a
+<a rel="external" href="https://liquid.net">Liquid</a> wallet whose main way to pay is Cassis. Get
+the <strong>testnet</strong> build from its
+<a rel="external" href="https://github.com/andunieee/creme/releases/latest">latest release</a>
+(the files with <code>testnet</code> in their name: <code>.deb</code>, <code>.rpm</code>, <code>.AppImage</code>,
+<code>.tar.gz</code> or the Android <code>.apk</code>; the Crème
+<a rel="external" href="https://github.com/andunieee/creme#install">README</a> has one-line installs).
+It lives beside the mainnet build with its own data and recovery phrase, so
+the two never mix.</p>
+<div class="shots">
+  <figure><img src="/quickstart/creme-wallet.webp" alt="The Crème wallet screen on mobile, showing balance and recent payments" loading="lazy"><figcaption>The wallet screen</figcaption></figure>
+  <figure><img src="/quickstart/creme-receive.webp" alt="The Crème receive screen making a Cassis link on the keypad" loading="lazy"><figcaption>Receive: Cassis link or Liquid address</figcaption></figure>
+</div>
+<h2 id="2-get-some-test-sats">2. Get some test sats</h2>
+<p>Each wallet fills from its own network's faucet:</p>
+<ul>
+<li><strong>Arkade (Mutinynet)</strong>: tap <strong>Receive</strong>, copy the <code>tb1…</code> address and paste
+it into the <a rel="external" href="https://faucet.mutinynet.com">Mutinynet faucet</a>. Mutinynet
+mines a block every 30 seconds, so the sats show up in the balance within
+a minute or so.</li>
+<li><strong>Crème (Liquid testnet)</strong>: open <strong>Receive</strong>, choose <strong>Liquid address</strong>,
+copy it and paste it into the
+<a rel="external" href="https://liquidtestnet.com/faucet">Liquid testnet faucet</a>.</li>
+</ul>
+<p>The demo stores also have a <strong>Faucet</strong> of their own, paid out over Cassis
+to whichever layer your wallet is on: up to 500 sats a request and 2,000
+per wallet a day.</p>
+<div class="shots">
+  <figure><img src="/quickstart/arkade-faucet.webp" alt="The demo Faucet store open inside the Arkade wallet, with a field for up to 500 sats and a Request button" loading="lazy"><figcaption>The demo Faucet, opened in the Arkade wallet</figcaption></figure>
+</div>
+<h2 id="3-shop-at-the-demo-stores">3. Shop at the demo stores</h2>
+<p><a rel="external" href="https://demo-stores.cassis.cash/">demo-stores.cassis.cash</a> lists a few
+toy merchants that take Cassis payments through the
+<a href="https://cassis.cash/docs/cop/">Cassis Order Protocol</a>: a chat room at 1 sat a message, a
+pixel wall, a pizzeria that bills by the ingredient, a casino and more.
+Each has a <code>cop://</code> address and a QR code.</p>
+<div class="shots shots-wide">
+  <figure><img src="/quickstart/demo-stores.webp" alt="The demo stores page listing Chat, Faucet, Pizzeria and Compute, each with Open and QR code links and a cop:// address" loading="lazy"><figcaption>The demo stores</figcaption></figure>
+</div>
+<p>To open a store:</p>
+<ul>
+<li><strong>On the same device as your wallet</strong>, click <strong>Open</strong>: the <code>cop://</code> link
+opens in Crème if it is installed. For the Arkade web wallet, copy the
+<code>cop://</code> address and paste it into <strong>Send</strong>.</li>
+<li><strong>From your phone</strong>, click <strong>QR code</strong> on the computer and scan it with
+the wallet's <strong>Scan</strong> button.</li>
+<li><strong>In the Arkade wallet</strong>, two of the stores are also right on the home
+screen.</li>
+</ul>
+<div class="shots shots-wide">
+  <figure><img src="/quickstart/demo-store-qr.webp" alt="The Pizzeria page on the demo stores site, with a QR code and its cop:// address" loading="lazy"><figcaption>A store's QR code, ready to scan</figcaption></figure>
+</div>
+<p>The store's page then opens inside your wallet, drawn with the wallet's own
+widgets. Build your order there; when the store asks for payment, the
+wallet shows its own payment screen with the amount, and once you confirm
+it finds a route from your layer to the store's and pays. When a store
+gives money back (a refund, the casino's winnings, the faucet) the wallet
+makes the invoice for it on its own.</p>
+<div class="shots">
+  <figure><img src="/quickstart/arkade-order.webp" alt="The Pizzeria order page inside the Arkade wallet, with pickers for base and ingredients" loading="lazy"><figcaption>The Pizzeria in the Arkade wallet</figcaption></figure>
+  <figure><img src="/quickstart/creme-order.webp" alt="A pizza order page streamed by a merchant inside Crème on mobile" loading="lazy"><figcaption>The same in Crème</figcaption></figure>
+</div>
+<p>With both wallets, you can also pay one from the other: make a <strong>Cassis
+link</strong> on Crème's <strong>Receive</strong> screen (or the Arkade wallet's <em>Other
+formats</em>) and scan it from the other wallet.</p>
+<h2 id="from-the-command-line">From the command line</h2>
+<p>The rest of this page does the same with <strong>cassis-wallet</strong>, the reference
+command-line wallet, and shows how to run a router of your own. It also
+uses Mutinynet and its <a rel="external" href="https://faucet.mutinynet.com">faucet</a>; swap the
+network ids for their mainnet ones (see <a href="https://cassis.cash/docs/layers/">layers</a>) once
+you are comfortable.</p>
+<h3 id="1-install-cassis-wallet">1. Install cassis-wallet</h3>
 <p>The reference wallet is <strong>cassis-wallet</strong>:</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ git clone https://github.com/cassiscash/cassis</span></span>
 <span class="giallo-l"><span>$ cd cassis</span></span>
@@ -206,12 +293,12 @@ costs real money. Swap the network ids for their mainnet ones (see
 <p>You will need <strong>two instances</strong>, each on a different network — one to pay
 and one to receive. They can run on the same machine with different node
 directories (<code>--home</code>).</p>
-<h2 id="2-enable-a-network-on-each-instance">2. Enable a network on each instance</h2>
+<h3 id="2-enable-a-network-on-each-instance">2. Enable a network on each instance</h3>
 <p>This example pays from the public mutinynet <em>Arkade</em> operator to the
 mutinynet <em>Cashu</em> mint (see <a href="https://cassis.cash/docs/layers/">layers</a> for every network
 id):</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-sender enable arkade::mutinynet</span></span>
-<span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-receiver enable cashu::cashu.mutinynet.com</span></span></code></pre><h2 id="3-deposit-into-the-sender-wallet">3. Deposit into the sender wallet</h2>
+<span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-receiver enable cashu::cashu.mutinynet.com</span></span></code></pre><h3 id="3-deposit-into-the-sender-wallet">3. Deposit into the sender wallet</h3>
 <p>Get a boarding address, send it some sats from the
 <a rel="external" href="https://faucet.mutinynet.com">faucet</a> and, once it confirms, onboard it
 into spendable funds:</p>
@@ -220,7 +307,7 @@ into spendable funds:</p>
 <span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-sender arkade --network arkade::mutinynet balance</span></span></code></pre>
 <p>Arkade coins expire with their batch: if the balance reads 0 some hours
 later, run <code>onboard</code> again to move them into a new one.</p>
-<h2 id="4-check-there-is-a-route">4. Check there is a route</h2>
+<h3 id="4-check-there-is-a-route">4. Check there is a route</h3>
 <p>Routers announce themselves on Nostr (see <a href="https://cassis.cash/docs/path-finding/">path finding</a>).
 Because this guide uses test money, tell the wallet to use the test relays
 (with <code>--test-relays</code>). Make sure at least one route connects your two
@@ -232,7 +319,7 @@ networks:</p>
 <p>A payment only works if some router bridges your networks, directly or
 through other routers. If there is none, the command says so. You can then
 <a href="https://cassis.cash/docs/quickstart/#run-a-router">run a router</a> yourself, or pick networks that are connected.</p>
-<h2 id="5-create-an-invoice-on-the-receiver-wallet">5. Create an invoice on the receiver wallet</h2>
+<h3 id="5-create-an-invoice-on-the-receiver-wallet">5. Create an invoice on the receiver wallet</h3>
 <p>On the receiving instance, ask for a payment:</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-receiver receive \</span></span>
 <span class="giallo-l"><span>    --amount-msat 21300000 \</span></span>
@@ -242,7 +329,7 @@ through other routers. If there is none, the command says so. You can then
 carrying only the hash <code>H = sha256(R)</code>. <code>receive</code> keeps the node running
 until the invoice is paid, so it can claim the payment; with <code>--gateway</code> it
 returns at once and you claim later with <code>redeem</code>.</p>
-<h2 id="6-pay-the-invoice-on-the-sender-wallet">6. Pay the invoice on the sender wallet</h2>
+<h3 id="6-pay-the-invoice-on-the-sender-wallet">6. Pay the invoice on the sender wallet</h3>
 <p>Hand the invoice to the sender and pay:</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-sender --test-relays pay \</span></span>
 <span class="giallo-l"><span>    --invoice &#39;{&quot;...&quot;: &quot;...&quot;}&#39; \</span></span>
