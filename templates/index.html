@@ -196,10 +196,11 @@
           <div class="flex flex-wrap gap-1.5" data-route-unused>
             <div class="border-2 border-ink px-2.5 py-1 font-bold text-ink" style="background: var(--color-lightning);">lightning</div>
             <div class="border-2 border-ink px-2.5 py-1 font-bold text-ink" style="background: var(--color-liquid);">liquid</div>
+            <div class="border-2 border-ink px-2.5 py-1 font-bold text-ink" style="background: var(--color-citrea);">citrea</div>
+            <div class="border-2 border-ink px-2.5 py-1 font-bold text-ink" style="background: var(--color-licash);">licash</div>
+            <div class="border-2 border-ink px-2.5 py-1 font-bold text-white" style="background: var(--color-bark);">bark</div>
           </div>
           <span class="ml-1.5">Planned:</span>
-          <div class="border-2 border-dashed border-ink bg-gray-200 px-2.5 py-1 font-bold text-ink2/70">bark</div>
-          <div class="border-2 border-dashed border-ink bg-gray-200 px-2.5 py-1 font-bold text-ink2/70">citrea</div>
           <div class="border-2 border-dashed border-ink bg-gray-200 px-2.5 py-1 font-bold text-ink2/70">spark</div>
         </div>
       </div>
@@ -240,6 +241,18 @@
             color: "var(--color-lightning)",
             badgeText: "text-ink",
             icon: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>`,
+          },
+          citrea: {
+            color: "var(--color-citrea)",
+            badgeText: "text-ink",
+          },
+          licash: {
+            color: "var(--color-licash)",
+            badgeText: "text-ink",
+          },
+          bark: {
+            color: "var(--color-bark)",
+            badgeText: "text-white",
           },
         };
 
@@ -453,7 +466,7 @@
       </div>
       <h2 class="m-0 max-w-[680px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Let a hundred Bitcoin layers bloom</h2>
       <p class="mt-6 max-w-[600px] text-base leading-[1.75] text-ink2">
-        Bitcoin has many layers today &mdash; Lightning, Liquid, Cashu, Fedimint, Arkade, Rootstock &mdash; and new ones keep arriving. Each layer has its own tradeoffs, benefits and advantages, and it is of immense benefit to Bitcoin when people can simply pick the layer they prefer.
+        Bitcoin has many layers today &mdash; Lightning, Liquid, Cashu, Fedimint, Arkade, Rootstock, Citrea, Licash, Bark &mdash; and new ones keep arriving. Each layer has its own tradeoffs, benefits and advantages, and it is of immense benefit to Bitcoin when people can simply pick the layer they prefer.
       </p>
       <p class="mt-5 max-w-[600px] text-base leading-[1.75] text-ink2">
         Until now, every new layer faced the tall order of bootstrapping its own intra-layer payment ecosystem from scratch. By making inter-layer payments seamless, Cassis encourages the creation of new layers with novel tradeoffs that wouldn&rsquo;t have been worth investing in before &mdash; such as new Cashu mint designs, protocols that aren&rsquo;t fully trustless but beat costly trustless setups or fragile custodial wallets, or new experiments in privacy that rethink custodianship.
@@ -519,7 +532,7 @@
             <h3 class="m-0 font-outfit text-[1.45rem] leading-[1.05] font-black tracking-[-0.03em] uppercase">Noncustodial offline receiving</h3>
           </div>
           <p class="mt-5 text-[0.92rem] leading-[1.7] text-ink2">
-            Layers like <strong class="text-ink">Cashu, Arkade, Fedimint, Rootstock and Liquid</strong> support asynchronous HTLC creation &mdash; locking funds to a recipient without requiring them to be online at that moment.
+            Layers like <strong class="text-ink">Cashu, Arkade, Fedimint, Rootstock, Liquid, Citrea, Licash and Bark</strong> support asynchronous HTLC creation &mdash; locking funds to a recipient without requiring them to be online at that moment.
           </p>
           <p class="mt-4 text-[0.92rem] leading-[1.7] text-ink2">
             With a few adjustments, a payee can stay <strong class="text-ink">completely offline</strong> while a gateway receives any number of payments on their behalf <strong class="text-ink">noncustodially</strong>. Merchants and online creators can accept payments 24/7 without keeping a hot signing wallet exposed on a server.
@@ -571,7 +584,10 @@
       <a href="{{ get_url(path='@/docs/layers.md#liquid') }}" class="font-semibold text-ink underline decoration-liquid decoration-2 underline-offset-[3px] hover:text-liquid">Liquid</a>,
       <a href="{{ get_url(path='@/docs/layers.md#fedimint') }}" class="font-semibold text-ink underline decoration-fedimint decoration-2 underline-offset-[3px] hover:text-fedimint">Fedimint</a>,
       <a href="{{ get_url(path='@/docs/layers.md#rootstock') }}" class="font-semibold text-ink underline decoration-rootstock decoration-2 underline-offset-[3px] hover:text-rootstock">Rootstock</a>,
-      <a href="{{ get_url(path='@/docs/layers.md#cashu') }}" class="font-semibold text-ink underline decoration-cashu decoration-2 underline-offset-[3px] hover:text-cashu">Cashu</a> and
+      <a href="{{ get_url(path='@/docs/layers.md#citrea') }}" class="font-semibold text-ink underline decoration-citrea decoration-2 underline-offset-[3px] hover:text-citrea">Citrea</a>,
+      <a href="{{ get_url(path='@/docs/layers.md#licash') }}" class="font-semibold text-ink underline decoration-licash decoration-2 underline-offset-[3px] hover:text-licash">Licash</a>,
+      <a href="{{ get_url(path='@/docs/layers.md#cashu') }}" class="font-semibold text-ink underline decoration-cashu decoration-2 underline-offset-[3px] hover:text-cashu">Cashu</a>,
+      <a href="{{ get_url(path='@/docs/layers.md#bark') }}" class="font-semibold text-ink underline decoration-bark decoration-2 underline-offset-[3px] hover:text-bark">Bark</a> and
       <a href="{{ get_url(path='@/docs/layers.md#lightning') }}" class="font-semibold text-ink underline decoration-lightning decoration-2 underline-offset-[3px] hover:text-ink">Lightning</a>,
       and new layers can be added easily as long as they support HTLCs.
     </p>

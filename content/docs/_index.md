@@ -7,8 +7,8 @@ page_template = "docs-page.html"
 +++
 
 Cassis routes bitcoin payments *across* layers &mdash; Lightning, Liquid, Arkade,
-Cashu, Fedimint, Rootstock &mdash; using chains of hash time-locked contracts
-instead of trusted bridges or wrapped tokens.
+Cashu, Fedimint, Rootstock, Citrea, Licash and Bark &mdash; using chains of hash
+time-locked contracts instead of trusted bridges or wrapped tokens.
 
 Start with [how it works](@/docs/how-it-works.md) for the mental model, then
 follow the [quickstart](@/docs/quickstart.md) to build your first route, or jump

@@ -12,7 +12,7 @@ At its core it's just a set of HTLCs that get resolved atomically, the coordinat
 
 Routing is its own daemon, `cassis-routerd`. Its `config.toml` lists the networks it opens (each with a wallet key) and one `[[routes]]` entry per direction it offers, with `fee_base_msat` and `fee_ppm`; the configured base fee is added to what claiming on the incoming network costs. A `cassis-wallet` only pays and receives, routing is not one of its commands. Support for each layer lives in its own crate under `networks/` (`cassis-cashu`, `cassis-arkade`, ...), compiled into `cassis-wallet` and `cassis-routerd` as features.
 
-While we can call "Fedimint" a **layer**, a **network**, in Cassis terms, is a particular system of that, e.g. the "Orange Club Africa" federation. For some layers, like _Rootstock_, there are only the mainnet and testnet networks.
+While we can call "Fedimint" a **layer**, a **network**, in Cassis terms, is a particular system of that, e.g. the "Orange Club Africa" federation. For some layers, like _Rootstock_ and _Citrea_, there are only the mainnet and testnet networks.
 
 Such a router announces each direction it routes on Nostr (see [path finding](@/docs/path-finding.md)) and runs an **Iroh** node that will be listening for incoming connections from anyone. Whenever someone connects they can send a `PREPARE` message containing the intention of routing a payment between any two of the supported networks of this router, to which the router can reply if it accepts or not the terms (including fee, default timeout and the target the next hop must be funded to) of the deal. The router can use the information in that message and the identity of the peer contacting it to judge whether it can and whether it's wise to accept the proposal.
 

@@ -6,7 +6,7 @@ weight = 9
 
 ## What problem does Cassis solve?
 
-Bitcoin is scaling through layers: Lightning, Liquid, Arkade, Cashu, Fedimint and others being invented every day. A user of one of these networks can't pay someone on the other. Currently, the developers of such solutions have hacked a bridge solution using a centralized swap provider or Lightning gateway.
+Bitcoin is scaling through layers: Lightning, Liquid, Arkade, Bark, Cashu, Fedimint, Citrea, Licash and others being invented every day. A user of one of these networks can't pay someone on the other. Currently, the developers of such solutions have hacked a bridge solution using a centralized swap provider or Lightning gateway.
 
 Cassis abstracts the swap part into the pure **HTLC** level, makes it into an open and interoperable protocol that any of these networks can participate in and enables multi-hop routing. One can use _Lightning_ where it makes sense, pay directly between _Liquid_ and _Cashu_, or hop through two different _Fedimint_ bridges before reaching the receiver at _Arkade_.
 
@@ -22,7 +22,7 @@ No. Existing wallets do not have to implement multiple layer protocols &mdash; t
 
 ## Can a merchant receive payments while offline?
 
-Yes, on layers that support asynchronous HTLC creation (such as Cashu, Arkade, Fedimint, Rootstock and Liquid). A gateway can accept any number of incoming Cassis payments on the payee's behalf noncustodially while the payee's wallet is completely offline. See [offline payments](@/docs/offline-payments.md).
+Yes, on layers that support asynchronous HTLC creation (such as Cashu, Arkade, Fedimint, Rootstock, Liquid, Citrea, Licash and Bark). A gateway can accept any number of incoming Cassis payments on the payee's behalf noncustodially while the payee's wallet is completely offline. See [offline payments](@/docs/offline-payments.md).
 
 ## Why not just use Lightning?
 

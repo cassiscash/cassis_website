@@ -132,6 +132,11 @@ $ cassis-wallet --home ~/.cassis-sender enable arkade::mutinynet
 $ cassis-wallet --home ~/.cassis-receiver enable cashu::cashu.mutinynet.com
 ```
 
+`citrea` (or `citrea::testnet`), `licash::<hub host>` and `bark` are
+enabled the same way. `bark` uses Second's mainnet Ark server,
+`bark::signet` uses its signet server, and any other server needs
+`--esplora-url` for its chain.
+
 ### 3. Deposit into the sender wallet
 
 Get a boarding address, send it some sats from the
@@ -268,13 +273,13 @@ over Iroh while it runs. It claims, and refunds after failures, on its own.
 incoming network costs; `test_money` marks the announcement as test money,
 and this example uses the test relays so real nodes do not see it. See each
 network's notes in [layers](@/docs/layers.md) before funding it: Rootstock
-wallets need gas for claims, and Arkade wallets must keep their coins inside
-a live batch. `cassis-wallet <network kind> --help` lists each wallet's
+and Citrea wallets need gas for claims, and Arkade wallets must keep their
+coins inside a live batch. `cassis-wallet <network kind> --help` lists each wallet's
 commands; a router's wallets are managed from its admin page.
 
 For a whole test network on one machine (local cashu mints, a fedimint
-federation and an arkade operator on mutinynet, Rootstock testnet, and
-scripts for payments of up to five hops and failure tests), see
+federation and an arkade operator on mutinynet, Rootstock and Citrea
+testnets, and scripts for payments of up to five hops and failure tests), see
 [`scripts/live`](https://github.com/cassiscash/cassis/tree/master/scripts/live)
 in the repository.
 

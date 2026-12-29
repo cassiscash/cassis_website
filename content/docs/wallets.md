@@ -15,7 +15,7 @@ Once those hooks are in place, the real value-added step (and slightly more work
 
 ## 1. Start a Cassis node
 
-In a Rust wallet, depend on `cassis-core` and `cassis-wallet` (plus the helper crate for your layer from `cassis-networks`, such as `cassis-arkade`, `cassis-cashu`, `cassis-fedimint`, `cassis-liquid` or `cassis-rootstock`).
+In a Rust wallet, depend on `cassis-core` and `cassis-wallet` (plus the helper crate for your layer from `cassis-networks`, such as `cassis-arkade`, `cassis-cashu`, `cassis-fedimint`, `cassis-liquid`, `cassis-rootstock`, `cassis-citrea`, `cassis-licash` or `cassis-bark`).
 
 Derive the node's keys from your wallet's recovery phrase, open its database (where it journals in-flight HTLCs and invoices), start a [`Node`] with an empty list of built-in network wallets, and pass in your wallet's funder and receiver hooks:
 

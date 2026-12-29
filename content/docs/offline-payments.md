@@ -8,7 +8,7 @@ In a standard Cassis payment, the payer connects directly to the receiver to loc
 
 Requiring an always-on wallet is fine when two people are actively coordinating, but in practice many payments happen asynchronously. Merchants and online stores need to accept payments without keeping a hot wallet exposed on a server, creators want to receive tips or sales passively, and even everyday peer-to-peer payments between friends often happen when the recipient's phone is in their pocket with no connection.
 
-On networks that support asynchronous HTLC creation &mdash; where a sender can lock an HTLC to a recipient's public key without the recipient signing anything at that moment, such as [Cashu](@/docs/layers.md#cashu), [Arkade](@/docs/layers.md#arkade), [Liquid](@/docs/layers.md#liquid) and [Rootstock](@/docs/layers.md#rootstock) &mdash; Cassis handles offline receiving through two auxiliary parties:
+On networks that support asynchronous HTLC creation &mdash; where a sender can lock an HTLC to a recipient's public key without the recipient signing anything at that moment, such as [Cashu](@/docs/layers.md#cashu), [Arkade](@/docs/layers.md#arkade), [Liquid](@/docs/layers.md#liquid), [Rootstock](@/docs/layers.md#rootstock), [Citrea](@/docs/layers.md#citrea), [Licash](@/docs/layers.md#licash) and [Bark](@/docs/layers.md#bark) &mdash; Cassis handles offline receiving through two auxiliary parties:
 
 - **A gateway** (inspired by a Fedimint design), which acts as the destination of the Cassis route and shares a network with the final payee.
 - **A preimage server**, which holds the payment preimage and only releases it to the gateway once the gateway proves it has locked a new HTLC to the final payee.
