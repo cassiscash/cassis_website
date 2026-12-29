@@ -1,7 +1,7 @@
 +++
 title = "Cassis Order Protocol (COP)"
 description = "A wallet-native protocol for buying, subscribing, pricing in fiat, and ordering from menus without web technologies."
-weight = 6
+weight = 7
 
 [extra]
 scripts = ["cop-demos.js"]

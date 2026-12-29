@@ -1,21 +1,23 @@
 +++
 title = "Offline payments"
 description = "How payees can receive payments while offline using a gateway and a preimage server."
-weight = 7
+weight = 8
 +++
+
+{{<video name="offline" title="Offline payments" />}}
 
 In a standard Cassis payment, the payer connects directly to the receiver to lock the final hop and obtain the preimage. That requires the receiver's wallet to be online when the payment happens.
 
 Requiring an always-on wallet is fine when two people are actively coordinating, but in practice many payments happen asynchronously. Merchants and online stores need to accept payments without keeping a hot wallet exposed on a server, creators want to receive tips or sales passively, and even everyday peer-to-peer payments between friends often happen when the recipient's phone is in their pocket with no connection.
 
-On networks that support asynchronous HTLC creation &mdash; where a sender can lock an HTLC to a recipient's public key without the recipient signing anything at that moment, such as [Cashu](@/docs/layers.md#cashu), [Arkade](@/docs/layers.md#arkade), [Liquid](@/docs/layers.md#liquid), [Rootstock](@/docs/layers.md#rootstock), [Citrea](@/docs/layers.md#citrea) and [Bark](@/docs/layers.md#bark) &mdash; Cassis handles offline receiving through two auxiliary parties:
+On networks that support asynchronous HTLC creation &mdash; where a sender can lock an HTLC to a recipient's public key without the recipient signing anything at that moment, such as [Cashu](@/docs/layers.md#cashu), [Arkade](@/docs/layers.md#arkade), [Fedimint](@/docs/layers.md#fedimint), [Bitcoin](@/docs/layers.md#bitcoin), [Liquid](@/docs/layers.md#liquid), [Rootstock](@/docs/layers.md#rootstock), [Citrea](@/docs/layers.md#citrea) and [Bark](@/docs/layers.md#bark) &mdash; Cassis handles offline receiving through two auxiliary parties:
 
 - **A gateway** (inspired by a Fedimint design), which acts as the destination of the Cassis route and shares a network with the final payee.
 - **A preimage server**, which holds the payment preimage and only releases it to the gateway once the gateway proves it has locked a new HTLC to the final payee.
 
 Cassis supports two ways of running this flow: pre-created invoices and full delegation. In both, the payee signs a **receive authorization** naming both the gateway and the preimage server, with limits on validity, amount, networks, description and the minimum final timeout. A *single* authorization covers one invoice; a *standing* one lets the gateway issue invoices alone.
 
-This does not work on [Licash](@/docs/layers.md#licash), Lightning or Spark: there, only the payee itself, online, can verify an HTLC made to it, so a preimage server could not check that the gateway paid.
+This does not work on [Licash](@/docs/layers.md#licash), [Lightning](@/docs/layers.md#lightning) or [Spark](@/docs/layers.md#spark): there, only the payee itself, online, can verify an HTLC made to it, so a preimage server could not check that the gateway paid.
 
 ## 1. Pre-created invoices
 
@@ -89,5 +91,7 @@ This design splits responsibilities so that no single party has custody of the p
 
 The preimage server is a trusted third party, but it is **not custodial**. Because the HTLC is locked to the final payee's public key, neither the preimage server nor the gateway can take the money on its own; stealing a payment would require the preimage server and the gateway to collude.
 
-In the future, the single preimage server can be replaced by a small federation &mdash; for example, three independent operators instead of one &mdash; using multiparty computation (MPC) or zero-knowledge proofs so that no single server is trusted on its own.
+The protocol already lets an authorization name a **group** of preimage servers and a threshold: how many of them must attest each payment hash, and check the HTLC to the payee on their own, before the preimage is released. `authorize` takes `--preimage-server` more than once and a `--preimage-threshold`, and the gateway talks to any server of the group as if it were one.
+
+What is missing is a server that works in a group: `cassis-preimage-server` is always a group of its own. In the future, two or more independent operators could compute each hash together with multiparty computation (MPC), or hold shares of the preimage, so that no single server is trusted on its own.
 

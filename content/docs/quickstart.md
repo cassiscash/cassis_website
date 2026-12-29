@@ -8,6 +8,8 @@ weight = 1
 > networks (Mutinynet and Liquid testnet): the sats are free and worth
 > nothing. Cassis is experimental software under active development.
 
+{{<video name="demo" title="Buying a pizza, live on testnet" />}}
+
 The quickest way to see Cassis at work is to pick a wallet that speaks it,
 fill it from a faucet and spend those sats in the
 [demo stores](https://demo-stores.cassis.cash/). The stores and the wallets
@@ -132,8 +134,8 @@ $ cassis-wallet --home ~/.cassis-sender enable arkade::mutinynet
 $ cassis-wallet --home ~/.cassis-receiver enable cashu::cashu.mutinynet.com
 ```
 
-`citrea` (or `citrea::testnet`), `licash::<hub host>` and `bark` are
-enabled the same way. `bark` uses Second's mainnet Ark server,
+`citrea` (or `citrea::testnet`), `licash::<hub host>`, `spark`, `bitcoin`
+and `bark` are enabled the same way. `bark` uses Second's mainnet Ark server,
 `bark::signet` uses its signet server, and any other server needs
 `--esplora-url` for its chain.
 
@@ -213,6 +215,8 @@ $ cassis-wallet --home ~/.cassis-sender payments
 
 ## Run a router
 
+{{<video name="router" title="Run a router" />}}
+
 A router is its own daemon, **cassis-routerd**. It offers the directed
 routes you configure between two or more networks, for a fee.
 
@@ -240,15 +244,15 @@ mnemonic = "<12 or 24 words>"
 [[routes]]
 from = "arkade::mutinynet"
 to = "cashu::cashu.mutinynet.com"
-fee_base_msat = 1000
-fee_ppm = 500
+conditional_incoming_fee_msat = 1000
+conditional_relative_fee_ppm = 500
 test_money = true
 
 [[routes]]
 from = "cashu::cashu.mutinynet.com"
 to = "arkade::mutinynet"
-fee_base_msat = 1000
-fee_ppm = 500
+conditional_incoming_fee_msat = 1000
+conditional_relative_fee_ppm = 500
 test_money = true
 ```
 
@@ -269,8 +273,16 @@ $ cassis-routerd --data-dir ~/.cassis-router
 
 It announces each configured direction on Nostr every 3h and serves payers
 over Iroh while it runs. It claims, and refunds after failures, on its own.
-`fee_base_msat` is the extra you charge, on top of what claiming on the
-incoming network costs; `test_money` marks the announcement as test money,
+A direction is only announced while the router has at least 5,000 sats to
+send on it.
+
+`conditional_incoming_fee_msat` is a flat fee per payment and
+`conditional_relative_fee_ppm` a share of the amount, both paid only when
+the payment succeeds. Leave the first one out to charge what claiming on the
+incoming network costs. The router also charges [upfront fees](@/docs/fees.md)
+where locking or refunding costs it something; change them with
+`upfront_always_outgoing_fee_msat`, `upfront_failure_fee_msat` and
+`upfront_hold_fee_ppm_per_hour`. `test_money` marks the announcement as test money,
 and this example uses the test relays so real nodes do not see it. See each
 network's notes in [layers](@/docs/layers.md) before funding it: Rootstock
 and Citrea wallets need gas for claims, and Arkade wallets must keep their
@@ -286,5 +298,6 @@ in the repository.
 ## Next steps
 
 - Read [how it works](@/docs/how-it-works.md) for the full mental model.
-- See how routers announce themselves in [path finding](@/docs/path-finding.md).
+- See how routers announce themselves in [path finding](@/docs/path-finding.md),
+  and what they charge in [fees](@/docs/fees.md).
 - Browse the source on [GitHub](https://github.com/cassiscash/cassis).

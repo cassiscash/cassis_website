@@ -1,12 +1,12 @@
 +++
 title = "FAQ"
 description = "Questions you might have about the Cassis protocol."
-weight = 9
+weight = 10
 +++
 
 ## What problem does Cassis solve?
 
-Bitcoin is scaling through layers: Lightning, Liquid, Arkade, Bark, Cashu, Fedimint, Citrea, Licash and others being invented every day. A user of one of these networks can't pay someone on the other. Currently, the developers of such solutions have hacked a bridge solution using a centralized swap provider or Lightning gateway.
+Bitcoin is scaling through layers: Lightning, Liquid, Arkade, Bark, Spark, Cashu, Fedimint, Citrea, Licash and others being invented every day. A user of one of these networks can't pay someone on the other. Currently, the developers of such solutions have hacked a bridge solution using a centralized swap provider or Lightning gateway.
 
 Cassis abstracts the swap part into the pure **HTLC** level, makes it into an open and interoperable protocol that any of these networks can participate in and enables multi-hop routing. One can use _Lightning_ where it makes sense, pay directly between _Liquid_ and _Cashu_, or hop through two different _Fedimint_ bridges before reaching the receiver at _Arkade_.
 
@@ -32,6 +32,8 @@ For networks like Bark and Spark, for example, the Lightning gateway is centrali
 
 ## How does Cassis compare to swap services like Boltz, Atomiq, or Kaleidoswap?
 
+{{<video name="swaps" title="One provider, or many?" />}}
+
 Services like Boltz and Atomiq are centralized swap providers, and projects like Kaleidoswap focus on being applications or DEXs where users go to explicitly trade assets.
 
 Cassis has a different goal: it is not a swap service or a standalone trading app, but an open, decentralized **payments protocol**. Rather than making users manually swap funds between layers, Cassis is meant to be integrated directly into wallets so that every cross-layer payment seamlessly becomes a routed swap under the hood. Neither the sender, the recipient, nor their wallets need to juggle multiple networks or care which layer the other party is using.
@@ -42,4 +44,4 @@ It is experimental software under active development. The protocol logic is smal
 
 ## What happens if a payment gets stuck?
 
-If something fails midway (a router goes offline, the payee never claims), the payment can't complete, but nobody can take your funds: claiming any HTLC needs the preimage, which only the payee has. What can happen is that your funds stay locked until your HTLC expires, which for a long route can be a few hours ([timeouts](@/docs/how-it-works.md#timeouts) explains why). After that, `cassis-wallet sync` refunds them, and every router on the way does the same. A payment that fails before your HTLC is locked, e.g. because a router refused it, costs nothing and you can retry right away.
+If something fails midway (a router goes offline, the payee never claims), the payment can't complete, but nobody can take your funds: claiming any HTLC needs the preimage, which only the payee has. What can happen is that your funds stay locked until your HTLC expires, which for a long route can be a few hours ([timeouts](@/docs/how-it-works.md#timeouts) explains why). After that, `cassis-wallet sync` refunds them, and every router on the way does the same. A payment that fails before your HTLC is locked, e.g. because a router refused it, costs nothing and the wallet moves on to another route. One that fails later may also cost the small [upfront fees](@/docs/fees.md) of the routers that had locked their part.

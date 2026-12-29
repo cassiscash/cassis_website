@@ -1,7 +1,7 @@
 +++
 title = "Layers"
 description = "The bitcoin layers Cassis routes across, and how each one expresses an HTLC."
-weight = 4
+weight = 5
 +++
 
 ## Overview
@@ -57,6 +57,10 @@ For each layer below:
 
 The hold invoice must be settled before its CLTV runs out, and that is
 counted in bitcoin blocks, which can come early.
+
+Cassis reaches Lightning through an LND node of yours, or through a Spark
+wallet run by Breez's SDK (`enable lightning --spark-lightning`), which needs
+no node but trusts Spark's service provider with the payments in flight.
 
 ## <span style="color:#5ab7ec">●</span> Liquid
 
@@ -269,7 +273,7 @@ and to resume a lock whose funding a restart interrupted.
   <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Default incoming delta</dt>
   <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">30 h (Cassis's default; the adapter uses the server's exit delay plus margin, in blocks)</dd>
   <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Outgoing lag</dt>
-  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">90 min</dd>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">30 h</dd>
   <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Typical cost</dt>
   <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">No per-transfer fee in Cassis's defaults: locking and claiming are offchain and cosigned by the server. If the server stops cooperating, exiting publishes the HTLC VTXOs on-chain, with the fees paid from the wallet's on-chain balance.</dd>
 </dl>
@@ -278,19 +282,71 @@ HTLC VTXOs live in the server's rounds and expire with them, so a sender
 only locks coins that leave enough time to exit after the HTLC's expiry.
 A receiver can only exit with a claim if it starts the server's exit delay
 before that expiry, 144 blocks by default; that exit window is where
-Bark's 30 h incoming delta comes from. Claims and refunds move whole sats,
+Bark's 30 h incoming delta comes from. The outgoing lag is the same: a
+receiver can publish the HTLC just as it expires, and then claim it until
+the refund's own exit delay is over. Claims and refunds move whole sats,
 with a 330 sat dust floor, and bark takes refunds by itself when it syncs
 after a bitcoin-height expiry. When the server does not cosign in time,
 the wallet publishes the HTLC VTXOs on-chain and its maintenance sweeps
 them once they can be spent.
 
+## <span style="color:#64748b">●</span> Spark
+
+<dl class="my-6 grid grid-cols-[12rem_1fr] border-[3px] border-ink bg-card shadow-m">
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase first:border-t-0">Protocol</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem] first:border-t-0"><a href="https://spark.money">Spark</a></dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">NetworkId</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]"><code>spark</code> (mainnet), <code>spark::regtest</code></dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">Spark's preimage swap, directly between two users: a transfer the operators hold until they see the preimage</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC descriptor</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">the transfer's id at the operators (<code>transfer_id</code>) and the Spark address it pays (<code>target</code>)</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Default incoming delta</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">5 min</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Outgoing lag</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">5 min</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Typical cost</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">Cassis's defaults assume no fee to lock, claim or refund.</dd>
+</dl>
+
+The operators complete the transfer once the receiver reveals the
+preimage, and return it by themselves within about a minute of the expiry.
+They are trusted to do both, as by any Spark user, and Cassis makes no
+unilateral exits here. Only the receiver can check that an HTLC pays it, so
+a payee cannot be paid on Spark while [offline](@/docs/offline-payments.md).
+
+## <span style="color:#f7931a">●</span> Bitcoin
+
+<dl class="my-6 grid grid-cols-[12rem_1fr] border-[3px] border-ink bg-card shadow-m">
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase first:border-t-0">Protocol</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem] first:border-t-0"><a href="https://bitcoin.org">Bitcoin</a>, on-chain</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">NetworkId</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]"><code>bitcoin</code> (mainnet), <code>bitcoin::mutinynet</code>, <code>bitcoin::regtest</code></dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">P2TR output with a single script leaf: an <code>OP_HASH160 &lt;RIPEMD160(payment_hash)&gt;</code> claim path and a CLTV refund at a unix time. The key path cannot be spent</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC descriptor</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">lockup outpoint (<code>lockup_txid</code> + <code>lockup_vout</code>), <code>refund_pubkey</code>, <code>refund_locktime</code>, and the x-only <code>target</code></dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Default incoming delta</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">60 min</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Outgoing lag</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">120 min</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Typical cost</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">250 sats each to lock, claim and refund in Cassis's defaults; the real cost follows the fee market.</dd>
+</dl>
+
+A lockup needs one confirmation on mainnet before the receiver relies on it,
+so a hop over Bitcoin takes about ten minutes instead of seconds. On
+Mutinynet it is accepted unconfirmed. The refund locktime is held against
+the median time of the last 11 blocks, about an hour behind the clock, which
+is where most of the outgoing lag comes from. Amounts below the 330 sat dust
+limit are refused.
+
 ## Cost assumptions
 
 The cost rows are network and operator fees only, in sats; they are not
 quotes. The rows for Lightning, Liquid, Arkade, Cashu, Fedimint and
-Rootstock were checked on 23 November 2026, while Citrea, Licash and Bark
-use Cassis's built-in defaults (10 sats, 1 sat per side, and no
-per-transfer fee). They use Cassis's own settings where it has them
+Rootstock were checked on 23 November 2026, while Citrea, Licash, Bark,
+Spark and Bitcoin use Cassis's built-in defaults. They use Cassis's own settings where it has them
 (0.1 sat/vB on Liquid, a max(1 sat, 1%) limit on Lightning) and each
 network's live schedule otherwise. Fixed fees dominate small payments;
 percentage fees scale with the amount, and mint and operator fees can
@@ -301,5 +357,5 @@ The figures come from Blockstream Esplora (Liquid), the Arkade mainnet
 operator's published fee schedule, sampled Cashu mint keysets (0–100 ppk),
 Fedimint's LNv2 consensus fee schedule, Rootstock's public RPC and
 Blockscout gas statistics, LND's routing defaults, and Cassis's built-in
-cost defaults for Citrea, Licash and Bark. Re-check them before pricing a
+cost defaults for Citrea, Licash, Bark, Spark and Bitcoin. Re-check them before pricing a
 route.

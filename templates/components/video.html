@@ -1,0 +1,8 @@
+{% component video(name: string, title: string) %}
+<figure class="doc-video">
+  <div class="doc-video-bar" aria-hidden="true"><i style="background: #ff5f56"></i><i style="background: #ffbd2e"></i><i style="background: #27c93f"></i><span>{{ title }}</span></div>
+  <video controls muted playsinline preload="none" poster="/videos/{{ name }}.webp" aria-label="{{ title }}">
+    <source src="/videos/{{ name }}.mp4" type="video/mp4">
+  </video>
+</figure>
+{% endcomponent video %}

@@ -163,6 +163,44 @@
 
     .shots-wide figure { flex-basis: 560px; }
 
+    .doc-video {
+      margin: 1.6rem 0;
+      border: 3px solid var(--color-ink);
+      background: var(--color-dark);
+      box-shadow: 5px 5px 0 var(--color-ink);
+
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    .doc-video-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      border-bottom: 2px solid var(--color-ink);
+      background: var(--color-darkcard);
+
+      i {
+        width: 0.75rem;
+        height: 0.75rem;
+        border: 1.5px solid var(--color-ink);
+        border-radius: 50%;
+      }
+
+      span {
+        margin-left: 0.5rem;
+        font-family: var(--font-fira);
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgb(255 255 255 / 0.65);
+      }
+    }
+
     pre {
       border: 3px solid var(--color-ink);
       background: var(--color-dark);
