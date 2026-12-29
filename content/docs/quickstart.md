@@ -1,117 +1,64 @@
 +++
 title = "Quickstart"
-description = "Get a wallet, grab some test sats and pay your first merchant across layers."
+description = "Try a testnet wallet against the demo stores, or run the CLI wallet and a router."
 weight = 1
 +++
 
-> **Test money only, for now.** Everything on this page runs on bitcoin test
-> networks (Mutinynet and Liquid testnet): the sats are free and worth
-> nothing. Cassis is experimental software under active development.
+> **Testnet only.** Everything below uses Mutinynet and Liquid testnet. Cassis is experimental software.
 
 {{<video name="demo" title="Buying a pizza, live on testnet" />}}
 
-The quickest way to see Cassis at work is to pick a wallet that speaks it,
-fill it from a faucet and spend those sats in the
-[demo stores](https://demo-stores.cassis.cash/). The stores and the wallets
-live on different layers; Cassis routes each payment between them.
+The fastest way to try Cassis is to grab a testnet wallet, fund it from a faucet, and buy something in the [demo stores](https://demo-stores.cassis.cash/). The wallets and stores live on different layers; Cassis routes between them automatically.
 
-## 1. Get a wallet
+## 1. Pick a wallet
 
-There are two, on two different layers. Pick either one, or both, to pay
-one from the other.
-
-- **Arkade, in the browser**:
-  [arkade.mutinynet.cassis.cash](https://arkade.mutinynet.cassis.cash) is an
-  [Arkade](https://arkadeos.com) web wallet on Mutinynet with Cassis built
-  in. There is nothing to install: open it and you are in.
-- **Crème, on desktop and Android**: [Crème](https://github.com/andunieee/creme)
-  is a [Liquid](https://liquid.net) wallet whose main way to pay is Cassis.
-  Get the **testnet** build from its
-  [latest release](https://github.com/andunieee/creme/releases/latest)
-  (the files with `testnet` in their name: `.deb`, `.rpm`, `.AppImage`,
-  `.tar.gz` or the Android `.apk`; the Crème
-  [README](https://github.com/andunieee/creme#install) has one-line installs).
-  It lives beside the mainnet build with its own data and recovery phrase, so
-  the two never mix.
+- **Arkade (browser):** [arkade.mutinynet.cassis.cash](https://arkade.mutinynet.cassis.cash) is a Mutinynet [Arkade](https://arkadeos.com) web wallet with Cassis built in. Nothing to install.
+- **Crème (desktop & Android):** [Crème](https://github.com/andunieee/creme) is a [Liquid](https://liquid.net) wallet built around Cassis. Grab a `testnet` build (`.deb`, `.rpm`, `.AppImage`, `.tar.gz`, or `.apk`) from the [latest release](https://github.com/andunieee/creme/releases/latest) or use the one-liners in its [README](https://github.com/andunieee/creme#install). Testnet builds keep separate data and seed phrases from mainnet.
 
 <div class="shots">
-  <figure><img src="/quickstart/arkade-home.webp" alt="The Arkade wallet home screen, with Receive, Send, Contacts and Scan buttons and two demo stores below" loading="lazy"><figcaption>Arkade, with two demo stores to try</figcaption></figure>
-  <figure><img src="/quickstart/creme-wallet.webp" alt="The Crème wallet screen on mobile, showing balance and recent payments" loading="lazy"><figcaption>Crème, the wallet screen</figcaption></figure>
+  <figure><img src="/quickstart/arkade-home.webp" alt="Arkade wallet home screen with Receive, Send, Contacts, Scan, and two demo stores" loading="lazy"><figcaption>Arkade web wallet</figcaption></figure>
+  <figure><img src="/quickstart/creme-wallet.webp" alt="Crème wallet screen on mobile showing balance and recent payments" loading="lazy"><figcaption>Crème on mobile</figcaption></figure>
 </div>
 
-## 2. Get some test sats
+## 2. Fund it
 
-Each wallet fills from its own network's faucet:
+- **Arkade (Mutinynet):** tap **Receive**, copy the `tb1…` address, and paste it into the [Mutinynet faucet](https://faucet.mutinynet.com) (~30s block times).
+- **Crème (Liquid testnet):** tap **Receive → Liquid address** and paste it into the [Liquid testnet faucet](https://liquidtestnet.com/faucet).
 
-- **Arkade (Mutinynet)**: tap **Receive**, copy the `tb1…` address and paste
-  it into the [Mutinynet faucet](https://faucet.mutinynet.com). Mutinynet
-  mines a block every 30 seconds, so the sats show up in the balance within
-  a minute or so.
-- **Crème (Liquid testnet)**: open **Receive**, choose **Liquid address**,
-  copy it and paste it into the
-  [Liquid testnet faucet](https://liquidtestnet.com/faucet).
-
-The demo stores also have a **Faucet** of their own, paid out over Cassis
-to whichever layer your wallet is on: up to 500 sats a request and 2,000
-per wallet a day.
+You can also top up from the **Faucet** inside the demo stores over Cassis itself (up to 500 sats per request, 2,000 sats/day).
 
 <div class="shots">
-  <figure><img src="/quickstart/arkade-faucet.webp" alt="The demo Faucet store open inside the Arkade wallet, with a field for up to 500 sats and a Request button" loading="lazy"><figcaption>The demo Faucet, opened in the Arkade wallet</figcaption></figure>
+  <figure><img src="/quickstart/arkade-faucet.webp" alt="Demo Faucet store inside the Arkade wallet" loading="lazy"><figcaption>The demo Faucet inside Arkade</figcaption></figure>
 </div>
 
-## 3. Shop at the demo stores
+## 3. Spend at the demo stores
 
-[demo-stores.cassis.cash](https://demo-stores.cassis.cash/) lists a few
-toy merchants that take Cassis payments through the
-[Cassis Order Protocol](@/docs/cop.md): a chat room at 1 sat a message, a
-pixel wall, a pizzeria that bills by the ingredient, a casino and more.
-Each has a `cop://` address and a QR code.
+[demo-stores.cassis.cash](https://demo-stores.cassis.cash/) hosts several toy merchants speaking the [Cassis Order Protocol](@/docs/cop.md): a 1-sat/message chat, a pixel wall, a build-your-own pizzeria, a casino, and more.
 
 <div class="shots shots-wide">
-  <figure><img src="/quickstart/demo-stores.webp" alt="The demo stores page listing Chat, Faucet, Pizzeria and Compute, each with Open and QR code links and a cop:// address" loading="lazy"><figcaption>The demo stores</figcaption></figure>
+  <figure><img src="/quickstart/demo-stores.webp" alt="Demo stores listing Chat, Faucet, Pizzeria, and Compute with Open and QR links" loading="lazy"><figcaption>The demo stores</figcaption></figure>
 </div>
 
-To open a store:
-
-- **On the same device as your wallet**, click **Open**: the `cop://` link
-  opens in Crème if it is installed. For the Arkade web wallet, copy the
-  `cop://` address and paste it into **Send**.
-- **From your phone**, click **QR code** on the computer and scan it with
-  the wallet's **Scan** button.
-- **In the Arkade wallet**, two of the stores are also right on the home
-  screen.
+Open any store by clicking **Open** (launches Crème directly), pasting its `cop://` URI into **Send** in the Arkade wallet, or scanning its **QR code** from your phone. Two stores are also pinned on Arkade's home screen.
 
 <div class="shots shots-wide">
-  <figure><img src="/quickstart/demo-store-qr.webp" alt="The Pizzeria page on the demo stores site, with a QR code and its cop:// address" loading="lazy"><figcaption>A store's QR code, ready to scan</figcaption></figure>
+  <figure><img src="/quickstart/demo-store-qr.webp" alt="Pizzeria QR code and cop:// address" loading="lazy"><figcaption>Scanning a store's QR code</figcaption></figure>
 </div>
 
-The store's page then opens inside your wallet, drawn with the wallet's own
-widgets. Build your order there; when the store asks for payment, the
-wallet shows its own payment screen with the amount, and once you confirm
-it finds a route from your layer to the store's and pays. When a store
-gives money back (a refund, the casino's winnings, the faucet) the wallet
-makes the invoice for it on its own.
+The merchant's UI renders natively inside the wallet. Build an order and confirm on the wallet's payment sheet to route across layers. Refunds, casino payouts, and faucet requests flow back the same way: the wallet generates an invoice automatically.
 
 <div class="shots">
-  <figure><img src="/quickstart/arkade-order.webp" alt="The Pizzeria order page inside the Arkade wallet, with pickers for base and ingredients" loading="lazy"><figcaption>The Pizzeria in the Arkade wallet</figcaption></figure>
-  <figure><img src="/quickstart/creme-order.webp" alt="A pizza order page streamed by a merchant inside Crème on mobile" loading="lazy"><figcaption>The same in Crème</figcaption></figure>
+  <figure><img src="/quickstart/arkade-order.webp" alt="Pizzeria order page inside the Arkade wallet" loading="lazy"><figcaption>Pizzeria in Arkade</figcaption></figure>
+  <figure><img src="/quickstart/creme-order.webp" alt="Pizzeria order page inside Crème" loading="lazy"><figcaption>Pizzeria in Crème</figcaption></figure>
 </div>
 
-With both wallets, you can also pay one from the other: make a **Cassis
-link** on Crème's **Receive** screen (or the Arkade wallet's *Other
-formats*) and scan it from the other wallet.
+If you have both wallets, you can pay directly between them: generate a **Cassis link** on Crème's **Receive** screen (or under *Other formats* in Arkade) and scan it with the other wallet.
 
-## From the command line
+## Command-line walkthrough
 
-The rest of this page does the same with **cassis-wallet**, the reference
-command-line wallet, and shows how to run a router of your own. It also
-uses Mutinynet and its [faucet](https://faucet.mutinynet.com); swap the
-network ids for their mainnet ones (see [layers](@/docs/layers.md)) once
-you are comfortable.
+You can run the same flow with **cassis-wallet**, the reference CLI wallet. Swap the testnet network IDs below for mainnet ones from [layers](@/docs/layers.md) when ready.
 
-### 1. Install cassis-wallet
-
-The reference wallet is **cassis-wallet**:
+### 1. Install and configure two instances
 
 ```text
 $ git clone https://github.com/cassiscash/cassis
@@ -119,31 +66,18 @@ $ cd cassis
 $ cargo install --path cassis-wallet
 ```
 
-You will need **two instances**, each on a different network &mdash; one to pay
-and one to receive. They can run on the same machine with different node
-directories (`--home`).
-
-### 2. Enable a network on each instance
-
-This example pays from the public mutinynet _Arkade_ operator to the
-mutinynet _Cashu_ mint (see [layers](@/docs/layers.md) for every network
-id):
+Use two `--home` directories on different networks (here, Mutinynet Arkade paying Mutinynet Cashu):
 
 ```text
 $ cassis-wallet --home ~/.cassis-sender enable arkade::mutinynet
 $ cassis-wallet --home ~/.cassis-receiver enable cashu::cashu.mutinynet.com
 ```
 
-`citrea` (or `citrea::testnet`), `licash::<hub host>`, `spark`, `bitcoin`
-and `bark` are enabled the same way. `bark` uses Second's mainnet Ark server,
-`bark::signet` uses its signet server, and any other server needs
-`--esplora-url` for its chain.
+Other layers (`citrea::testnet`, `licash::<host>`, `spark`, `bitcoin::mutinynet`, `bark::signet`) work the same way. Custom `bark` servers take `--esplora-url`.
 
-### 3. Deposit into the sender wallet
+### 2. Fund the sender
 
-Get a boarding address, send it some sats from the
-[faucet](https://faucet.mutinynet.com) and, once it confirms, onboard it
-into spendable funds:
+Grab a boarding address, send sats from the [Mutinynet faucet](https://faucet.mutinynet.com), and onboard once confirmed:
 
 ```text
 $ cassis-wallet --home ~/.cassis-sender arkade --network arkade::mutinynet address
@@ -151,15 +85,11 @@ $ cassis-wallet --home ~/.cassis-sender arkade --network arkade::mutinynet onboa
 $ cassis-wallet --home ~/.cassis-sender arkade --network arkade::mutinynet balance
 ```
 
-Arkade coins expire with their batch: if the balance reads 0 some hours
-later, run `onboard` again to move them into a new one.
+Arkade VTXOs expire with their batch; if the balance later shows `0`, re-run `onboard` to roll them into a fresh batch.
 
-### 4. Check there is a route
+### 3. Check for a route
 
-Routers announce themselves on Nostr (see [path finding](@/docs/path-finding.md)).
-Because this guide uses test money, tell the wallet to use the test relays
-(with `--test-relays`). Make sure at least one route connects your two
-networks:
+Pass `--test-relays` so the wallet queries the test Nostr relays (see [path finding](@/docs/path-finding.md)):
 
 ```text
 $ cassis-wallet --home ~/.cassis-sender --test-relays route \
@@ -168,13 +98,11 @@ $ cassis-wallet --home ~/.cassis-sender --test-relays route \
     --amount-msat 21300000
 ```
 
-A payment only works if some router bridges your networks, directly or
-through other routers. If there is none, the command says so. You can then
-[run a router](#run-a-router) yourself, or pick networks that are connected.
+If no route bridges your pair yet, pick connected networks or [run a router](#run-a-router).
 
-### 5. Create an invoice on the receiver wallet
+### 4. Create and pay an invoice
 
-On the receiving instance, ask for a payment:
+Start `receive` on the receiver (it stays online to claim the incoming HTLC; pass `--gateway` for [offline receiving](@/docs/offline-payments.md) and claim later with `redeem`):
 
 ```text
 $ cassis-wallet --home ~/.cassis-receiver receive \
@@ -183,14 +111,7 @@ $ cassis-wallet --home ~/.cassis-receiver receive \
     --description "lunch"
 ```
 
-This generates a fresh secret `R`, keeps it local, and prints an invoice
-carrying only the hash `H = sha256(R)`. `receive` keeps the node running
-until the invoice is paid, so it can claim the payment; with `--gateway` it
-returns at once and you claim later with `redeem`.
-
-### 6. Pay the invoice on the sender wallet
-
-Hand the invoice to the sender and pay:
+Pay the printed JSON invoice from the sender:
 
 ```text
 $ cassis-wallet --home ~/.cassis-sender --test-relays pay \
@@ -198,15 +119,7 @@ $ cassis-wallet --home ~/.cassis-sender --test-relays pay \
     --from arkade::mutinynet
 ```
 
-The wallet finds a route through the router mesh, locks the source hop, and the
-preimage cascades back as every leg settles. That's it.
-
-If the payment fails midway, your funds stay locked until your HTLC
-expires (usually a few hours, depending on the route; see
-[failures and refunds](@/docs/how-it-works.md#failures-and-refunds)).
-The wallet is stateless between commands: nothing runs in the background.
-`sync` settles its payments and refunds expired HTLCs, and `payments` lists
-what moved:
+`cassis-wallet` has no background daemon. If an attempt fails midway, run `sync` after the HTLC timeout to sweep refunds, and `payments` to inspect history:
 
 ```text
 $ cassis-wallet --home ~/.cassis-sender sync
@@ -217,22 +130,16 @@ $ cassis-wallet --home ~/.cassis-sender payments
 
 {{<video name="router" title="Run a router" />}}
 
-A router is its own daemon, **cassis-routerd**. It offers the directed
-routes you configure between two or more networks, for a fee.
+Install **cassis-routerd** and run it once to initialize `--data-dir` (including its root `mnemonic` and `[admin]` web UI settings):
 
 ```text
 $ cargo install --path cassis-routerd
-```
-
-Start it once, then stop it and add the networks and routes to the config
-it wrote (keep its `mnemonic`):
-
-```text
 $ cassis-routerd --data-dir ~/.cassis-router
 ```
 
+Stop it and configure networks and directed routes via the admin UI (printed in the console) or directly in `~/.cassis-router/config.toml`:
+
 ```toml
-# ~/.cassis-router/config.toml
 nostr_relays = ["wss://nos.lol", "wss://relay.primal.net", "wss://relay.damus.io"]
 
 [networks."arkade::mutinynet"]
@@ -256,48 +163,8 @@ conditional_relative_fee_ppm = 500
 test_money = true
 ```
 
-Each network's `mnemonic` is its wallet's BIP39 seed phrase (12 or 24 words),
-and the network's keys derive from it the way that network's own wallets do.
-The admin page writes a fresh one whenever it adds a network; by hand, use a
-phrase you generated yourself. Back up the whole file: it holds the router's
-mnemonic and every network's, and controls its funds. The
-admin page (the console prints how to reach it; see `[admin]` in the
-generated file) can add networks and routes for you, and asks each wallet
-for its deposit addresses.
+Back up `config.toml`: it holds the BIP39 seed phrases controlling the router's funds. Fund each wallet (deposit addresses are shown in the admin UI; remember gas on Rootstock/Citrea and live batches on Arkade, see [layers](@/docs/layers.md)) and start the daemon again.
 
-Fund each network's wallet, then start the daemon and keep it running:
+While running, `cassis-routerd` serves peers over Iroh, settles claims and expired refunds automatically, and announces any route with at least 5,000 sats of outgoing liquidity on Nostr every 3 hours. Omit `conditional_incoming_fee_msat` to default to the incoming network's claim cost, and tune upfront charges with `upfront_always_outgoing_fee_msat`, `upfront_failure_fee_msat`, and `upfront_hold_fee_ppm_per_hour` (see [fees](@/docs/fees.md)).
 
-```text
-$ cassis-routerd --data-dir ~/.cassis-router
-```
-
-It announces each configured direction on Nostr every 3h and serves payers
-over Iroh while it runs. It claims, and refunds after failures, on its own.
-A direction is only announced while the router has at least 5,000 sats to
-send on it.
-
-`conditional_incoming_fee_msat` is a flat fee per payment and
-`conditional_relative_fee_ppm` a share of the amount, both paid only when
-the payment succeeds. Leave the first one out to charge what claiming on the
-incoming network costs. The router also charges [upfront fees](@/docs/fees.md)
-where locking or refunding costs it something; change them with
-`upfront_always_outgoing_fee_msat`, `upfront_failure_fee_msat` and
-`upfront_hold_fee_ppm_per_hour`. `test_money` marks the announcement as test money,
-and this example uses the test relays so real nodes do not see it. See each
-network's notes in [layers](@/docs/layers.md) before funding it: Rootstock
-and Citrea wallets need gas for claims, and Arkade wallets must keep their
-coins inside a live batch. `cassis-wallet <network kind> --help` lists each wallet's
-commands; a router's wallets are managed from its admin page.
-
-For a whole test network on one machine (local cashu mints, a fedimint
-federation and an arkade operator on mutinynet, Rootstock and Citrea
-testnets, and scripts for payments of up to five hops and failure tests), see
-[`scripts/live`](https://github.com/cassiscash/cassis/tree/master/scripts/live)
-in the repository.
-
-## Next steps
-
-- Read [how it works](@/docs/how-it-works.md) for the full mental model.
-- See how routers announce themselves in [path finding](@/docs/path-finding.md),
-  and what they charge in [fees](@/docs/fees.md).
-- Browse the source on [GitHub](https://github.com/cassiscash/cassis).
+To spin up an entire multi-hop local test mesh on one machine, see [`scripts/live`](https://github.com/cassiscash/cassis/tree/master/scripts/live).

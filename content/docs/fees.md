@@ -1,41 +1,41 @@
 +++
 title = "Fees"
-description = "What routers charge, when they charge it, and what a failed payment costs."
+description = "Conditional fees, upfront fees, and how wallets manage router credits."
 weight = 4
 +++
 
-Routers set their own prices. Each one announces, for every direction it offers, what it charges and when, so a payer knows what a route costs before contacting anyone (see [path finding](@/docs/path-finding.md)).
+Routers set their own prices and announce them per direction on Nostr, so wallets know the cost of a route before dialing anyone (see [path finding](@/docs/path-finding.md)).
 
-There are two kinds of fees: **conditional** ones, paid only if the payment succeeds, and **upfront** ones, which cover what an attempt costs the router even if it fails.
+Fees split into **conditional** fees (paid only when a payment settles) and **upfront** fees (covering what an attempt costs the router even if it fails).
 
 {{<video name="upfront-fees" title="Who pays for failure?" />}}
 
 ## Conditional fees
 
-These are the usual routing fees. The router takes them out of the HTLCs: the one it receives is worth a little more than the one it sends, and it only gets either if the payment goes through.
+Taken out of the HTLC spread (the incoming HTLC is slightly larger than the outgoing one), so the router collects them only if the payment completes.
 
-| Fee | What it is | By default |
+| Fee | Meaning | Default |
 |---|---|---|
-| `conditional_incoming_fee` | a flat amount per payment | what claiming on the incoming network costs |
-| `conditional_relative_fee` | parts per million of the amount forwarded | set by the router |
+| `conditional_incoming_fee` | flat msat per payment | cost to claim on the incoming network |
+| `conditional_relative_fee` | ppm of forwarded amount | set by the operator |
 
-For example, a router asking for 1 sat and 500 ppm keeps 6 sats of a 10,000 sat payment.
+A router charging 1 sat + 500 ppm earns 6 sats on a 10,000-sat payment.
 
 ## Upfront fees
 
-Locking an HTLC costs network fees on some layers, and so does taking it back when the payment fails. If routers were only paid on success, anyone could make them spend money with payments that never finish. So a router may also charge for the attempt itself:
+On some layers, locking and refunding an HTLC costs network fees. If routing were free to attempt, an attacker could drain routers by starting payments that never settle. Upfront fees cover those attempt costs:
 
-| Fee | What it covers | When the payment succeeds | By default |
+| Fee | Covers | On success | Default |
 |---|---|---|---|
-| `upfront_always_outgoing_fee` | locking the outgoing HTLC | kept | the network's cost to lock |
-| `upfront_failure_fee` | refunding that HTLC | given back | the network's cost to refund |
-| `upfront_hold_fee` | the time the router's funds are locked, in ppm per hour | the part for the time left is given back | none |
+| `upfront_always_outgoing_fee` | locking the outgoing HTLC | kept | outgoing network lock cost |
+| `upfront_failure_fee` | refunding that HTLC | refunded | outgoing network refund cost |
+| `upfront_hold_fee` | liquidity lock duration (ppm/hour) | unused time refunded | 0 |
 
-If the router fails before it locks anything, all three are given back. If it locks its HTLC and the payment then fails, it keeps them.
+If the router aborts before locking its outgoing HTLC, all three are refunded. Once it locks, it keeps them if the payment fails downstream.
 
-Most of the time this is little or nothing. The defaults depend on the network the router sends on:
+Default upfront costs by outgoing network:
 
-| Network | Lock | Refund |
+| Outgoing network | Lock | Refund |
 |---|---|---|
 | Fedimint, Arkade, Bark, Spark | 0 | 0 |
 | Cashu | 1 sat | 0 |
@@ -45,20 +45,18 @@ Most of the time this is little or nothing. The defaults depend on the network t
 | Rootstock | 50 sats | 50 sats |
 | Bitcoin | 250 sats | 250 sats |
 
-A hop that touches Lightning charges nothing upfront by default: the cost of sending, 2 sats, goes in its conditional fee instead.
+Lightning hops charge 0 upfront by default; the ~2-sat routing cost sits in the conditional fee instead.
 
 ## Credits
 
-Upfront fees are not part of the HTLCs. They come out of **credits**, a small prepaid balance the payer keeps with each router it uses. The wallet handles them on its own:
+Upfront fees aren't encoded in the HTLCs. They are deducted from **credits**, a tiny prepaid balance the wallet keeps with each router it uses:
 
-1. In its answer to `PREPARE`, the router says what it will charge upfront, at most what it announced, and how many credits the payer has left.
-2. If they are not enough, the wallet buys more with a small payment to that router, on the network it is about to pay it on. It buys at least 20 sats, and larger amounts from routers that have proven reliable.
-3. `EXECUTE` charges the fees, and what is owed back returns to the credits once the payment settles.
+1. In its `PREPARE` reply, the router quotes the upfront charge (capped at its announcement) and reports the payer's credit balance.
+2. If credits are short, the wallet buys a small top-up (at least 20 sats, more for routers with a good track record) on the incoming network before proceeding.
+3. `EXECUTE` deducts the upfront charge, and any refundable portion returns to the credit balance once the payment settles.
 
-When credits run low, the wallet can also add up to 1% to a payment to top them up, which counts only if that payment succeeds.
-
-Credits are money entrusted to the router, which is why wallets hold few of them. The wallet keeps its own accounts, and stops using a router whose numbers do not add up.
+Wallets can also tack up to 1% onto a normal payment to top up low credits conditionally on success. Because credits are custodial, balances stay small and wallets blacklist any router whose accounting disagrees with local records.
 
 ## Limits
 
-By default, wallets leave out routers that charge more than 2% of the amount, more than three times the usual fixed fees for their two networks, or any hold fee. In `cassis-wallet` these are `max_fee_ppm`, `max_fixed_fee_multiple` and `max_hold_fee_ppm_per_hour`, under `[payer]` in its `config.toml`.
+By default, wallets ignore routers charging over 2% (`max_fee_ppm`), over 3× standard fixed fees for the network pair (`max_fixed_fee_multiple`), or any hold fee (`max_hold_fee_ppm_per_hour`). In `cassis-wallet`, configure these under `[payer]` in `config.toml`.

@@ -1,40 +1,36 @@
 +++
 title = "How it works"
-description = "The mental model behind Cassis: routes, hops, hashes and timeouts."
+description = "Routes, hops, hashes, and timeouts."
 weight = 2
 +++
 
-The description of the lifecycle of a routing node and the actions taken by a payer should give you a picture of how the system works.
+A Cassis payment is a chain of hash time-locked contracts (HTLCs) across two or more Bitcoin networks, all locked to the same `payment_hash` and settled atomically with one preimage.
 
-At its core it's just a set of HTLCs that get resolved atomically, the coordination and communication part is where most of the complexity lies, but it's still simple enough.
+In Cassis terminology, a **layer** is a protocol (like Fedimint or Cashu) while a **network** is a specific instance of it (like the "Orange Club Africa" federation or a particular mint). Singleton layers like Rootstock, Citrea, Liquid, and Bitcoin just have mainnet and testnet networks.
 
-## The routing nodes
+## Routers and wallets
 
-Routing is its own daemon, `cassis-routerd`. Its `config.toml` lists the networks it opens (each with a wallet key) and one `[[routes]]` entry per direction it offers, with the [fees](@/docs/fees.md) it charges. A `cassis-wallet` only pays and receives, routing is not one of its commands. Support for each layer lives in its own crate under `networks/` (`cassis-cashu`, `cassis-arkade`, ...), compiled into `cassis-wallet` and `cassis-routerd` as features.
+Routing runs in a dedicated daemon, `cassis-routerd`. Its `config.toml` lists the networks it holds liquidity on and one `[[routes]]` entry per directed pair it offers, along with its [fees](@/docs/fees.md). Each router announces its routes on Nostr (see [path finding](@/docs/path-finding.md)) and listens for peer-to-peer connections over **Iroh**.
 
-While we can call "Fedimint" a **layer**, a **network**, in Cassis terms, is a particular system of that, e.g. the "Orange Club Africa" federation. For some layers, like _Rootstock_ and _Citrea_, there are only the mainnet and testnet networks.
+Wallets embed `cassis-core` alongside the crates for the layers they use (`cassis-cashu`, `cassis-arkade`, and so on). Wallets only send and receive; they don't route.
 
-Such a router announces each direction it routes on Nostr (see [path finding](@/docs/path-finding.md)) and runs an **Iroh** node that will be listening for incoming connections from anyone. Whenever someone connects they can send a `PREPARE` message containing the intention of routing a payment between any two of the supported networks of this router, to which the router can reply if it accepts or not the terms (including fees, timeouts and the target its incoming HTLC must be locked to) of the deal. The router can use the information in that message and the identity of the peer contacting it to judge whether it can and whether it's wise to accept the proposal.
+Instead of passing messages blindly down a chain of hops, **the payer connects directly over Iroh to every router on the route and to the receiver**. That keeps payments fast (bounded only by HTLC creation on each layer, which is usually instant) and surfaces dead hops right away. Iroh handles NAT hole-punching automatically, so routers and merchants can run from home without port forwarding, and supports relays, Tor, and Nym for IP [privacy](@/docs/privacy.md).
 
-After confirming, next the node will receive an `EXECUTE` message associated with the initial `PREPARE`. The `EXECUTE` message includes the descriptor of the incoming HTLC and the target its outgoing HTLC must be funded to. The node should then verify whether the incoming HTLC was created correctly, targeting the claim key it returned and using the agreed `payment_hash`, amount and timeout, then create an outgoing HTLC and reply with its descriptor.
+## Payment lifecycle
 
-Later, the routing node will receive a `SETTLE` message containing the `preimage` such that `sha256(preimage) == payment_hash` and be able to redeem the incoming HTLC. If that doesn't happen, it has to watch the network where the outgoing HTLC was created, to gather the `preimage` from the very act of claiming it by the next hop node, and then claim the incoming HTLC. If the outgoing HTLC is not claimed that means something went wrong and the payment wasn't completed. Once the HTLC expires the node refunds it to itself (see [failures and refunds](#failures-and-refunds)).
-
-## The payer
-
-The protocol logic lives in the `cassis-core` crate, which wallets embed together with the crates of the layers they support; `cassis-wallet` is one such wallet. The payment process starts with the receiver issuing an invoice specifying an amount, a `payment_hash` and any number of networks a payment can be accepted in.
-
-Upon receiving that, the payer can consult the routing nodes it knows exist and trace a route between them. For example, if the receiver accepts payments on _Arkade_ and the payer can pay on the "Minibits" _Cashu_, it might find a router that bridges from that to _Liquid_, and another that bridges from _Liquid_ to _Arkade_.
-
-Once the payer has the route, it connects directly to each node on the route over **Iroh** &mdash; including directly to the receiver node. Because the payer speaks directly to every hop rather than passing messages blindly down a chain, payments are fast and simple with far less room for mysterious routing errors (total payment speed is only constrained by how long it takes to issue an HTLC on each layer, which in most cases is instant). Because Iroh handles NAT traversal out of the box, routing nodes and merchants can operate from home behind NAT without issue, and because Iroh supports **Tor**, peers can also choose to remain completely private (though neither home routing nor direct home receiving requires Tor; see [privacy](@/docs/privacy.md)).
-
-The payer sends a `PREPARE` to every router concurrently and tells the receiver which HTLC it will be committed, which the receiver may refuse. It then funds its own HTLC to the first hop and sends `EXECUTE` to it, relaying each response to the next hop. Once the last router has funded the final HTLC, the payer sends `COMMIT` to the receiver; the receiver verifies and claims it and returns the preimage, which the payer fans out to every router with `SETTLE` so they can immediately settle their HTLCs. A `DISCARD` releases the reservations of an attempt that will not proceed; A router may also charge a small part of its fees upfront, from credits the payer holds with it (see [fees](@/docs/fees.md)); its answer to `PREPARE` says how much, and how many credits are left. `EXECUTE` and `COMMIT` may answer *pending* while an incoming HTLC becomes final, and the payer repeats the same request until it gets the outcome.
+1. **Invoice.** The receiver generates a secret `preimage`, computes `payment_hash = sha256(preimage)`, and signs an invoice listing the amount, `payment_hash`, and accepted networks.
+2. **Prepare.** The payer picks a route locally (say, Minibits Cashu → Liquid → Arkade) and sends `PREPARE` concurrently to every router and to the receiver. Each router checks whether it wants the trade and replies with its terms, claim target, any upfront fee quote, and the payer's remaining [credits](@/docs/fees.md#credits). Sending `DISCARD` releases reservations for unused attempts.
+3. **Execute.** The payer locks its outgoing HTLC to the first router and sends `EXECUTE` hop by hop. Each router verifies its incoming HTLC on the ledger (claim target, hash, amount, and expiry), locks its outgoing HTLC to the next hop, and returns the HTLC descriptor.
+4. **Commit and settle.** Once the last router locks the final HTLC, the payer sends `COMMIT` to the receiver. The receiver verifies and claims that HTLC, then returns the `preimage`. (If an incoming HTLC still needs confirmation, `EXECUTE` or `COMMIT` replies *pending* and the payer polls until it finalizes.)
+5. **Fan-out.** The payer sends `SETTLE` with the `preimage` to every router so they can claim their incoming HTLCs immediately. If a router never receives `SETTLE`, it watches its outgoing network, extracts the `preimage` when the next hop claims, and claims upstream.
 
 ## Timeouts
 
-Every HTLC in a route has an expiry, and they decrease from the payer to the payee. A router must be able to claim its incoming HTLC after learning the preimage at the last possible moment, which is when its outgoing HTLC expires &mdash; or later, because a network opens its refund path by its own clock, which can lag behind wall time. So the payer gives each router a gap between its two HTLCs: the router's announced **incoming delta** (its incoming network's claim margin plus its outgoing network's **outgoing lag**, see the tables in [layers](@/docs/layers.md), unless the router's operator sets it otherwise), which carries all the slack the router wants, plus one minute for the time the payment itself takes to set up. The payee's HTLC gets the payee's own margin (carried in its invoice, or the network's default).
+Every HTLC has an expiry, decreasing from payer to payee. If a router learns the preimage at the last possible moment (when its outgoing HTLC expires, plus any clock lag before that network opens refunds), it still needs enough time to claim its incoming HTLC.
 
-The payer's lock therefore grows with every hop. For a payment from Arkade through Cashu and Rootstock to a Fedimint payee:
+Payers give each hop its announced **incoming delta** (incoming claim margin plus outgoing clock lag; see [layers](@/docs/layers.md)) plus one extra minute for payment setup. The payee's leg uses the margin in its invoice or the network default.
+
+Because deltas stack, the payer's lock time grows with each hop:
 
 | Leg | Received on | Expires after |
 |---|---|---|
@@ -43,17 +39,15 @@ The payer's lock therefore grows with every hop. For a payment from Arkade throu
 | router 2 → router 3 | Rootstock | 122 min |
 | router 3 → payee | Fedimint | 41 min |
 
-A successful payment settles in seconds, and these times only matter when it fails: they are how long funds can stay locked. Routers also cap how long an incoming HTLC may run (`max_htlc_secs`, three days by default) and refuse a `PREPARE` that asks for longer, before anything is locked. Some networks additionally constrain what they can receive: an Arkade HTLC must end before its coins' batch expires (see [layers](@/docs/layers.md)).
+Normal payments settle in seconds; expiries only matter when a payment stalls. Routers refuse `PREPARE` requests whose incoming lock would exceed `max_htlc_secs` (three days by default). Some layers add their own bounds: for example, an Arkade HTLC must expire before its batch does.
 
 ## Failures and refunds
 
 {{<video name="failures" title="What if it breaks?" />}}
 
-A payment can stop midway: a router goes offline, the payee never claims, a claim transaction fails. Nobody can take funds that were not theirs (claiming needs the preimage), but HTLCs already locked stay locked until they expire. Then:
+If a router drops offline, the payee never claims, or a claim transaction fails, nobody can steal the funds (claiming requires the preimage), and locked HTLCs wait out their timeouts:
 
-- Each party whose outgoing HTLC was never claimed refunds it to itself once it expires, on its own, without asking anyone.
-- A router whose outgoing HTLC was claimed learns the preimage from that claim and has its incoming delta left to claim upstream. If it was offline, it still gets paid as long as it is back before its incoming HTLC expires.
-- Refunds need the node to run its checks: routers always run, but a wallet is stateless between commands, so run `cassis-wallet sync` to let it settle its payments and refund expired HTLCs. Until then, the payment shows as pending.
-- Upfront fees already charged by a router that locked its HTLC are not given back, as it did pay to lock it.
-
-The longest wait is the payer's lock, the first row of the table above. Some ledgers count expiries in blocks, which can make a refund go through a few blocks later than planned.
+- **Unclaimed outgoing HTLCs** are refunded by their sender once they expire, with no cooperation needed. Block-height timelocks may clear a few blocks after the target wall time.
+- **Claimed outgoing HTLCs** reveal the preimage on the ledger, giving the router its incoming delta window to come back online and claim upstream.
+- **Stateless CLI wallets** don't run in the background: run `cassis-wallet sync` to claim settled payments and refund expired HTLCs (`cassis-routerd` does this continuously).
+- **Upfront fees** charged by routers that already locked their outgoing HTLC are not refunded, since they paid network fees to lock.

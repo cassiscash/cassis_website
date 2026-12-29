@@ -13,12 +13,12 @@
 
   <div class="mx-auto grid max-w-[1400px] items-center gap-10 px-6 py-10 md:px-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:py-12">
     <div class="flex min-w-0 flex-col items-start">
-      <h1 class="m-0 max-w-[760px] font-outfit text-[clamp(3rem,7vw,6.2rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase">Seamless payments across layers</h1>
+      <h1 class="m-0 max-w-[760px] font-outfit text-[clamp(3rem,7vw,6.2rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase">Payments across Bitcoin layers</h1>
       <p class="mt-5 max-w-[640px] text-lg leading-[1.6] text-ink2 md:text-xl">
-        Bitcoin now has many layers, and new ones keep arriving &mdash; each with its own tradeoffs, benefits and advantages.
+        Bitcoin has many layers, and new ones keep showing up. Each makes different tradeoffs.
       </p>
       <p class="mt-5 max-w-[640px] text-lg leading-[1.6] text-ink2 md:text-xl">
-        Cassis lets everyone pick the layer they prefer and still pay anyone else. Wallets stay focused on a single layer and new layers don&rsquo;t have to bootstrap their own payment ecosystem from scratch.
+        Cassis lets you hold sats on whichever layer you prefer and still pay anyone else. Wallets stay focused on a single layer, and new layers plug into existing users on day one.
       </p>
       <div class="mt-7 flex flex-wrap gap-4">
         <a class="inline-flex items-center justify-center gap-2.5 border-[3px] border-ink bg-ink px-8 py-3.5 font-space text-sm font-bold tracking-[0.08em] uppercase text-white no-underline shadow-s transition-[transform,box-shadow] duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#2b2b2b]" href="{{ get_url(path='@/docs/quickstart.md') }}">
@@ -429,8 +429,8 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
     </span>
     <div>
-      <h2 class="m-0 font-space text-[0.85rem] font-extrabold tracking-[0.06em] uppercase">Pick the layer you prefer</h2>
-      <p class="mt-1 text-[0.8rem] text-ink2">Every layer has its own tradeoffs and strengths. Use what fits you and still pay anyone.</p>
+      <h2 class="m-0 font-space text-[0.85rem] font-extrabold tracking-[0.06em] uppercase">Use the layer you want</h2>
+      <p class="mt-1 text-[0.8rem] text-ink2">Hold funds where it makes sense for you and still pay anyone.</p>
     </div>
   </article>
   <article class="flex items-center gap-4 border-b-[3px] border-ink px-6 py-5 md:border-r-[3px] md:border-b-0 md:px-9 md:py-5 md:last:border-r-0">
@@ -438,8 +438,8 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" /><path d="M3 10h18" /></svg>
     </span>
     <div>
-      <h2 class="m-0 font-space text-[0.85rem] font-extrabold tracking-[0.06em] uppercase">Thin layer for wallets</h2>
-      <p class="mt-1 text-[0.8rem] text-ink2">Wallets stay focused on their single layer &mdash; no multi-protocol bloat.</p>
+      <h2 class="m-0 font-space text-[0.85rem] font-extrabold tracking-[0.06em] uppercase">Single-layer wallets</h2>
+      <p class="mt-1 text-[0.8rem] text-ink2">Wallets keep their own keys and SDK. No multi-network bloat.</p>
     </div>
   </article>
   <article class="flex items-center gap-4 px-6 py-5 md:px-9 md:py-5">
@@ -448,7 +448,7 @@
     </span>
     <div>
       <h2 class="m-0 font-space text-[0.85rem] font-extrabold tracking-[0.06em] uppercase">Direct, atomic hops</h2>
-      <p class="mt-1 text-[0.8rem] text-ink2">Payers talk directly to every node over Iroh, while HTLCs keep every hop atomic.</p>
+      <p class="mt-1 text-[0.8rem] text-ink2">Payers connect directly to every hop over Iroh. HTLCs make settlement atomic.</p>
     </div>
   </article>
 </section>
@@ -464,10 +464,10 @@
       </div>
       <h2 class="m-0 max-w-[680px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Let a hundred Bitcoin layers bloom</h2>
       <p class="mt-6 max-w-[600px] text-base leading-[1.75] text-ink2">
-        Bitcoin has many layers today &mdash; Lightning, Liquid, Cashu, Fedimint, Arkade, Rootstock, Citrea, Licash, Bark &mdash; and new ones keep arriving. Each layer has its own tradeoffs, benefits and advantages, and it is of immense benefit to Bitcoin when people can simply pick the layer they prefer.
+        Until now, every new Bitcoin layer had to build its own merchant and wallet network from scratch. Users ended up stuck in silos or leaning on centralized swap services.
       </p>
       <p class="mt-5 max-w-[600px] text-base leading-[1.75] text-ink2">
-        Until now, every new layer faced the tall order of bootstrapping its own intra-layer payment ecosystem from scratch. By making inter-layer payments seamless, Cassis encourages the creation of new layers with novel tradeoffs that wouldn&rsquo;t have been worth investing in before &mdash; such as new Cashu mint designs, protocols that aren&rsquo;t fully trustless but beat costly trustless setups or fragile custodial wallets, or new experiments in privacy that rethink custodianship.
+        With Cassis, any network that supports hash time-locked contracts (HTLCs) connects to the rest. That makes it practical to experiment with new Cashu mints, federation setups, rollups, and privacy models without splitting liquidity.
       </p>
       <div class="mt-8 flex flex-col gap-3">
         <article class="grid grid-cols-[auto_1fr] gap-4 border-2 border-ink bg-card p-4">
@@ -476,7 +476,7 @@
           </span>
           <div>
             <h3 class="m-0 font-space text-[0.82rem] font-extrabold tracking-[0.04em] uppercase">Wallets stay single-layer</h3>
-            <p class="mt-1 text-[0.8rem] leading-[1.6] text-ink2">Wallets don&rsquo;t have to implement multiple layer protocols. They stay focused on their single layer and <a href="{{ get_url(path='@/docs/wallets.md') }}" class="font-semibold text-ink underline decoration-2 underline-offset-[3px] hover:text-cassis">integrate Cassis right into their payment flows</a> as a thin layer on top of their normal operation.</p>
+            <p class="mt-1 text-[0.8rem] leading-[1.6] text-ink2">Wallets don&rsquo;t need to speak ten protocols. They manage their own layer and <a href="{{ get_url(path='@/docs/wallets.md') }}" class="font-semibold text-ink underline decoration-2 underline-offset-[3px] hover:text-cassis">embed Cassis</a> for cross-layer routing.</p>
           </div>
         </article>
         <article class="grid grid-cols-[auto_1fr] gap-4 border-2 border-ink bg-card p-4">
@@ -484,8 +484,8 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
           </span>
           <div>
-            <h3 class="m-0 font-space text-[0.82rem] font-extrabold tracking-[0.04em] uppercase">No ecosystem bootstrapping tax</h3>
-            <p class="mt-1 text-[0.8rem] leading-[1.6] text-ink2">Any layer that can lock a payment to a hash and timeout immediately plugs into every user and merchant on every other layer.</p>
+            <h3 class="m-0 font-space text-[0.82rem] font-extrabold tracking-[0.04em] uppercase">No bootstrapping tax</h3>
+            <p class="mt-1 text-[0.8rem] leading-[1.6] text-ink2">Any layer that can lock sats to a hash and timeout can pay and get paid by every other layer.</p>
           </div>
         </article>
       </div>
@@ -505,7 +505,7 @@
       </div>
       <div class="border-[3px] border-ink bg-card p-5 shadow-s">
         <p class="m-0 text-[0.85rem] leading-[1.65] text-ink2">
-          <strong class="font-space uppercase text-ink">Atomic by default:</strong> every hop along a route is a simple hash time-locked contract (HTLC) locked to the receiver&rsquo;s payment hash. When the receiver reveals the secret to claim the final hop, every upstream hop settles &mdash; or if anything stalls, expires and refunds.
+          <strong class="font-space uppercase text-ink">Atomic by construction:</strong> every hop is an HTLC locked to the receiver&rsquo;s payment hash. When the receiver reveals the preimage to claim the last hop, upstream hops settle. If anything stalls, locks expire and refund.
         </p>
       </div>
     </div>
@@ -517,9 +517,9 @@
   <div class="mx-auto max-w-[1400px] px-6 md:px-12">
     <div class="mb-5 flex items-center gap-3">
       <span class="inline-block h-3 w-3 bg-cassis"></span>
-      <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-ink2">Beyond simple transfers</p>
+      <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-ink2">Commerce</p>
     </div>
-    <h2 class="m-0 max-w-[760px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Built for merchants, creators and real commerce</h2>
+    <h2 class="m-0 max-w-[760px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Built for merchants and everyday payments</h2>
     <div class="mt-12 grid gap-8 lg:grid-cols-2">
       <article class="flex flex-col justify-between border-[3px] border-ink bg-card p-6 shadow-m md:p-8">
         <div>
@@ -530,15 +530,15 @@
             <h3 class="m-0 font-outfit text-[1.45rem] leading-[1.05] font-black tracking-[-0.03em] uppercase">Noncustodial offline receiving</h3>
           </div>
           <p class="mt-5 text-[0.92rem] leading-[1.7] text-ink2">
-            Layers like <strong class="text-ink">Cashu, Arkade, Fedimint, Rootstock, Liquid, Citrea and Bark</strong> support asynchronous HTLC creation &mdash; locking funds to a recipient without requiring them to be online at that moment.
+            On layers with async HTLCs (<strong class="text-ink">Cashu, Arkade, Fedimint, Rootstock, Liquid, Citrea, Bark, and Bitcoin</strong>), senders can lock funds to a public key while the recipient is offline.
           </p>
           <p class="mt-4 text-[0.92rem] leading-[1.7] text-ink2">
-            With a few adjustments, a payee can stay <strong class="text-ink">completely offline</strong> while a gateway receives any number of payments on their behalf <strong class="text-ink">noncustodially</strong>. Merchants and online creators can accept payments 24/7 without keeping a hot signing wallet exposed on a server.
+            A gateway can accept incoming payments 24/7 on your behalf without ever taking custody, so merchants don&rsquo;t have to keep a hot wallet online.
           </p>
         </div>
         <div class="mt-6 pt-2">
           <a href="{{ get_url(path='@/docs/offline-payments.md') }}" class="inline-flex items-center gap-2 font-space text-xs font-extrabold tracking-[0.08em] uppercase text-ink underline decoration-2 underline-offset-[4px] hover:text-cassis">
-            More on offline payments &rarr;
+            Offline payments &rarr;
           </a>
         </div>
       </article>
@@ -552,15 +552,15 @@
             <h3 class="m-0 font-outfit text-[1.45rem] leading-[1.05] font-black tracking-[-0.03em] uppercase">Cassis Order Protocol (COP)</h3>
           </div>
           <p class="mt-5 text-[0.92rem] leading-[1.7] text-ink2">
-            The <strong class="text-ink">Cassis Order Protocol</strong> provides a totally new way to buy things, subscribe to services, calculate fiat prices, place orders from a menu, and handle any other commercial interaction <strong class="text-ink">without leaving your wallet</strong>.
+            <strong class="text-ink">COP</strong> lets wallets render menus, carts, fiat prices, subscriptions, and refunds natively over an encrypted peer-to-peer stream.
           </p>
           <p class="mt-4 text-[0.92rem] leading-[1.7] text-ink2">
-            COP is almost infinitely flexible without compromising interoperability, security or privacy &mdash; and <strong class="text-ink">without making use of web technologies</strong>, browsers or third-party checkout pages.
+            No embedded browsers, domain names, TLS certificates, or third-party checkout pages. The wallet draws the UI with its own components and confirms money only on its own payment screen.
           </p>
         </div>
         <div class="mt-6 pt-2">
           <a href="{{ get_url(path='@/docs/cop.md') }}" class="inline-flex items-center gap-2 font-space text-xs font-extrabold tracking-[0.08em] uppercase text-ink underline decoration-2 underline-offset-[4px] hover:text-cassis">
-            Explore the Cassis Order Protocol &rarr;
+            Order Protocol (COP) &rarr;
           </a>
         </div>
       </article>
@@ -573,11 +573,11 @@
   <div class="mx-auto max-w-[1400px] px-6 md:px-12">
     <div class="mb-5 flex items-center gap-3">
       <span class="inline-block h-3 w-3 bg-cassis"></span>
-      <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-ink2">Routes across the bitcoin stack</p>
+      <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-ink2">Supported layers</p>
     </div>
     <h2 class="m-0 max-w-[680px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Any source, any destination</h2>
     <p class="mt-6 max-w-[640px] text-base leading-[1.75] text-ink2">
-      Currently Cassis has implementations for
+      Cassis currently supports
       <a href="{{ get_url(path='@/docs/layers.md#arkade') }}" class="font-semibold text-ink underline decoration-arkade decoration-2 underline-offset-[3px] hover:text-arkade">Arkade</a>,
       <a href="{{ get_url(path='@/docs/layers.md#liquid') }}" class="font-semibold text-ink underline decoration-liquid decoration-2 underline-offset-[3px] hover:text-liquid">Liquid</a>,
       <a href="{{ get_url(path='@/docs/layers.md#fedimint') }}" class="font-semibold text-ink underline decoration-fedimint decoration-2 underline-offset-[3px] hover:text-fedimint">Fedimint</a>,
@@ -587,9 +587,9 @@
       <a href="{{ get_url(path='@/docs/layers.md#cashu') }}" class="font-semibold text-ink underline decoration-cashu decoration-2 underline-offset-[3px] hover:text-cashu">Cashu</a>,
       <a href="{{ get_url(path='@/docs/layers.md#bark') }}" class="font-semibold text-ink underline decoration-bark decoration-2 underline-offset-[3px] hover:text-bark">Bark</a>,
       <a href="{{ get_url(path='@/docs/layers.md#spark') }}" class="font-semibold text-ink underline decoration-2 underline-offset-[3px]">Spark</a>,
-      <a href="{{ get_url(path='@/docs/layers.md#lightning') }}" class="font-semibold text-ink underline decoration-lightning decoration-2 underline-offset-[3px] hover:text-ink">Lightning</a> and
-      <a href="{{ get_url(path='@/docs/layers.md#bitcoin') }}" class="font-semibold text-ink underline decoration-2 underline-offset-[3px]">Bitcoin</a> itself,
-      and new layers can be added easily as long as they support HTLCs.
+      <a href="{{ get_url(path='@/docs/layers.md#lightning') }}" class="font-semibold text-ink underline decoration-lightning decoration-2 underline-offset-[3px] hover:text-ink">Lightning</a>, and
+      <a href="{{ get_url(path='@/docs/layers.md#bitcoin') }}" class="font-semibold text-ink underline decoration-2 underline-offset-[3px]">Bitcoin</a>.
+      Adding another layer only requires HTLC support.
     </p>
     <div class="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
       <article class="border-[3px] border-ink bg-card p-6 shadow-m md:p-8">
@@ -602,7 +602,7 @@
           <span class="inline-flex items-center border-2 border-ink px-3.5 py-1.5 font-space text-[0.78rem] font-extrabold tracking-[0.05em] uppercase text-white shadow-s" style="background: var(--color-cashu);">Cashu</span>
         </div>
         <p class="mt-5 text-[0.85rem] leading-[1.7] text-ink2">
-          An Arkade user pays a Cashu user. Even if no router bridges that specific Cashu mint to Arkade directly, the payment routes seamlessly through a Liquid intermediary.
+          An Arkade user pays a Cashu mint. Even without a direct Arkade-to-mint router, the payment hops through Liquid automatically.
         </p>
       </article>
       <article class="border-[3px] border-ink bg-card p-6 shadow-m md:p-8">
@@ -615,12 +615,12 @@
           <span class="inline-flex items-center border-2 border-ink px-3.5 py-1.5 font-space text-[0.78rem] font-extrabold tracking-[0.05em] uppercase text-ink shadow-s" style="background: var(--color-lightning);">Lightning</span>
         </div>
         <p class="mt-5 text-[0.85rem] leading-[1.7] text-ink2">
-          A router bridges Rootstock and a Fedimint federation, letting a Rootstock user hop through that federation to pay any Lightning payee.
+          A Rootstock user hops through a Fedimint router to pay a standard Lightning payee.
         </p>
       </article>
     </div>
     <p class="mt-8 max-w-[640px] text-base leading-[1.75] text-ink2">
-      Users only ever touch the layer they are comfortable with. See the <a href="{{ get_url(path='@/docs/layers.md') }}" class="font-semibold text-ink underline decoration-2 underline-offset-[3px]">full layer list</a>.
+      Each user only touches their own layer. See the <a href="{{ get_url(path='@/docs/layers.md') }}" class="font-semibold text-ink underline decoration-2 underline-offset-[3px]">layer reference</a>.
     </p>
   </div>
 </section>
@@ -631,14 +631,14 @@
     <div>
       <div class="mb-5 flex items-center gap-3">
         <span class="inline-block h-3 w-3 bg-amber"></span>
-        <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-white/60">Direct peer-to-peer communication</p>
+        <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-white/60">Peer-to-peer transport</p>
       </div>
-      <h2 class="m-0 max-w-[680px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase text-white">Fast, direct <span class="text-amber">connections</span> with every hop.</h2>
+      <h2 class="m-0 max-w-[680px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase text-white">Direct <span class="text-amber">connections</span> to every hop.</h2>
       <p class="mt-6 max-w-[600px] text-base leading-[1.8] text-white/65">
-        Instead of relaying messages blindly down a chain of nodes, Cassis uses <strong class="text-white">Iroh</strong> so the payer communicates directly with every node in the route &mdash; including the receiver. Payments are fast and simple, with far less room for mysterious routing failures.
+        Cassis doesn&rsquo;t pass messages blindly down a chain of nodes. The payer connects directly to every router and to the receiver over <strong class="text-white">Iroh</strong>, so dead hops show up immediately instead of causing mystery failures.
       </p>
       <p class="mt-4 max-w-[600px] text-base leading-[1.8] text-white/65">
-        Payment speed is only constrained by how long it takes to issue an HTLC on each layer &mdash; and on most layers, that is instant.
+        Payments settle as fast as each layer can lock an HTLC, which on most layers is instant.
       </p>
     </div>
     <div class="flex flex-col gap-6">
@@ -648,7 +648,7 @@
         </span>
         <div>
           <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Direct to every hop via Iroh</h3>
-          <p class="mt-1 text-[0.85rem] leading-[1.7] text-white/60">The payer coordinates directly with each router and the receiver over encrypted peer-to-peer connections, getting immediate feedback if a hop is unavailable.</p>
+          <p class="mt-1 text-[0.85rem] leading-[1.7] text-white/60">Encrypted peer-to-peer connections from the payer to each router and the receiver.</p>
         </div>
       </div>
       <div class="grid grid-cols-[auto_1fr] items-start gap-4">
@@ -656,8 +656,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
         </span>
         <div>
-          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Run from home behind NAT</h3>
-          <p class="mt-1 text-[0.85rem] leading-[1.7] text-white/60">Because Iroh handles NAT traversal out of the box, home router nodes and merchants can operate from home behind NAT with no port forwarding or static IPs.</p>
+          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Runs behind home NAT</h3>
+          <p class="mt-1 text-[0.85rem] leading-[1.7] text-white/60">Iroh handles NAT traversal automatically. Routers and merchants can run from home without port forwarding or static IPs.</p>
         </div>
       </div>
       <div class="grid grid-cols-[auto_1fr] items-start gap-4">
@@ -665,8 +665,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
         </span>
         <div>
-          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Optional Tor privacy</h3>
-          <p class="mt-1 text-[0.85rem] leading-[1.7] text-white/60">Iroh supports Tor, so any peer can remain completely private if they want to &mdash; though home routing and direct home receiving work without needing Tor.</p>
+          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Optional Tor and Nym</h3>
+          <p class="mt-1 text-[0.85rem] leading-[1.7] text-white/60">Peers can route traffic through relays, Tor, or Nym to hide their IP addresses.</p>
         </div>
       </div>
       <div class="grid grid-cols-[auto_1fr] items-start gap-4">
@@ -675,7 +675,7 @@
         </span>
         <div>
           <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Open routing &amp; local pathfinding</h3>
-          <p class="mt-1 text-[0.85rem] leading-[1.7] text-white/60">Anyone holding funds on two or more networks can run a router and earn fees. Routers announce their pairs on Nostr and payers compute routes locally.</p>
+          <p class="mt-1 text-[0.85rem] leading-[1.7] text-white/60">Anyone holding liquidity on two or more networks can run a router. Routers announce on Nostr; wallets pick routes locally.</p>
         </div>
       </div>
     </div>
