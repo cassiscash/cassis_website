@@ -192,12 +192,13 @@
         <div class="prose">
           <p>In a standard Cassis payment, the payer connects directly to the receiver to lock the final hop and obtain the preimage. That requires the receiver's wallet to be online when the payment happens.</p>
 <p>Requiring an always-on wallet is fine when two people are actively coordinating, but in practice many payments happen asynchronously. Merchants and online stores need to accept payments without keeping a hot wallet exposed on a server, creators want to receive tips or sales passively, and even everyday peer-to-peer payments between friends often happen when the recipient's phone is in their pocket with no connection.</p>
-<p>On networks that support asynchronous HTLC creation — where a sender can lock an HTLC to a recipient's public key without the recipient signing anything at that moment, such as <a href="https://cassis.cash/docs/layers/#cashu">Cashu</a>, <a href="https://cassis.cash/docs/layers/#arkade">Arkade</a>, <a href="https://cassis.cash/docs/layers/#liquid">Liquid</a>, <a href="https://cassis.cash/docs/layers/#rootstock">Rootstock</a>, <a href="https://cassis.cash/docs/layers/#citrea">Citrea</a>, <a href="https://cassis.cash/docs/layers/#licash">Licash</a> and <a href="https://cassis.cash/docs/layers/#bark">Bark</a> — Cassis handles offline receiving through two auxiliary parties:</p>
+<p>On networks that support asynchronous HTLC creation — where a sender can lock an HTLC to a recipient's public key without the recipient signing anything at that moment, such as <a href="https://cassis.cash/docs/layers/#cashu">Cashu</a>, <a href="https://cassis.cash/docs/layers/#arkade">Arkade</a>, <a href="https://cassis.cash/docs/layers/#liquid">Liquid</a>, <a href="https://cassis.cash/docs/layers/#rootstock">Rootstock</a>, <a href="https://cassis.cash/docs/layers/#citrea">Citrea</a> and <a href="https://cassis.cash/docs/layers/#bark">Bark</a> — Cassis handles offline receiving through two auxiliary parties:</p>
 <ul>
 <li><strong>A gateway</strong> (inspired by a Fedimint design), which acts as the destination of the Cassis route and shares a network with the final payee.</li>
 <li><strong>A preimage server</strong>, which holds the payment preimage and only releases it to the gateway once the gateway proves it has locked a new HTLC to the final payee.</li>
 </ul>
 <p>Cassis supports two ways of running this flow: pre-created invoices and full delegation. In both, the payee signs a <strong>receive authorization</strong> naming both the gateway and the preimage server, with limits on validity, amount, networks, description and the minimum final timeout. A <em>single</em> authorization covers one invoice; a <em>standing</em> one lets the gateway issue invoices alone.</p>
+<p>This does not work on <a href="https://cassis.cash/docs/layers/#licash">Licash</a>, Lightning or Spark: there, only the payee itself, online, can verify an HTLC made to it, so a preimage server could not check that the gateway paid.</p>
 <h2 id="1-pre-created-invoices">1. Pre-created invoices</h2>
 <p>In the first mode, the final payee creates the invoice ahead of time.</p>
 <p>The invoice points to the <strong>gateway</strong> as the destination node for the Cassis route, so the payer knows to route the payment there. However, the invoice also carries two signatures: one from the <strong>final payee</strong> authorizing the gateway to receive the payment on their behalf, and one from the <strong>gateway</strong> itself. When the payer reads the invoice, they can see they are actually paying the final payee and verify that the gateway was authorized to take the payment. The payee's signed authorization was also handed to the preimage server, under which it issued the payment hash.</p>
@@ -220,6 +221,25 @@
 <li>When the Cassis payment arrives at the gateway, the gateway already knows it can talk to that same preimage server: it locks a long-lived HTLC to the final payee, presents it to the preimage server, gets the preimage back, and settles the incoming route.</li>
 <li>Just as in the first mode, the preimage server stores the HTLC descriptors and parameters for every payment that arrived. When the final payee comes back online, they connect to the preimage server and claim all their pending payments.</li>
 </ol>
+<h2 id="choosing-a-gateway-and-a-preimage-server">Choosing a gateway and a preimage server</h2>
+<p>You pick both yourself, and they should be run by different people: together they could steal a payment. In a wallet that supports receiving offline, each one can be given as:</p>
+<ul>
+<li><strong>a web address</strong>, such as <code>gateway.example.com</code>. The wallet fetches that page over HTTPS and reads the address its operator published in it;</li>
+<li><strong>its own address</strong>, such as <code>cassis-gateway://&lt;key&gt;</code> or <code>cassis-preimage-server://&lt;key&gt;</code>, optionally with <code>?_relay=&lt;relay&gt;</code>;</li>
+<li><strong>its key</strong> alone, 64 hexadecimal characters.</li>
+</ul>
+<p>The wallet looks a web address up only once, when you register, and keeps the key it found. If the page changes later, nothing changes for you.</p>
+<p>Once registered, the wallet has a <code>cop://</code> link that anyone can open to pay you while you are offline, any number of times. It can ask for a fixed amount, in bitcoin or in a currency the gateway converts from, or let the payer choose. When the wallet opens again, it claims what arrived.</p>
+<p>With the <a href="https://cassis.cash/docs/quickstart/">command-line wallet</a>, <code>authorize</code> registers and prints the link, and <code>redeem</code> claims:</p>
+<pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cassis-wallet authorize \</span></span>
+<span class="giallo-l"><span>    --gateway gateway.example.com \</span></span>
+<span class="giallo-l"><span>    --preimage-server preimage-server.example.com \</span></span>
+<span class="giallo-l"><span>    --max-amount-msat 100000000</span></span>
+<span class="giallo-l"><span>$ cassis-wallet redeem</span></span></code></pre><h3 id="for-operators">For operators</h3>
+<p><code>cassis-gateway</code> and <code>cassis-preimage-server</code> serve a page with their address, on <code>127.0.0.1:8081</code> and <code>127.0.0.1:8082</code> unless <code>listen</code> under <code>[web]</code> in their <code>config.toml</code> says otherwise. Put an HTTPS proxy in front of it and share its address. Any other page works too, with one of these in its <code>&lt;head&gt;</code>:</p>
+<pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="html"><span class="giallo-l"><span>&lt;</span><span style="color: #85E89D;">link</span><span style="color: #B392F0;"> rel</span><span>=</span><span style="color: #9ECBFF;">&quot;cassis-gateway&quot;</span><span style="color: #B392F0;"> href</span><span>=</span><span style="color: #9ECBFF;">&quot;cassis-gateway://&lt;key&gt;?_relay=&lt;relay&gt;&quot;</span><span>&gt;</span></span>
+<span class="giallo-l"><span>&lt;</span><span style="color: #85E89D;">link</span><span style="color: #B392F0;"> rel</span><span>=</span><span style="color: #9ECBFF;">&quot;cassis-preimage-server&quot;</span><span style="color: #B392F0;"> href</span><span>=</span><span style="color: #9ECBFF;">&quot;cassis-preimage-server://&lt;key&gt;?_relay=&lt;relay&gt;&quot;</span><span>&gt;</span></span></code></pre>
+<p>Serve it with the header <code>Access-Control-Allow-Origin: *</code>, or wallets that run in a browser cannot read it.</p>
 <h2 id="trust-model-and-future-improvements">Trust model and future improvements</h2>
 <p>This design splits responsibilities so that no single party has custody of the payee's funds:</p>
 <ul>
