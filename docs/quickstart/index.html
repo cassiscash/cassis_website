@@ -292,7 +292,12 @@ directories (<code>--home</code>).</p>
 mutinynet <em>Cashu</em> mint (see <a href="https://cassis.cash/docs/layers/">layers</a> for every network
 id):</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-sender enable arkade::mutinynet</span></span>
-<span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-receiver enable cashu::cashu.mutinynet.com</span></span></code></pre><h3 id="3-deposit-into-the-sender-wallet">3. Deposit into the sender wallet</h3>
+<span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-receiver enable cashu::cashu.mutinynet.com</span></span></code></pre>
+<p><code>citrea</code> (or <code>citrea::testnet</code>), <code>licash::&lt;hub host&gt;</code> and <code>bark</code> are
+enabled the same way. <code>bark</code> uses Second's mainnet Ark server,
+<code>bark::signet</code> uses its signet server, and any other server needs
+<code>--esplora-url</code> for its chain.</p>
+<h3 id="3-deposit-into-the-sender-wallet">3. Deposit into the sender wallet</h3>
 <p>Get a boarding address, send it some sats from the
 <a rel="external" href="https://faucet.mutinynet.com">faucet</a> and, once it confirms, onboard it
 into spendable funds:</p>
@@ -381,12 +386,12 @@ over Iroh while it runs. It claims, and refunds after failures, on its own.
 incoming network costs; <code>test_money</code> marks the announcement as test money,
 and this example uses the test relays so real nodes do not see it. See each
 network's notes in <a href="https://cassis.cash/docs/layers/">layers</a> before funding it: Rootstock
-wallets need gas for claims, and Arkade wallets must keep their coins inside
-a live batch. <code>cassis-wallet &lt;network kind&gt; --help</code> lists each wallet's
+and Citrea wallets need gas for claims, and Arkade wallets must keep their
+coins inside a live batch. <code>cassis-wallet &lt;network kind&gt; --help</code> lists each wallet's
 commands; a router's wallets are managed from its admin page.</p>
 <p>For a whole test network on one machine (local cashu mints, a fedimint
-federation and an arkade operator on mutinynet, Rootstock testnet, and
-scripts for payments of up to five hops and failure tests), see
+federation and an arkade operator on mutinynet, Rootstock and Citrea
+testnets, and scripts for payments of up to five hops and failure tests), see
 <a rel="external" href="https://github.com/cassiscash/cassis/tree/master/scripts/live"><code>scripts/live</code></a>
 in the repository.</p>
 <h2 id="next-steps">Next steps</h2>

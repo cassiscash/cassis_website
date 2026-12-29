@@ -369,19 +369,94 @@ little RBTC for gas</strong>, the payee included: without it the claim fails
 and the whole route stays locked until it expires. Both calls are paid in
 RBTC, which is pegged 1:1 to BTC, so the gas figures above convert
 directly to sats.</p>
+<h2 id="citrea"><span style="color:#f97316">●</span> Citrea</h2>
+<dl class="my-6 grid grid-cols-[12rem_1fr] border-[3px] border-ink bg-card shadow-m">
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase first:border-t-0">Protocol</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem] first:border-t-0"><a href="https://citrea.xyz">Citrea</a></dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">NetworkId</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]"><code>citrea</code> (mainnet), <code>citrea::testnet</code> (testnet4)</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">cBTC escrow in atomiq's <code>EscrowManager</code>, with a SHA-256 hashlock claim handler and a block-timestamp timelock refund handler</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC descriptor</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]"><code>amount_wei</code>, <code>refund_address</code>, <code>sequence</code> (salts the escrow), block-timestamp <code>refund_after</code>, and the compressed-secp256k1 <code>target</code> (the claimer's key; its Ethereum address is the escrow's claimer)</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Default incoming delta</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">10 min</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Outgoing lag</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">10 min</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Typical cost</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">≈10 sats to lock and ≈10 sats to claim (Cassis's default estimates), paid as cBTC gas by the sender and the claimer.</dd>
+</dl>
+<p>Citrea produces blocks every few seconds from a single sequencer, and its
+timelocks are block timestamps. Locking and claiming are contract calls, so
+<strong>the sender and the receiver each need a little cBTC for gas</strong>, the payee
+included: without it a claim fails and the route stays locked until it
+expires.</p>
+<h2 id="licash"><span style="color:#2dd4bf">●</span> Licash</h2>
+<dl class="my-6 grid grid-cols-[12rem_1fr] border-[3px] border-ink bg-card shadow-m">
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase first:border-t-0">Protocol</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem] first:border-t-0"><a href="https://github.com/lichenbtc-org/licash">Licash</a></dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">NetworkId</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]"><code>licash::&lt;host[:port]&gt;</code> (each hub is a separate network)</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">hash lock at the hub: notes locked to the payee's licash address, claimable with the preimage of the payment hash until a bitcoin height</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC descriptor</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">the hub's 32-byte lock id (<code>lock</code>) and the 99-byte <code>target</code> licash address (spend root, scan key and hold root); the hub certifies the lock</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Default incoming delta</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">40 min</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Outgoing lag</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">60 min</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Typical cost</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">≈1 sat to lock and ≈1 sat if refunded (Cassis's defaults); claiming costs nothing extra, paid out of the locked notes. Each hub sets its own fees.</dd>
+</dl>
+<p>Licash locks expire at a bitcoin height held by the hub: unix expiries are
+turned into heights at the chain's block time, as Fedimint does. Because
+heights can come early, Cassis keeps a four-block claim margin, at least 10
+minutes on fast chains. The hub refunds an expired lock by itself once it
+is expired at depth, and wallets follow their locks to pick the refund up
+and to resume a lock whose funding a restart interrupted.</p>
+<h2 id="bark"><span style="color:#b45309">●</span> Bark</h2>
+<dl class="my-6 grid grid-cols-[12rem_1fr] border-[3px] border-ink bg-card shadow-m">
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase first:border-t-0">Protocol</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem] first:border-t-0"><a href="https://second.tech">Bark</a> (Ark at a Second-style Ark server)</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">NetworkId</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]"><code>bark</code> (Second's mainnet server), <code>bark::signet</code> (Second's signet server), <code>bark::&lt;host[:port]&gt;</code> (any other server, with <code>esplora_url</code>)</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">bark HTLC VTXOs at the Ark server, between two users with the server as a neutral cosigner: the sender locks its VTXOs offchain, the receiver claims by revealing the preimage to the server, and the server cosigns the claim and hands the preimage to the sender. Once the chain passes the HTLC's expiry, a bitcoin height, the server cosigns the refund</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">HTLC descriptor</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">the HTLC VTXOs whole, each serialized in hex with the transactions leading to it (<code>vtxos</code>), and the compressed-secp256k1 <code>target</code> claim key</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Default incoming delta</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">30 h (Cassis's default; the adapter uses the server's exit delay plus margin, in blocks)</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Outgoing lag</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">90 min</dd>
+  <dt class="border-t-2 border-ink bg-alt px-4 py-2.5 font-space text-[0.72rem] font-extrabold tracking-[0.1em] uppercase">Typical cost</dt>
+  <dd class="m-0 border-t-2 border-ink px-4 py-2.5 text-[0.9rem]">No per-transfer fee in Cassis's defaults: locking and claiming are offchain and cosigned by the server. If the server stops cooperating, exiting publishes the HTLC VTXOs on-chain, with the fees paid from the wallet's on-chain balance.</dd>
+</dl>
+<p>HTLC VTXOs live in the server's rounds and expire with them, so a sender
+only locks coins that leave enough time to exit after the HTLC's expiry.
+A receiver can only exit with a claim if it starts the server's exit delay
+before that expiry, 144 blocks by default; that exit window is where
+Bark's 30 h incoming delta comes from. Claims and refunds move whole sats,
+with a 330 sat dust floor, and bark takes refunds by itself when it syncs
+after a bitcoin-height expiry. When the server does not cosign in time,
+the wallet publishes the HTLC VTXOs on-chain and its maintenance sweeps
+them once they can be spent.</p>
 <h2 id="cost-assumptions">Cost assumptions</h2>
-<p>The cost rows are network and operator fees only, in sats, checked on
-23 November 2026; they are not quotes. They use Cassis's own settings
-where it has them (0.1 sat/vB on Liquid, a max(1 sat, 1%) limit on
-Lightning) and each network's live schedule otherwise. Fixed fees dominate
-small payments; percentage fees scale with the amount, and mint and
-operator fees can change without notice. Each hop pays the fees of the
-network it locks on, so a route's total is the sum over its hops.</p>
+<p>The cost rows are network and operator fees only, in sats; they are not
+quotes. The rows for Lightning, Liquid, Arkade, Cashu, Fedimint and
+Rootstock were checked on 23 November 2026, while Citrea, Licash and Bark
+use Cassis's built-in defaults (10 sats, 1 sat per side, and no
+per-transfer fee). They use Cassis's own settings where it has them
+(0.1 sat/vB on Liquid, a max(1 sat, 1%) limit on Lightning) and each
+network's live schedule otherwise. Fixed fees dominate small payments;
+percentage fees scale with the amount, and mint and operator fees can
+change without notice. Each hop pays the fees of the network it locks on,
+so a route's total is the sum over its hops.</p>
 <p>The figures come from Blockstream Esplora (Liquid), the Arkade mainnet
 operator's published fee schedule, sampled Cashu mint keysets (0–100 ppk),
 Fedimint's LNv2 consensus fee schedule, Rootstock's public RPC and
-Blockscout gas statistics, and LND's routing defaults. Re-check them
-before pricing a route.</p>
+Blockscout gas statistics, LND's routing defaults, and Cassis's built-in
+cost defaults for Citrea, Licash and Bark. Re-check them before pricing a
+route.</p>
 
         </div>
         
