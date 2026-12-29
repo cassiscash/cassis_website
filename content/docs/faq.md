@@ -22,7 +22,7 @@ No. Existing wallets do not have to implement multiple layer protocols &mdash; t
 
 ## Can a merchant receive payments while offline?
 
-Yes, on layers that support asynchronous HTLC creation (such as Cashu, Arkade, Fedimint, Rootstock, Liquid, Citrea, Licash and Bark). A gateway can accept any number of incoming Cassis payments on the payee's behalf noncustodially while the payee's wallet is completely offline. See [offline payments](@/docs/offline-payments.md).
+Yes, on layers that support asynchronous HTLC creation (such as Cashu, Arkade, Fedimint, Rootstock, Liquid, Citrea and Bark). A gateway can accept any number of incoming Cassis payments on the payee's behalf noncustodially while the payee's wallet is completely offline. See [offline payments](@/docs/offline-payments.md).
 
 ## Why not just use Lightning?
 
