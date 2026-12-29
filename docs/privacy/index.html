@@ -83,6 +83,12 @@
       </li>
       
       <li>
+        <a href="https://cassis.cash/docs/fees/" class="block border-l-[3px] px-3.5 py-2.5 text-[0.9rem] no-underline hover:bg-cream hover:text-ink border-transparent font-medium text-ink2">
+          Fees
+        </a>
+      </li>
+      
+      <li>
         <a href="https://cassis.cash/docs/layers/" class="block border-l-[3px] px-3.5 py-2.5 text-[0.9rem] no-underline hover:bg-cream hover:text-ink border-transparent font-medium text-ink2">
           Layers
         </a>
@@ -145,6 +151,12 @@
       </li>
       
       <li>
+        <a href="https://cassis.cash/docs/fees/" class="block border-l-[3px] px-3.5 py-2 text-[0.85rem] no-underline hover:bg-cream hover:text-ink border-ink font-medium text-ink2">
+          Fees
+        </a>
+      </li>
+      
+      <li>
         <a href="https://cassis.cash/docs/layers/" class="block border-l-[3px] px-3.5 py-2 text-[0.85rem] no-underline hover:bg-cream hover:text-ink border-ink font-medium text-ink2">
           Layers
         </a>
@@ -190,7 +202,18 @@
           <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">How peer-to-peer communication over Iroh affects network privacy, from default connections to relays, Tor and Nym.</p>
         </div>
         <div class="prose">
-          <p>All peer-to-peer communication in Cassis — between payers, routing nodes and receivers — happens over <a rel="external" href="https://iroh.computer">Iroh</a>. Because peers are addressed by their cryptographic public key rather than by an IP address or domain name, neither routers (in their Nostr announcements) nor receivers (in their invoices) ever have to advertise their IP addresses.</p>
+          <figure class="doc-video">
+  <div class="doc-video-bar" aria-hidden="true"><i style="background: #ff5f56"></i><i style="background: #ffbd2e"></i><i style="background: #27c93f"></i><span>Who sees what?</span></div>
+  <video controls muted playsinline preload="none" poster="/videos/privacy.webp" aria-label="Who sees what?">
+    <source src="/videos/privacy.mp4" type="video/mp4">
+  </video>
+</figure>
+<p>All peer-to-peer communication in Cassis — between payers, routing nodes and receivers — happens over <a rel="external" href="https://iroh.computer">Iroh</a>. Because peers are addressed by their cryptographic public key rather than by an IP address or domain name, neither routers (in their Nostr announcements) nor receivers (in their invoices) ever have to advertise their IP addresses.</p>
+<h2 id="what-each-party-learns">What each party learns</h2>
+<p>A router sees its own hop: the networks and amounts on both sides, the timeouts, the payment hash, and the key the payer connects from. It is not given the invoice, the rest of the route or what is being bought.</p>
+<p>Every hop shares one payment hash, though, so routers on the same route that compare notes can tell they forwarded the same payment.</p>
+<p>The key a payer connects from is different for every peer, and always the same for that peer: two routers cannot link a payer by its key, but one router recognizes a payer that comes back, which is how it keeps track of the payer's <a href="https://cassis.cash/docs/fees/#credits">credits</a>. Invoices name another key, the one the wallet receives at.</p>
+<p>Each layer also has its own privacy. A Chaumian mint does not know who holds what, while locks and claims on a public chain are there for everyone to see. Cassis cannot add what a layer lacks.</p>
 <h2 id="direct-connections-by-default">Direct connections by default</h2>
 <p>Although peers do not advertise their IPs publicly, <strong>Iroh connections by default will try to connect directly to each other</strong>. After an initial handshake coordinated through an Iroh relay, the two endpoints attempt NAT hole-punching to establish a direct peer-to-peer link. When a direct connection succeeds, the two peers communicating on that leg learn each other's IP addresses.</p>
 <h2 id="relay-only-mode">Relay-only mode</h2>

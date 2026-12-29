@@ -83,6 +83,12 @@
       </li>
       
       <li>
+        <a href="https://cassis.cash/docs/fees/" class="block border-l-[3px] px-3.5 py-2.5 text-[0.9rem] no-underline hover:bg-cream hover:text-ink border-transparent font-medium text-ink2">
+          Fees
+        </a>
+      </li>
+      
+      <li>
         <a href="https://cassis.cash/docs/layers/" class="block border-l-[3px] px-3.5 py-2.5 text-[0.9rem] no-underline hover:bg-cream hover:text-ink border-transparent font-medium text-ink2">
           Layers
         </a>
@@ -145,6 +151,12 @@
       </li>
       
       <li>
+        <a href="https://cassis.cash/docs/fees/" class="block border-l-[3px] px-3.5 py-2 text-[0.85rem] no-underline hover:bg-cream hover:text-ink border-ink font-medium text-ink2">
+          Fees
+        </a>
+      </li>
+      
+      <li>
         <a href="https://cassis.cash/docs/layers/" class="block border-l-[3px] px-3.5 py-2 text-[0.85rem] no-underline hover:bg-cream hover:text-ink border-ink font-medium text-ink2">
           Layers
         </a>
@@ -190,15 +202,21 @@
           <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">How payees can receive payments while offline using a gateway and a preimage server.</p>
         </div>
         <div class="prose">
-          <p>In a standard Cassis payment, the payer connects directly to the receiver to lock the final hop and obtain the preimage. That requires the receiver's wallet to be online when the payment happens.</p>
+          <figure class="doc-video">
+  <div class="doc-video-bar" aria-hidden="true"><i style="background: #ff5f56"></i><i style="background: #ffbd2e"></i><i style="background: #27c93f"></i><span>Offline payments</span></div>
+  <video controls muted playsinline preload="none" poster="/videos/offline.webp" aria-label="Offline payments">
+    <source src="/videos/offline.mp4" type="video/mp4">
+  </video>
+</figure>
+<p>In a standard Cassis payment, the payer connects directly to the receiver to lock the final hop and obtain the preimage. That requires the receiver's wallet to be online when the payment happens.</p>
 <p>Requiring an always-on wallet is fine when two people are actively coordinating, but in practice many payments happen asynchronously. Merchants and online stores need to accept payments without keeping a hot wallet exposed on a server, creators want to receive tips or sales passively, and even everyday peer-to-peer payments between friends often happen when the recipient's phone is in their pocket with no connection.</p>
-<p>On networks that support asynchronous HTLC creation — where a sender can lock an HTLC to a recipient's public key without the recipient signing anything at that moment, such as <a href="https://cassis.cash/docs/layers/#cashu">Cashu</a>, <a href="https://cassis.cash/docs/layers/#arkade">Arkade</a>, <a href="https://cassis.cash/docs/layers/#liquid">Liquid</a>, <a href="https://cassis.cash/docs/layers/#rootstock">Rootstock</a>, <a href="https://cassis.cash/docs/layers/#citrea">Citrea</a> and <a href="https://cassis.cash/docs/layers/#bark">Bark</a> — Cassis handles offline receiving through two auxiliary parties:</p>
+<p>On networks that support asynchronous HTLC creation — where a sender can lock an HTLC to a recipient's public key without the recipient signing anything at that moment, such as <a href="https://cassis.cash/docs/layers/#cashu">Cashu</a>, <a href="https://cassis.cash/docs/layers/#arkade">Arkade</a>, <a href="https://cassis.cash/docs/layers/#fedimint">Fedimint</a>, <a href="https://cassis.cash/docs/layers/#bitcoin">Bitcoin</a>, <a href="https://cassis.cash/docs/layers/#liquid">Liquid</a>, <a href="https://cassis.cash/docs/layers/#rootstock">Rootstock</a>, <a href="https://cassis.cash/docs/layers/#citrea">Citrea</a> and <a href="https://cassis.cash/docs/layers/#bark">Bark</a> — Cassis handles offline receiving through two auxiliary parties:</p>
 <ul>
 <li><strong>A gateway</strong> (inspired by a Fedimint design), which acts as the destination of the Cassis route and shares a network with the final payee.</li>
 <li><strong>A preimage server</strong>, which holds the payment preimage and only releases it to the gateway once the gateway proves it has locked a new HTLC to the final payee.</li>
 </ul>
 <p>Cassis supports two ways of running this flow: pre-created invoices and full delegation. In both, the payee signs a <strong>receive authorization</strong> naming both the gateway and the preimage server, with limits on validity, amount, networks, description and the minimum final timeout. A <em>single</em> authorization covers one invoice; a <em>standing</em> one lets the gateway issue invoices alone.</p>
-<p>This does not work on <a href="https://cassis.cash/docs/layers/#licash">Licash</a>, Lightning or Spark: there, only the payee itself, online, can verify an HTLC made to it, so a preimage server could not check that the gateway paid.</p>
+<p>This does not work on <a href="https://cassis.cash/docs/layers/#licash">Licash</a>, <a href="https://cassis.cash/docs/layers/#lightning">Lightning</a> or <a href="https://cassis.cash/docs/layers/#spark">Spark</a>: there, only the payee itself, online, can verify an HTLC made to it, so a preimage server could not check that the gateway paid.</p>
 <h2 id="1-pre-created-invoices">1. Pre-created invoices</h2>
 <p>In the first mode, the final payee creates the invoice ahead of time.</p>
 <p>The invoice points to the <strong>gateway</strong> as the destination node for the Cassis route, so the payer knows to route the payment there. However, the invoice also carries two signatures: one from the <strong>final payee</strong> authorizing the gateway to receive the payment on their behalf, and one from the <strong>gateway</strong> itself. When the payer reads the invoice, they can see they are actually paying the final payee and verify that the gateway was authorized to take the payment. The payee's signed authorization was also handed to the preimage server, under which it issued the payment hash.</p>
@@ -248,7 +266,8 @@
 <li><strong>Final payee and gateway:</strong> There is <strong>no trust relationship</strong> between the final payee and the gateway.</li>
 </ul>
 <p>The preimage server is a trusted third party, but it is <strong>not custodial</strong>. Because the HTLC is locked to the final payee's public key, neither the preimage server nor the gateway can take the money on its own; stealing a payment would require the preimage server and the gateway to collude.</p>
-<p>In the future, the single preimage server can be replaced by a small federation — for example, three independent operators instead of one — using multiparty computation (MPC) or zero-knowledge proofs so that no single server is trusted on its own.</p>
+<p>The protocol already lets an authorization name a <strong>group</strong> of preimage servers and a threshold: how many of them must attest each payment hash, and check the HTLC to the payee on their own, before the preimage is released. <code>authorize</code> takes <code>--preimage-server</code> more than once and a <code>--preimage-threshold</code>, and the gateway talks to any server of the group as if it were one.</p>
+<p>What is missing is a server that works in a group: <code>cassis-preimage-server</code> is always a group of its own. In the future, two or more independent operators could compute each hash together with multiparty computation (MPC), or hold shares of the preimage, so that no single server is trusted on its own.</p>
 
         </div>
         

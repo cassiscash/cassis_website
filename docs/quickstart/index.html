@@ -83,6 +83,12 @@
       </li>
       
       <li>
+        <a href="https://cassis.cash/docs/fees/" class="block border-l-[3px] px-3.5 py-2.5 text-[0.9rem] no-underline hover:bg-cream hover:text-ink border-transparent font-medium text-ink2">
+          Fees
+        </a>
+      </li>
+      
+      <li>
         <a href="https://cassis.cash/docs/layers/" class="block border-l-[3px] px-3.5 py-2.5 text-[0.9rem] no-underline hover:bg-cream hover:text-ink border-transparent font-medium text-ink2">
           Layers
         </a>
@@ -145,6 +151,12 @@
       </li>
       
       <li>
+        <a href="https://cassis.cash/docs/fees/" class="block border-l-[3px] px-3.5 py-2 text-[0.85rem] no-underline hover:bg-cream hover:text-ink border-ink font-medium text-ink2">
+          Fees
+        </a>
+      </li>
+      
+      <li>
         <a href="https://cassis.cash/docs/layers/" class="block border-l-[3px] px-3.5 py-2 text-[0.85rem] no-underline hover:bg-cream hover:text-ink border-ink font-medium text-ink2">
           Layers
         </a>
@@ -195,6 +207,12 @@
 networks (Mutinynet and Liquid testnet): the sats are free and worth
 nothing. Cassis is experimental software under active development.</p>
 </blockquote>
+<figure class="doc-video">
+  <div class="doc-video-bar" aria-hidden="true"><i style="background: #ff5f56"></i><i style="background: #ffbd2e"></i><i style="background: #27c93f"></i><span>Buying a pizza, live on testnet</span></div>
+  <video controls muted playsinline preload="none" poster="/videos/demo.webp" aria-label="Buying a pizza, live on testnet">
+    <source src="/videos/demo.mp4" type="video/mp4">
+  </video>
+</figure>
 <p>The quickest way to see Cassis at work is to pick a wallet that speaks it,
 fill it from a faucet and spend those sats in the
 <a rel="external" href="https://demo-stores.cassis.cash/">demo stores</a>. The stores and the wallets
@@ -293,8 +311,8 @@ mutinynet <em>Cashu</em> mint (see <a href="https://cassis.cash/docs/layers/">la
 id):</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-sender enable arkade::mutinynet</span></span>
 <span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-receiver enable cashu::cashu.mutinynet.com</span></span></code></pre>
-<p><code>citrea</code> (or <code>citrea::testnet</code>), <code>licash::&lt;hub host&gt;</code> and <code>bark</code> are
-enabled the same way. <code>bark</code> uses Second's mainnet Ark server,
+<p><code>citrea</code> (or <code>citrea::testnet</code>), <code>licash::&lt;hub host&gt;</code>, <code>spark</code>, <code>bitcoin</code>
+and <code>bark</code> are enabled the same way. <code>bark</code> uses Second's mainnet Ark server,
 <code>bark::signet</code> uses its signet server, and any other server needs
 <code>--esplora-url</code> for its chain.</p>
 <h3 id="3-deposit-into-the-sender-wallet">3. Deposit into the sender wallet</h3>
@@ -343,6 +361,12 @@ The wallet is stateless between commands: nothing runs in the background.
 what moved:</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-sender sync</span></span>
 <span class="giallo-l"><span>$ cassis-wallet --home ~/.cassis-sender payments</span></span></code></pre><h2 id="run-a-router">Run a router</h2>
+<figure class="doc-video">
+  <div class="doc-video-bar" aria-hidden="true"><i style="background: #ff5f56"></i><i style="background: #ffbd2e"></i><i style="background: #27c93f"></i><span>Run a router</span></div>
+  <video controls muted playsinline preload="none" poster="/videos/router.webp" aria-label="Run a router">
+    <source src="/videos/router.mp4" type="video/mp4">
+  </video>
+</figure>
 <p>A router is its own daemon, <strong>cassis-routerd</strong>. It offers the directed
 routes you configure between two or more networks, for a fee.</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cargo install --path cassis-routerd</span></span></code></pre>
@@ -360,15 +384,15 @@ it wrote (keep its <code>mnemonic</code>):</p>
 <span class="giallo-l"><span>[[</span><span style="color: #B392F0;">routes</span><span>]]</span></span>
 <span class="giallo-l"><span>from =</span><span style="color: #9ECBFF;"> &quot;arkade::mutinynet&quot;</span></span>
 <span class="giallo-l"><span>to =</span><span style="color: #9ECBFF;"> &quot;cashu::cashu.mutinynet.com&quot;</span></span>
-<span class="giallo-l"><span>fee_base_msat =</span><span style="color: #79B8FF;"> 1000</span></span>
-<span class="giallo-l"><span>fee_ppm =</span><span style="color: #79B8FF;"> 500</span></span>
+<span class="giallo-l"><span>conditional_incoming_fee_msat =</span><span style="color: #79B8FF;"> 1000</span></span>
+<span class="giallo-l"><span>conditional_relative_fee_ppm =</span><span style="color: #79B8FF;"> 500</span></span>
 <span class="giallo-l"><span>test_money =</span><span style="color: #79B8FF;"> true</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>[[</span><span style="color: #B392F0;">routes</span><span>]]</span></span>
 <span class="giallo-l"><span>from =</span><span style="color: #9ECBFF;"> &quot;cashu::cashu.mutinynet.com&quot;</span></span>
 <span class="giallo-l"><span>to =</span><span style="color: #9ECBFF;"> &quot;arkade::mutinynet&quot;</span></span>
-<span class="giallo-l"><span>fee_base_msat =</span><span style="color: #79B8FF;"> 1000</span></span>
-<span class="giallo-l"><span>fee_ppm =</span><span style="color: #79B8FF;"> 500</span></span>
+<span class="giallo-l"><span>conditional_incoming_fee_msat =</span><span style="color: #79B8FF;"> 1000</span></span>
+<span class="giallo-l"><span>conditional_relative_fee_ppm =</span><span style="color: #79B8FF;"> 500</span></span>
 <span class="giallo-l"><span>test_money =</span><span style="color: #79B8FF;"> true</span></span></code></pre>
 <p>Each network's <code>mnemonic</code> is its wallet's BIP39 seed phrase (12 or 24 words),
 and the network's keys derive from it the way that network's own wallets do.
@@ -382,8 +406,15 @@ for its deposit addresses.</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cassis-routerd --data-dir ~/.cassis-router</span></span></code></pre>
 <p>It announces each configured direction on Nostr every 3h and serves payers
 over Iroh while it runs. It claims, and refunds after failures, on its own.
-<code>fee_base_msat</code> is the extra you charge, on top of what claiming on the
-incoming network costs; <code>test_money</code> marks the announcement as test money,
+A direction is only announced while the router has at least 5,000 sats to
+send on it.</p>
+<p><code>conditional_incoming_fee_msat</code> is a flat fee per payment and
+<code>conditional_relative_fee_ppm</code> a share of the amount, both paid only when
+the payment succeeds. Leave the first one out to charge what claiming on the
+incoming network costs. The router also charges <a href="https://cassis.cash/docs/fees/">upfront fees</a>
+where locking or refunding costs it something; change them with
+<code>upfront_always_outgoing_fee_msat</code>, <code>upfront_failure_fee_msat</code> and
+<code>upfront_hold_fee_ppm_per_hour</code>. <code>test_money</code> marks the announcement as test money,
 and this example uses the test relays so real nodes do not see it. See each
 network's notes in <a href="https://cassis.cash/docs/layers/">layers</a> before funding it: Rootstock
 and Citrea wallets need gas for claims, and Arkade wallets must keep their
@@ -397,7 +428,8 @@ in the repository.</p>
 <h2 id="next-steps">Next steps</h2>
 <ul>
 <li>Read <a href="https://cassis.cash/docs/how-it-works/">how it works</a> for the full mental model.</li>
-<li>See how routers announce themselves in <a href="https://cassis.cash/docs/path-finding/">path finding</a>.</li>
+<li>See how routers announce themselves in <a href="https://cassis.cash/docs/path-finding/">path finding</a>,
+and what they charge in <a href="https://cassis.cash/docs/fees/">fees</a>.</li>
 <li>Browse the source on <a rel="external" href="https://github.com/cassiscash/cassis">GitHub</a>.</li>
 </ul>
 
