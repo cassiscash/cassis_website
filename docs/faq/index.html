@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" type="image/png" href="https://cassis.cash/logo.png" /><meta name="description" content="Questions you might have about the Cassis protocol." />
+    <link rel="icon" type="image/png" href="https://cassis.cash/logo.png" /><meta name="description" content="Common questions about Cassis." />
     <meta property="og:site_name" content="Cassis" />
     <meta property="og:title" content="FAQ | Cassis" />
-    <meta property="og:description" content="Questions you might have about the Cassis protocol." />
+    <meta property="og:description" content="Common questions about Cassis." />
     <meta property="og:url" content="https://cassis.cash/docs/faq/" />
     <meta property="og:image" content="https://cassis.cash/logo.png" />
     <meta property="og:type" content="website" />
@@ -199,35 +199,39 @@
       <div class="min-w-0">
         <div class="mb-10 border-[3px] border-ink bg-cream px-7 py-6 shadow-m">
           <h1 class="m-0 font-outfit text-[clamp(1.9rem,3.5vw,2.8rem)] leading-none font-black tracking-[-0.03em] uppercase">FAQ</h1>
-          <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">Questions you might have about the Cassis protocol.</p>
+          <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">Common questions about Cassis.</p>
         </div>
         <div class="prose">
           <h2 id="what-problem-does-cassis-solve">What problem does Cassis solve?</h2>
-<p>Bitcoin is scaling through layers: Lightning, Liquid, Arkade, Bark, Spark, Cashu, Fedimint, Citrea, Licash and others being invented every day. A user of one of these networks can't pay someone on the other. Currently, the developers of such solutions have hacked a bridge solution using a centralized swap provider or Lightning gateway.</p>
-<p>Cassis abstracts the swap part into the pure <strong>HTLC</strong> level, makes it into an open and interoperable protocol that any of these networks can participate in and enables multi-hop routing. One can use <em>Lightning</em> where it makes sense, pay directly between <em>Liquid</em> and <em>Cashu</em>, or hop through two different <em>Fedimint</em> bridges before reaching the receiver at <em>Arkade</em>.</p>
+<p>Bitcoin is splitting across layers (Lightning, Liquid, Arkade, Bark, Spark, Cashu, Fedimint, Rootstock, Citrea, Licash) that can't natively pay each other. Today, cross-layer transfers rely on hardcoded swap services or centralized Lightning gateways.</p>
+<p>Cassis turns cross-layer HTLC swaps into an open multi-hop routing protocol. A Liquid user can pay a Cashu mint directly, or hop across two Fedimints to reach Arkade, without either wallet implementing the other's protocol.</p>
 <h2 id="can-a-router-steal-my-payment">Can a router steal my payment?</h2>
-<p>No. A router cannot redeem an HTLC without the <code>preimage</code> such that <code>sha256(R) == payment_hash</code>, and it cannot produce that preimage without the receiver revealing it. Once the receiver reveals it that is equivalent to the receiver issuing a receipt for the payment.</p>
-<p>Every hop is enforced by the network it sits on, using that layer's own HTLC construction, so the guarantee does not depend on the router's honesty. Each individual network can have bugs in its logic or be controlled by some malicious actor that may steal the HTLC, but that loss is part of the risk each router accepts when they decide to bridge that specific network.</p>
-<h2 id="does-this-system-need-its-own-wallet">Does this system need its own wallet?</h2>
-<p>No. Existing wallets do not have to implement multiple layer protocols — they can remain focused on their single layer and add Cassis as a thin layer on top of their normal operation.</p>
-<h2 id="can-a-merchant-receive-payments-while-offline">Can a merchant receive payments while offline?</h2>
-<p>Yes, on layers that support asynchronous HTLC creation (such as Cashu, Arkade, Fedimint, Rootstock, Liquid, Citrea and Bark). A gateway can accept any number of incoming Cassis payments on the payee's behalf noncustodially while the payee's wallet is completely offline. See <a href="https://cassis.cash/docs/offline-payments/">offline payments</a>.</p>
-<h2 id="why-not-just-use-lightning">Why not just use Lightning?</h2>
-<p>Lightning currently serves the purpose of being the glue between some of the existing layers, and because of its prevalence it's expected to play an important role in Cassis too. However, in practice, the bridging role Lightning plays today relies heavily on centralized gateways and swap providers (such as Boltz), and most wallet integrations hardcode these central players directly. Abstracting away that single-provider dependency into an open routing market would be a big win on its own — and we need a generic system that doesn't <em>require</em> Lightning as an intermediary and can evolve without it if necessary.</p>
-<p>For networks like Bark and Spark, for example, the Lightning gateway is centralized and can't be opted out of. For Fedimint it is in theory open, but most federations end up using the same gateway. Arkade has had problems in the past with their Lightning gateway going out of business, and the barrier to entry for running a Cashu mint is much higher today because it requires every mint operator to run its own Lightning node. In all these cases, Cassis can be a simpler and better solution.</p>
-<h2 id="how-does-cassis-compare-to-swap-services-like-boltz-atomiq-or-kaleidoswap">How does Cassis compare to swap services like Boltz, Atomiq, or Kaleidoswap?</h2>
+<p>No. Every hop is enforced by its own network's HTLC rules and can only be claimed with <code>R</code> where <code>sha256(R) == payment_hash</code>. Only the payee holds <code>R</code>, so revealing it proves the payee was paid.</p>
+<p>A broken or malicious ledger (like a rugging custodial mint) can still fail its own users, which is a risk routers opt into for the specific networks they choose to hold balances on.</p>
+<h2 id="does-cassis-require-a-multi-layer-wallet">Does Cassis require a multi-layer wallet?</h2>
+<p>No. Single-layer wallets keep their existing keys and SDK and embed Cassis purely for routing and orders.</p>
+<h2 id="can-merchants-receive-while-offline">Can merchants receive while offline?</h2>
+<p>Yes, on layers with async HTLCs (Cashu, Arkade, Fedimint, Rootstock, Liquid, Citrea, Bark, and Bitcoin). A gateway accepts incoming routes noncustodially while your wallet stays offline. See <a href="https://cassis.cash/docs/offline-payments/">offline payments</a>.</p>
+<h2 id="why-not-just-use-lightning-as-the-bridge">Why not just use Lightning as the bridge?</h2>
+<p>Lightning works great as one hop in Cassis, and will likely carry plenty of volume. In practice, though, "bridging via Lightning" today usually means hardcoding a single swap provider (like Boltz) or relying on a mandatory operator gateway:</p>
+<ul>
+<li>Bark and Spark route Lightning through fixed operator gateways.</li>
+<li>Most Fedimints share the same handful of Lightning gateways.</li>
+<li>Running a Cashu mint today forces every mint operator to manage a Lightning node and channel liquidity.</li>
+</ul>
+<p>Cassis replaces single-gateway bottlenecks with an open market of routers and doesn't force two non-Lightning layers to detour through Lightning when a direct router exists.</p>
+<h2 id="how-is-cassis-different-from-boltz-atomiq-or-kaleidoswap">How is Cassis different from Boltz, Atomiq, or Kaleidoswap?</h2>
 <figure class="doc-video">
   <div class="doc-video-bar" aria-hidden="true"><i style="background: #ff5f56"></i><i style="background: #ffbd2e"></i><i style="background: #27c93f"></i><span>One provider, or many?</span></div>
   <video controls muted playsinline preload="none" poster="/videos/swaps.webp" aria-label="One provider, or many?">
     <source src="/videos/swaps.mp4" type="video/mp4">
   </video>
 </figure>
-<p>Services like Boltz and Atomiq are centralized swap providers, and projects like Kaleidoswap focus on being applications or DEXs where users go to explicitly trade assets.</p>
-<p>Cassis has a different goal: it is not a swap service or a standalone trading app, but an open, decentralized <strong>payments protocol</strong>. Rather than making users manually swap funds between layers, Cassis is meant to be integrated directly into wallets so that every cross-layer payment seamlessly becomes a routed swap under the hood. Neither the sender, the recipient, nor their wallets need to juggle multiple networks or care which layer the other party is using.</p>
-<h2 id="is-cassis-safe-to-use-yet">Is Cassis safe to use yet?</h2>
-<p>It is experimental software under active development. The protocol logic is small and auditable, but the implementation is young. Only put in money you are comfortable losing, see the <a href="https://cassis.cash/docs/quickstart/">quickstart</a>.</p>
+<p>Boltz and Atomiq are single-operator swap services; Kaleidoswap is a DEX app where users go to trade assets. Cassis is an open <strong>payment routing protocol</strong> embedded inside regular wallets: paying someone on another layer looks just like paying someone on your own.</p>
+<h2 id="is-it-ready-for-mainnet-money">Is it ready for mainnet money?</h2>
+<p>Cassis is experimental software under active development. The core protocol is small, but the codebase is young, so only risk sats you're fine losing. Start on testnet via the <a href="https://cassis.cash/docs/quickstart/">quickstart</a>.</p>
 <h2 id="what-happens-if-a-payment-gets-stuck">What happens if a payment gets stuck?</h2>
-<p>If something fails midway (a router goes offline, the payee never claims), the payment can't complete, but nobody can take your funds: claiming any HTLC needs the preimage, which only the payee has. What can happen is that your funds stay locked until your HTLC expires, which for a long route can be a few hours (<a href="https://cassis.cash/docs/how-it-works/#timeouts">timeouts</a> explains why). After that, <code>cassis-wallet sync</code> refunds them, and every router on the way does the same. A payment that fails before your HTLC is locked, e.g. because a router refused it, costs nothing and the wallet moves on to another route. One that fails later may also cost the small <a href="https://cassis.cash/docs/fees/">upfront fees</a> of the routers that had locked their part.</p>
+<p>Nobody can take your funds without the payee's preimage, so failed routes always refund after timeout. Depending on hop count and layers, that lock can last anywhere from minutes to several hours (see <a href="https://cassis.cash/docs/how-it-works/#timeouts">timeouts</a>). Run <code>cassis-wallet sync</code> once expired to sweep refunds. Refusals during <code>PREPARE</code> lock nothing, cost nothing, and automatically fall over to the next route; failures <em>after</em> hops lock cost only small <a href="https://cassis.cash/docs/fees/">upfront fees</a>.</p>
 
         </div>
         

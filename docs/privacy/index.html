@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" type="image/png" href="https://cassis.cash/logo.png" /><meta name="description" content="How peer-to-peer communication over Iroh affects network privacy, from default connections to relays, Tor and Nym." />
+    <link rel="icon" type="image/png" href="https://cassis.cash/logo.png" /><meta name="description" content="What routers and counterparties see, and how to hide your IP with Iroh relays, Tor, or Nym." />
     <meta property="og:site_name" content="Cassis" />
     <meta property="og:title" content="Privacy | Cassis" />
-    <meta property="og:description" content="How peer-to-peer communication over Iroh affects network privacy, from default connections to relays, Tor and Nym." />
+    <meta property="og:description" content="What routers and counterparties see, and how to hide your IP with Iroh relays, Tor, or Nym." />
     <meta property="og:url" content="https://cassis.cash/docs/privacy/" />
     <meta property="og:image" content="https://cassis.cash/logo.png" />
     <meta property="og:type" content="website" />
@@ -199,7 +199,7 @@
       <div class="min-w-0">
         <div class="mb-10 border-[3px] border-ink bg-cream px-7 py-6 shadow-m">
           <h1 class="m-0 font-outfit text-[clamp(1.9rem,3.5vw,2.8rem)] leading-none font-black tracking-[-0.03em] uppercase">Privacy</h1>
-          <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">How peer-to-peer communication over Iroh affects network privacy, from default connections to relays, Tor and Nym.</p>
+          <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">What routers and counterparties see, and how to hide your IP with Iroh relays, Tor, or Nym.</p>
         </div>
         <div class="prose">
           <figure class="doc-video">
@@ -208,30 +208,21 @@
     <source src="/videos/privacy.mp4" type="video/mp4">
   </video>
 </figure>
-<p>All peer-to-peer communication in Cassis — between payers, routing nodes and receivers — happens over <a rel="external" href="https://iroh.computer">Iroh</a>. Because peers are addressed by their cryptographic public key rather than by an IP address or domain name, neither routers (in their Nostr announcements) nor receivers (in their invoices) ever have to advertise their IP addresses.</p>
-<h2 id="what-each-party-learns">What each party learns</h2>
-<p>A router sees its own hop: the networks and amounts on both sides, the timeouts, the payment hash, and the key the payer connects from. It is not given the invoice, the rest of the route or what is being bought.</p>
-<p>Every hop shares one payment hash, though, so routers on the same route that compare notes can tell they forwarded the same payment.</p>
-<p>The key a payer connects from is different for every peer, and always the same for that peer: two routers cannot link a payer by its key, but one router recognizes a payer that comes back, which is how it keeps track of the payer's <a href="https://cassis.cash/docs/fees/#credits">credits</a>. Invoices name another key, the one the wallet receives at.</p>
-<p>Each layer also has its own privacy. A Chaumian mint does not know who holds what, while locks and claims on a public chain are there for everyone to see. Cassis cannot add what a layer lacks.</p>
-<h2 id="direct-connections-by-default">Direct connections by default</h2>
-<p>Although peers do not advertise their IPs publicly, <strong>Iroh connections by default will try to connect directly to each other</strong>. After an initial handshake coordinated through an Iroh relay, the two endpoints attempt NAT hole-punching to establish a direct peer-to-peer link. When a direct connection succeeds, the two peers communicating on that leg learn each other's IP addresses.</p>
-<h2 id="relay-only-mode">Relay-only mode</h2>
-<p>This default behavior can be changed. A peer can opt to <strong>always use an Iroh relay</strong> and refuse direct connections altogether.</p>
-<p>When configured in relay-only mode:</p>
+<p>All peer-to-peer traffic in Cassis runs over <a rel="external" href="https://iroh.computer">Iroh</a>, where peers are addressed by Ed25519 public keys rather than IPs or domains. Neither router announcements on Nostr nor payee invoices expose IP addresses.</p>
+<h2 id="protocol-level-visibility">Protocol-level visibility</h2>
 <ul>
-<li>All encrypted traffic between the peer and its counterparties flows through the relay.</li>
-<li>Counterparties only ever see the relay's address.</li>
-<li>The peer's IP address is <strong>only known by that relay</strong> and is never revealed to payers, routers or receivers.</li>
+<li><strong>Routers</strong> only see their own hop: incoming/outgoing networks, amounts, timeouts, <code>payment_hash</code>, and the payer's connection key. They don't see the invoice, other hops, or COP order details.</li>
+<li><strong>Route correlation:</strong> every hop in a payment shares one <code>payment_hash</code>, so colluding routers on the same path can tell they forwarded the same payment.</li>
+<li><strong>Per-peer payer keys:</strong> a wallet derives a distinct, stable connection key for each peer. Two routers can't link a payer by key, while an individual router recognizes returning payers to track <a href="https://cassis.cash/docs/fees/#credits">credits</a>. Invoices use a separate receiving key.</li>
+<li><strong>Layer privacy:</strong> each ledger keeps its own properties. Chaumian mints hide balances, while on-chain Bitcoin, Liquid, Rootstock, and Citrea transactions are public.</li>
 </ul>
-<h2 id="default-vs-self-hosted-relays">Default vs. self-hosted relays</h2>
-<p>By default, peers use the public Iroh relays operated by <a rel="external" href="https://iroh.computer">number 0</a>. However, users and router operators can <strong>run their own Iroh relays</strong> if they prefer that privacy and trust model, or if they want extra reliability and dedicated infrastructure for their nodes.</p>
-<p>Note that running your own personal relay solely for yourself can still reveal the <em>relay's</em> IP address to counterparties, so depending on your setup you may want to share a community relay or combine relays with an anonymizing transport.</p>
-<h2 id="tor-and-nym-support">Tor and Nym support</h2>
-<p>For stronger network-level privacy — where neither counterparties nor relays learn your IP address — Iroh has built-in support for <strong>Tor</strong> and the <strong>Nym</strong> mixnet as alternative transports:</p>
+<h2 id="network-level-ip-privacy">Network-level IP privacy</h2>
+<p>By default, Iroh coordinates a handshake via a relay (operated by <a rel="external" href="https://iroh.computer">number 0</a>) and then <strong>hole-punches a direct peer-to-peer connection</strong>, which reveals IP addresses between the two endpoints on that leg.</p>
+<p>You can tighten network privacy at three levels:</p>
 <ul>
-<li><strong><a rel="external" href="https://docs.iroh.computer/transports/tor">Tor transport on Iroh</a></strong> — routes Iroh connections through the Tor network.</li>
-<li><strong><a rel="external" href="https://docs.iroh.computer/transports/nym">Nym transport on Iroh</a></strong> — routes Iroh connections through the Nym mixnet for metadata and traffic-analysis resistance.</li>
+<li><strong>Relay-only mode:</strong> disable direct hole-punching so all encrypted traffic stays on the Iroh relay. Counterparties only see the relay's IP, never yours.</li>
+<li><strong>Self-hosted or community relays:</strong> run your own Iroh relay for independence, though a relay used only by you still ties that relay's IP to your node. Shared relays give a better anonymity set.</li>
+<li><strong>Tor or Nym transports:</strong> route Iroh traffic over <a rel="external" href="https://docs.iroh.computer/transports/tor">Tor</a> or the <a rel="external" href="https://docs.iroh.computer/transports/nym">Nym mixnet</a> so neither relays nor counterparties learn your IP.</li>
 </ul>
 
         </div>

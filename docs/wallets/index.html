@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" type="image/png" href="https://cassis.cash/logo.png" /><meta name="description" content="How to integrate Cassis payments and the Cassis Order Protocol into an existing Bitcoin wallet." />
+    <link rel="icon" type="image/png" href="https://cassis.cash/logo.png" /><meta name="description" content="Embed Cassis payments and the Cassis Order Protocol into an existing Bitcoin wallet." />
     <meta property="og:site_name" content="Cassis" />
     <meta property="og:title" content="For wallet developers | Cassis" />
-    <meta property="og:description" content="How to integrate Cassis payments and the Cassis Order Protocol into an existing Bitcoin wallet." />
+    <meta property="og:description" content="Embed Cassis payments and the Cassis Order Protocol into an existing Bitcoin wallet." />
     <meta property="og:url" content="https://cassis.cash/docs/wallets/" />
     <meta property="og:image" content="https://cassis.cash/logo.png" />
     <meta property="og:type" content="website" />
@@ -199,43 +199,42 @@
       <div class="min-w-0">
         <div class="mb-10 border-[3px] border-ink bg-cream px-7 py-6 shadow-m">
           <h1 class="m-0 font-outfit text-[clamp(1.9rem,3.5vw,2.8rem)] leading-none font-black tracking-[-0.03em] uppercase">For wallet developers</h1>
-          <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">How to integrate Cassis payments and the Cassis Order Protocol into an existing Bitcoin wallet.</p>
+          <p class="mt-3 text-[0.95rem] leading-[1.6] text-ink2">Embed Cassis payments and the Cassis Order Protocol into an existing Bitcoin wallet.</p>
         </div>
         <div class="prose">
-          <p>Cassis is designed to be embedded directly into existing single-layer Bitcoin wallets. Your wallet keeps full custody and control of its own keys, coins and layer SDK — the Cassis node holds no balance of its own.</p>
+          <p>Cassis embeds into single-layer wallets without taking custody: your wallet keeps its own keys, balance, and layer SDK while Cassis handles routing, invoices, and <a href="https://cassis.cash/docs/cop/">COP</a> streams.</p>
 <figure class="doc-video">
   <div class="doc-video-bar" aria-hidden="true"><i style="background: #ff5f56"></i><i style="background: #ffbd2e"></i><i style="background: #27c93f"></i><span>Add it to your wallet</span></div>
   <video controls muted playsinline preload="none" poster="/videos/wallets.webp" aria-label="Add it to your wallet">
     <source src="/videos/wallets.mp4" type="video/mp4">
   </video>
 </figure>
-<p>There are three ways in, depending on what your wallet is written in:</p>
+<p>Pick the package that fits your stack:</p>
 <ul>
-<li><strong><a href="https://cassis.cash/docs/wallets/#the-plugin"><code>cassis-plugin</code></a></strong>, for most wallets: one API for Kotlin, Swift, Python, React Native, Flutter and Rust.</li>
-<li><strong><a href="https://cassis.cash/docs/wallets/#rust-wallets-on-cassis-node"><code>cassis-node</code></a></strong>, for Rust wallets that want to work with the node directly.</li>
-<li><strong><a href="https://cassis.cash/docs/wallets/#browser-and-typescript-wallets"><code>cassis-wasm</code></a></strong>, for wallets written in JavaScript or TypeScript.</li>
+<li><strong><a href="https://cassis.cash/docs/wallets/#the-plugin"><code>cassis-plugin</code></a>:</strong> bindings for Kotlin, Swift, Python, React Native, Flutter (<code>cassis-plugin-flutter</code>), and Rust.</li>
+<li><strong><a href="https://cassis.cash/docs/wallets/#rust-wallets-on-cassis-node"><code>cassis-node</code></a>:</strong> lower-level Rust node API.</li>
+<li><strong><a href="https://cassis.cash/docs/wallets/#browser-and-typescript-wallets"><code>cassis-wasm</code></a>:</strong> WebAssembly transport and invoice primitives for JS/TS wallets.</li>
 </ul>
-<p>In all of them your wallet does the locking and Cassis does the rest. Once payments work, the real value-added step (and slightly more work) is the <strong><a href="https://cassis.cash/docs/cop/">Cassis Order Protocol (COP)</a></strong>, so users can interact with merchants, menus, carts and refunds natively inside your wallet.</p>
 <h2 id="the-plugin">The plugin</h2>
-<p><code>cassis-plugin</code> finds routes, talks to routers and payees, issues invoices, keeps a journal of what is in flight and settles it. It also speaks COP. Your wallet implements the seven functions of <code>HtlcWallet</code> for each network it holds money on:</p>
-<table><thead><tr><th>When you pay</th><th></th></tr></thead><tbody>
+<p><code>cassis-plugin</code> manages pathfinding, Iroh connections, invoices, persistent payment journaling, offline gateways, and COP streams. Your wallet implements the seven methods of <code>HtlcWallet</code> for its network:</p>
+<table><thead><tr><th>Outgoing</th><th></th></tr></thead><tbody>
 <tr><td><code>fund</code></td><td>lock an HTLC and return its descriptor</td></tr>
-<tr><td><code>check_outgoing</code></td><td>is it pending, claimed (with the preimage) or refunded?</td></tr>
-<tr><td><code>refund_outgoing</code></td><td>take an expired one back</td></tr>
+<tr><td><code>check_outgoing</code></td><td>report <code>Pending</code>, <code>Claimed(preimage)</code>, or <code>Refunded</code></td></tr>
+<tr><td><code>refund_outgoing</code></td><td>sweep an expired outgoing HTLC</td></tr>
 </tbody></table>
-<table><thead><tr><th>When you are paid</th><th></th></tr></thead><tbody>
-<tr><td><code>receive_target</code></td><td>where to lock it: a claim key, or a hold invoice</td></tr>
-<tr><td><code>verify_incoming</code></td><td>is the HTLC really there, for that amount, hash and expiry?</td></tr>
-<tr><td><code>claim_incoming</code></td><td>claim it with the preimage</td></tr>
-<tr><td><code>cancel_receive</code></td><td>the invoice will not be paid: drop what was set up for it</td></tr>
+<table><thead><tr><th>Incoming</th><th></th></tr></thead><tbody>
+<tr><td><code>receive_target</code></td><td>return a claim pubkey or BOLT11 hold invoice</td></tr>
+<tr><td><code>verify_incoming</code></td><td>check on the ledger that the HTLC matches target, amount, hash, and expiry</td></tr>
+<tr><td><code>claim_incoming</code></td><td>claim the HTLC using <code>preimage</code></td></tr>
+<tr><td><code>cancel_receive</code></td><td>clean up an unpaid invoice</td></tr>
 </tbody></table>
-<p>Then register it and start. In Rust:</p>
+<p>Register your <code>HtlcWallet</code> and start the plugin:</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">use</span><span style="color: #B392F0;"> cassis_plugin</span><span style="color: #F97583;">::</span><span>{</span><span style="color: #B392F0;">Cassis</span><span>,</span><span style="color: #B392F0;"> CassisConfig</span><span>,</span><span style="color: #B392F0;"> InvoiceRequest</span><span>};</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: #F97583;">let</span><span> cassis</span><span style="color: #F97583;"> =</span><span style="color: #B392F0;"> Cassis</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">new</span><span>(</span><span style="color: #B392F0;">CassisConfig</span><span> {</span></span>
-<span class="giallo-l"><span>    data_dir,</span><span style="color: #6A737D;">            // a directory of its own</span></span>
-<span class="giallo-l"><span>    mnemonic,</span><span style="color: #6A737D;">            // the seed phrase its keys derive from</span></span>
-<span class="giallo-l"><span>    nostr_relays</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> vec!</span><span>[],</span><span style="color: #6A737D;"> // empty for the defaults</span></span>
+<span class="giallo-l"><span>    data_dir,</span></span>
+<span class="giallo-l"><span>    mnemonic,</span></span>
+<span class="giallo-l"><span>    nostr_relays</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> vec!</span><span>[],</span><span style="color: #6A737D;"> // empty = defaults</span></span>
 <span class="giallo-l"><span>})</span><span style="color: #F97583;">?</span><span>;</span></span>
 <span class="giallo-l"><span>cassis</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">set_listener</span><span>(my_listener);</span></span>
 <span class="giallo-l"><span>cassis</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">add_wallet</span><span>(</span><span style="color: #9ECBFF;">&quot;arkade&quot;</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">into</span><span>(), my_htlc_wallet,</span><span style="color: #B392F0;"> None</span><span>)</span><span style="color: #F97583;">.await?</span><span>;</span></span>
@@ -246,23 +245,21 @@
 <span class="giallo-l"><span style="color: #F97583;">let</span><span> invoice</span><span style="color: #F97583;"> =</span><span> cassis</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    .</span><span style="color: #B392F0;">create_invoice</span><span>(</span><span style="color: #B392F0;">InvoiceRequest</span><span> {</span></span>
 <span class="giallo-l"><span>        amount_msat</span><span style="color: #F97583;">:</span><span style="color: #79B8FF;"> 21_000_000</span><span>,</span></span>
-<span class="giallo-l"><span>        networks</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> vec!</span><span>[],</span><span style="color: #6A737D;"> // every wallet&#39;s</span></span>
+<span class="giallo-l"><span>        networks</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> vec!</span><span>[],</span><span style="color: #6A737D;"> // all registered wallets</span></span>
 <span class="giallo-l"><span>        description</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> Some</span><span>(</span><span style="color: #9ECBFF;">&quot;lunch&quot;</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">into</span><span>()),</span></span>
 <span class="giallo-l"><span>        expires_in_secs</span><span style="color: #F97583;">:</span><span style="color: #79B8FF;"> 3600</span><span>,</span></span>
 <span class="giallo-l"><span>    })</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    .await?</span><span>;</span></span></code></pre>
+<p>Other useful calls:</p>
 <ul>
-<li><strong>Lifecycle.</strong> Mobile apps call <code>suspend</code> when they go to the background and <code>resume</code> when they return; <code>shutdown</code> ends it.</li>
-<li><strong>Showing a route first.</strong> <code>find_route</code> returns the best way to pay an invoice, without paying.</li>
-<li><strong>Being paid while closed.</strong> <code>register_gateway</code> signs up with a gateway and its preimage servers, and <code>gateway_link</code> makes the link payers open. The plugin claims what arrived when it runs again. See <a href="https://cassis.cash/docs/offline-payments/">offline payments</a>.</li>
-<li><strong>Orders.</strong> <code>open_order</code> opens a <code>cop://</code> link and hands your wallet each page to draw. <code>serve_portal</code> serves one of your own.</li>
+<li><strong>Mobile lifecycle:</strong> <code>suspend</code> on background, <code>resume</code> on foreground, <code>shutdown</code> on exit.</li>
+<li><strong>Quotes:</strong> <code>find_route</code> previews fees and hops before paying.</li>
+<li><strong>Offline receiving:</strong> <code>register_gateway</code> + <code>gateway_link</code> (see <a href="https://cassis.cash/docs/offline-payments/">offline payments</a>); pending HTLCs are claimed on next startup.</li>
+<li><strong>Orders:</strong> <code>open_order</code> dials a <code>cop://</code> merchant and streams UI updates; <code>serve_portal</code> hosts one.</li>
 </ul>
-<p>Flutter wallets use <code>cassis-plugin-flutter</code>. The <a rel="external" href="https://github.com/cassiscash/cassis/tree/master/cassis-plugin">README</a> covers how to build the bindings for each language.</p>
+<p>See the <a rel="external" href="https://github.com/cassiscash/cassis/tree/master/cassis-plugin"><code>cassis-plugin</code> README</a> for per-language build instructions.</p>
 <h2 id="rust-wallets-on-cassis-node">Rust wallets on cassis-node</h2>
-<p>A Rust wallet can also run the node itself, and register two hooks for its network: <strong><code>set_funder</code></strong> (<code>HtlcFunder</code>) and <strong><code>set_receiver</code></strong> (<code>HtlcReceiver</code>).</p>
-<h3 id="start-a-node">Start a node</h3>
-<p>Depend on <code>cassis-core</code> and <code>cassis-node</code>, plus the crate for your layer from <code>networks/</code>, such as <code>cassis-arkade</code>, <code>cassis-cashu</code>, <code>cassis-fedimint</code>, <code>cassis-liquid</code>, <code>cassis-rootstock</code>, <code>cassis-citrea</code>, <code>cassis-licash</code>, <code>cassis-bark</code>, <code>cassis-spark</code> or <code>cassis-bitcoin</code>.</p>
-<p>Derive the node's keys from your wallet's recovery phrase, open its database (where it journals in-flight HTLCs and invoices), start a <code>Node</code> with an empty list of built-in network wallets, and pass in your wallet's funder and receiver hooks:</p>
+<p>Rust wallets that want direct control can depend on <code>cassis-core</code>, <code>cassis-node</code>, and their layer's helper crate under <code>networks/</code> (which exposes script builders and proof checks). Pass an empty <code>Vec::new()</code> of built-in wallets to <code>Node::start</code> and attach your own <code>HtlcFunder</code> and <code>HtlcReceiver</code>:</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">use</span><span style="color: #B392F0;"> std</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">sync</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">Arc</span><span>;</span></span>
 <span class="giallo-l"><span style="color: #F97583;">use</span><span style="color: #B392F0;"> cassis_core</span><span style="color: #F97583;">::</span><span>{</span><span style="color: #B392F0;">keys</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">NodeKeys</span><span>,</span><span style="color: #B392F0;"> NetworkId</span><span>};</span></span>
 <span class="giallo-l"><span style="color: #F97583;">use</span><span style="color: #B392F0;"> cassis_node</span><span style="color: #F97583;">::</span><span>{open_db,</span><span style="color: #B392F0;"> Node</span><span>,</span><span style="color: #B392F0;"> NodeConfig</span><span>,</span><span style="color: #B392F0;"> DEFAULT_SETTLE_INTERVAL</span><span>};</span></span>
@@ -275,7 +272,7 @@
 <span class="giallo-l"><span>        keys,</span></span>
 <span class="giallo-l"><span>        db,</span></span>
 <span class="giallo-l"><span>        span</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> tracing</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">info_span!</span><span>(</span><span style="color: #9ECBFF;">&quot;my-wallet&quot;</span><span>),</span></span>
-<span class="giallo-l"><span>        serve</span><span style="color: #F97583;">:</span><span style="color: #79B8FF;"> true</span><span>,</span><span style="color: #6A737D;"> // listen on Iroh to receive payments &amp; run the settlement loop</span></span>
+<span class="giallo-l"><span>        serve</span><span style="color: #F97583;">:</span><span style="color: #79B8FF;"> true</span><span>,</span></span>
 <span class="giallo-l"><span>        settle_interval</span><span style="color: #F97583;">:</span><span style="color: #79B8FF;"> DEFAULT_SETTLE_INTERVAL</span><span>,</span></span>
 <span class="giallo-l"><span>    },</span></span>
 <span class="giallo-l"><span style="color: #B392F0;">    Vec</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">new</span><span>(),</span></span>
@@ -284,101 +281,57 @@
 <span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: #F97583;">let</span><span> network</span><span style="color: #F97583;"> =</span><span style="color: #B392F0;"> NetworkId</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">parse</span><span>(</span><span style="color: #9ECBFF;">&quot;arkade&quot;</span><span>)</span><span style="color: #F97583;">?</span><span>;</span></span>
 <span class="giallo-l"><span style="color: #F97583;">let</span><span> htlcs</span><span style="color: #F97583;"> =</span><span style="color: #B392F0;"> Arc</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">new</span><span>(</span><span style="color: #B392F0;">MyWalletHtlcs</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">new</span><span>(my_wallet));</span></span>
-<span class="giallo-l"></span>
 <span class="giallo-l"><span>node</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">set_funder</span><span>(network</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">clone</span><span>(), htlcs</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">clone</span><span>());</span></span>
 <span class="giallo-l"><span>node</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">set_receiver</span><span>(network, htlcs);</span></span></code></pre>
-<p>Because <code>Vec::new()</code> is passed to <code>Node::start</code>, the node does not open a separate layer wallet of its own. Every satoshi locked into an outgoing HTLC comes straight from your wallet, and every claimed or refunded HTLC lands straight back in your wallet.</p>
-<h3 id="implement-the-funder-and-receiver-hooks">Implement the funder and receiver hooks</h3>
-<p>The two hooks live in <code>cassis_core::network</code> and bridge Cassis's protocol state machine to your wallet's layer client. The per-layer crates expose the HTLC script builders, proof checks and witness extractors so you don't have to re-implement each layer's HTLC construction by hand.</p>
-<h4 id="funding-outgoing-payments">Funding outgoing payments</h4>
-<p>When the user pays a Cassis invoice, the node finds a route, <code>PREPARE</code>s every hop over Iroh, and asks your <strong><code>HtlcFunder</code></strong> (registered via <code>set_funder</code>) to lock the first hop's HTLC. The node journals the payment before calling <code>fund</code> and drives it to completion in its background settlement loop — even across app restarts.</p>
+<p>The traits live in <code>cassis_core::network</code> and mirror <code>HtlcWallet</code> above:</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span>#[async_trait]</span></span>
 <span class="giallo-l"><span style="color: #F97583;">pub trait</span><span style="color: #B392F0;"> OutgoingHtlcs</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> Send</span><span style="color: #F97583;"> +</span><span style="color: #B392F0;"> Sync</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    fn</span><span style="color: #B392F0;"> network_id</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> NetworkId</span><span>;</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// Report whether an outgoing HTLC is still `Pending`, was</span></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// `Claimed(preimage)`, or was `Refunded`.</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    async fn</span><span style="color: #B392F0;"> check_outgoing</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>, htlc</span><span style="color: #F97583;">: &amp;</span><span style="color: #B392F0;">Htlc</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> Result</span><span>&lt;</span><span style="color: #B392F0;">OutgoingState</span><span>,</span><span style="color: #B392F0;"> NetworkError</span><span>&gt;;</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// Sweep an expired outgoing HTLC back into the wallet.</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    async fn</span><span style="color: #B392F0;"> refund_outgoing</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>, htlc</span><span style="color: #F97583;">: &amp;</span><span style="color: #B392F0;">Htlc</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> Result</span><span>&lt;(),</span><span style="color: #B392F0;"> NetworkError</span><span>&gt;;</span></span>
 <span class="giallo-l"><span>}</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>#[async_trait]</span></span>
 <span class="giallo-l"><span style="color: #F97583;">pub trait</span><span style="color: #B392F0;"> HtlcFunder</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> OutgoingHtlcs</span><span> {</span></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// Lock `request.amount_msat` to `request.target` with</span></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// `request.payment_hash` and `request.expiry`, and a refund path</span></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// only this wallet can take. Returns once the next hop can verify it.</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    async fn</span><span style="color: #B392F0;"> fund</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>, request</span><span style="color: #F97583;">: &amp;</span><span style="color: #B392F0;">HtlcRequest</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> Result</span><span>&lt;</span><span style="color: #B392F0;">HtlcDescriptor</span><span>,</span><span style="color: #B392F0;"> NetworkError</span><span>&gt;;</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><h4 id="receiving-incoming-payments">Receiving incoming payments</h4>
-<p>When your wallet issues an invoice or receives a payment, the node asks your <strong><code>HtlcReceiver</code></strong> (registered via <code>set_receiver</code>) where payers should lock funds, verifies the incoming HTLC when a payer sends <code>COMMIT</code>, and claims it with the preimage:</p>
-<pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span>#[async_trait]</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>#[async_trait]</span></span>
 <span class="giallo-l"><span style="color: #F97583;">pub trait</span><span style="color: #B392F0;"> HtlcReceiver</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> Send</span><span style="color: #F97583;"> +</span><span style="color: #B392F0;"> Sync</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    fn</span><span style="color: #B392F0;"> network_id</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> NetworkId</span><span>;</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// Seconds this wallet needs to get a claim through once the preimage is known.</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    fn</span><span style="color: #B392F0;"> incoming_delta_secs</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> u64</span><span>;</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// Minimum HTLC amount this network can hold (e.g. dust floor).</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    fn</span><span style="color: #B392F0;"> min_htlc_msat</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> u64</span><span> {</span><span style="color: #79B8FF;"> 0</span><span> }</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// The target (claim pubkey or hold invoice) a payer must lock the HTLC to.</span></span>
-<span class="giallo-l"><span style="color: #F97583;">    async fn</span><span style="color: #B392F0;"> incoming_target</span><span>(</span></span>
-<span class="giallo-l"><span style="color: #F97583;">        &amp;</span><span style="color: #79B8FF;">self</span><span>,</span></span>
-<span class="giallo-l"><span>        payment_hash</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> Bytes32</span><span>,</span></span>
-<span class="giallo-l"><span>        amount_msat</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> u64</span><span>,</span></span>
-<span class="giallo-l"><span>        expiry</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> u64</span><span>,</span></span>
-<span class="giallo-l"><span>    )</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> Result</span><span>&lt;</span><span style="color: #B392F0;">InvoiceTarget</span><span>,</span><span style="color: #B392F0;"> NetworkError</span><span>&gt;;</span></span>
-<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #F97583;">    async fn</span><span style="color: #B392F0;"> incoming_target</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>, payment_hash</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> Bytes32</span><span>, amount_msat</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> u64</span><span>, expiry</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> u64</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #F97583;">        -&gt;</span><span style="color: #B392F0;"> Result</span><span>&lt;</span><span style="color: #B392F0;">InvoiceTarget</span><span>,</span><span style="color: #B392F0;"> NetworkError</span><span>&gt;;</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    async fn</span><span style="color: #B392F0;"> cancel_incoming</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>, payment_hash</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> Bytes32</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> Result</span><span>&lt;(),</span><span style="color: #B392F0;"> NetworkError</span><span>&gt;;</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// Check on the layer that `htlc` exists, pays this wallet&#39;s target,</span></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// and matches the agreed payment hash, amount and expiry.</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    async fn</span><span style="color: #B392F0;"> verify_incoming</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>, htlc</span><span style="color: #F97583;">: &amp;</span><span style="color: #B392F0;">Htlc</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> Result</span><span>&lt;(),</span><span style="color: #B392F0;"> NetworkError</span><span>&gt;;</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #6A737D;">    /// Reveal `preimage` to claim the HTLC into the wallet&#39;s balance.</span></span>
 <span class="giallo-l"><span style="color: #F97583;">    async fn</span><span style="color: #B392F0;"> claim_incoming</span><span>(</span><span style="color: #F97583;">&amp;</span><span style="color: #79B8FF;">self</span><span>, htlc</span><span style="color: #F97583;">: &amp;</span><span style="color: #B392F0;">Htlc</span><span>, preimage</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> Bytes32</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> Result</span><span>&lt;(),</span><span style="color: #B392F0;"> NetworkError</span><span>&gt;;</span></span>
 <span class="giallo-l"><span>}</span></span></code></pre>
-<p>If your wallet also builds stateless invoices (such as on-the-fly invoices for refunds whose terms ride in the invoice <code>metadata</code> rather than the database), you can additionally register <strong><code>node.set_preimage_releaser(...)</code></strong> (<code>PreimageReleaser</code>) to vet <code>PREPARE</code> and release the preimage on <code>COMMIT</code>.</p>
-<h3 id="paying-and-creating-invoices">Paying and creating invoices</h3>
-<p>With <code>set_funder</code> and <code>set_receiver</code> registered, paying and receiving are single calls on <code>Node</code>:</p>
+<p>For stateless invoices whose terms live in <code>metadata</code> rather than the DB, register <code>node.set_preimage_releaser(...)</code> (<code>PreimageReleaser</code>).</p>
+<p>Once wired up:</p>
 <ul>
-<li><strong>Pay an invoice:</strong> <code>node.pay_retrying(&amp;invoice, &amp;network, &amp;nostr_relays, DEFAULT_MAX_ROUTES).await</code> discovers routers on Nostr, computes local routes, <code>PREPARE</code>s every hop, calls your <code>HtlcFunder::fund</code>, drives <code>EXECUTE</code> and <code>COMMIT</code>, and returns a <code>PayReport</code> with the route taken and its outcome: the preimage, or what went wrong. It retries around any router that refuses at <code>PREPARE</code>.</li>
-<li><strong>Issue an invoice:</strong> <code>node.create_invoice(&amp;[network], amount_msat, expires_at, description, metadata).await</code> queries your <code>HtlcReceiver::incoming_target</code>, signs the invoice with the node's Iroh key, and records it so the running node automatically claims it when paid.</li>
+<li><strong>Pay:</strong> <code>node.pay_retrying(&amp;invoice, &amp;network, &amp;nostr_relays, DEFAULT_MAX_ROUTES).await</code> finds routes, journals the attempt, retries around <code>PREPARE</code> refusals, and settles in the background across restarts.</li>
+<li><strong>Receive:</strong> <code>node.create_invoice(&amp;[network], amount_msat, expires_at, description, metadata).await</code> signs and tracks an invoice so the node claims it automatically when paid.</li>
 </ul>
 <h2 id="browser-and-typescript-wallets">Browser and TypeScript wallets</h2>
-<p>For browser and WebAssembly wallets that manage their layer in TypeScript/JavaScript, the <strong><code>cassis-wasm</code></strong> crate compiles the transport and wire types to WebAssembly:</p>
+<p><code>cassis-wasm</code> compiles Iroh transport and canonical invoice signing/parsing to WebAssembly:</p>
 <ul>
-<li><strong><code>CassisEndpoint.bind(secret, serve)</code></strong> opens an Iroh endpoint in the browser (using Iroh relays). With <code>serve</code> it also accepts requests, which being paid needs.
-<ul>
-<li><strong><code>endpoint.hopRequest(peer, relay, requestJson)</code></strong> sends <code>PreparePayee</code> and <code>Commit</code> requests as a payer.</li>
-<li><strong><code>endpoint.serveHop(handler)</code></strong> answers incoming <code>PreparePayee</code> and <code>Commit</code> requests as a payee while the wallet is open.</li>
-<li><strong><code>endpoint.openOrder(peer, relay, handshakeJson)</code></strong> opens a bidirectional <a href="https://cassis.cash/docs/cop/">Cassis Order Protocol</a> stream (<code>OrderStream</code>).</li>
+<li><code>CassisEndpoint.bind(secret, serve)</code>: opens a browser Iroh endpoint (via relays), accepting incoming requests when <code>serve</code> is <code>true</code>.</li>
+<li><code>endpoint.hopRequest(peer, relay, requestJson)</code> / <code>endpoint.serveHop(handler)</code>: send or answer <code>PreparePayee</code> and <code>Commit</code>.</li>
+<li><code>endpoint.openOrder(peer, relay, handshakeJson)</code>: open a bidirectional <a href="https://cassis.cash/docs/cop/">COP</a> <code>OrderStream</code>.</li>
+<li><code>parseInvoice</code> / <code>endpoint.signInvoice</code>: verify and sign invoices using <code>cassis-core</code> rules.</li>
 </ul>
-</li>
-<li><strong><code>parseInvoice</code></strong> and <strong><code>endpoint.signInvoice</code></strong> validate and sign invoices using <code>cassis-core</code>'s canonical signing and verification rules so the JS side never drifts from the Rust protocol.</li>
-</ul>
-<h2 id="the-real-value-add-integrating-the-cassis-order-protocol-cop">The real value-add: integrating the Cassis Order Protocol (COP)</h2>
-<p>Hooking up payments gives your wallet cross-layer invoice payments in very little code. <strong>The real value-added part of a Cassis integration — and slightly more work — is supporting the <a href="https://cassis.cash/docs/cop/">Cassis Order Protocol (COP)</a>.</strong></p>
-<p>Instead of treating your wallet as a dumb invoice scanner while all commerce happens in external web browsers, COP lets your wallet natively render interactive merchant checkouts, menus, shopping carts, currency calculators, subscriptions and one-tap refunds over a direct peer-to-peer connection.</p>
-<p>What a wallet implements to support COP:</p>
+<h2 id="supporting-the-cassis-order-protocol-cop">Supporting the Cassis Order Protocol (COP)</h2>
+<p>Once basic invoice payments work, adding <a href="https://cassis.cash/docs/cop/">COP</a> lets your wallet render merchant menus, carts, subscriptions, and refunds natively:</p>
 <ol>
-<li><strong>Recognise <code>cop://</code> URIs and web addresses</strong> — In your wallet's QR scanner or send input, accept <code>cop://&lt;endpoint-id&gt;[?_relay=...][#&lt;params&gt;]</code> URIs as well as <code>https://</code> web addresses that publish <code>&lt;link rel="cassis-order" href="cop://..."&gt;</code> in their HTML <code>&lt;head&gt;</code>.</li>
-<li><strong>Open a <code>cassis-order</code> stream over Iroh</strong> — Dial the merchant's Iroh endpoint with the <code>cassis-order</code> ALPN (<code>open_order</code> in the plugin does this and the steps below up to drawing the page; in <code>cassis-wasm</code> it is <code>endpoint.openOrder(...)</code>) and send the opening <code>hello</code> line with the URI's fragment parameters plus a freshly generated 128-bit <code>session</code> string.</li>
-<li><strong>Render the <a rel="external" href="https://hypereffect.dev">hypereffect</a> order view</strong> — Map hypereffect's small set of UI primitives (<code>text</code>, <code>button</code>, <code>input</code>, <code>list</code>, <code>row</code>, <code>column</code>, <code>card</code>, <code>image</code>, <code>notice</code>) to your wallet's native GUI toolkit, evaluate reactive signal bindings locally, and send user interactions back as <code>action</code> messages.</li>
-<li><strong>Handle <code>invoice</code> and <code>invoicerequest</code> messages</strong> —
-<ul>
-<li>When the server sends an <code>invoice</code> message, present <strong>your wallet's own trusted payment confirmation sheet</strong> (taking amount, payee and expiry strictly from the invoice) and pay it through your <code>Node</code>.</li>
-<li>When the server sends an <code>invoicerequest</code> message (for a refund, cashback or withdrawal), prompt the user to accept, generate a Cassis invoice on one of the server's supported networks using your <code>HtlcReceiver</code>, and send it back in an <code>invoice</code> message.</li>
-</ul>
-</li>
-<li><strong>Persist sessions so users can reopen orders</strong> — Save each order's <code>session</code> string, endpoint ID, relay, parameters and paid invoices so the user can tap an order in their history to reconnect for a receipt, delivery status, refund or renewal.</li>
+<li><strong>Accept <code>cop://</code> and HTTPS links</strong> in your scanner/send input, resolving <code>&lt;link rel="cassis-order" href="cop://..."&gt;</code> from HTML <code>&lt;head&gt;</code> when given an <code>https://</code> URL.</li>
+<li><strong>Open a <code>cassis-order</code> stream</strong> (<code>open_order</code> in <code>cassis-plugin</code>, <code>endpoint.openOrder</code> in <code>cassis-wasm</code>) and send <code>hello</code> with the URI fragment params and a random ≥128-bit <code>session</code> token.</li>
+<li><strong>Render <a rel="external" href="https://hypereffect.dev">hypereffect</a> elements</strong> (<code>text</code>, <code>button</code>, <code>input</code>, <code>list</code>, <code>row</code>, <code>column</code>, <code>card</code>, <code>image</code>, <code>notice</code>) with native widgets, evaluate local signal bindings, and send <code>action</code> events.</li>
+<li><strong>Handle <code>invoice</code> and <code>invoicerequest</code>:</strong> confirm <code>invoice</code> strictly on your wallet's own payment sheet, and answer accepted <code>invoicerequest</code> offers (refunds/withdrawals) by issuing a fresh invoice on one of the merchant's listed networks.</li>
+<li><strong>Persist sessions</strong> (endpoint ID, relay, params, <code>session</code>, and invoices) so users can reopen past orders for receipts, status checks, or refunds.</li>
 </ol>
-<p>You can test your wallet's COP client locally at any time by running the built-in test merchant:</p>
+<p>Test your client locally against the built-in demo merchant:</p>
 <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="plain"><span class="giallo-l"><span>$ cassis-wallet order-demo --name &quot;Test Coffee Shop&quot;</span></span></code></pre>
-<p>It prints a <code>cop://</code> URI you can scan or paste into your wallet to walk through building a cart, paying an invoice, and requesting a refund via <code>invoicerequest</code>.</p>
-<p>Read the <strong><a href="https://cassis.cash/docs/cop/">Cassis Order Protocol (COP)</a></strong> documentation for the full message flow, wire examples and security rules.</p>
-
         </div>
         
         
