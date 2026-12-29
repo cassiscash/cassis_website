@@ -44,6 +44,39 @@ While the payee is offline:
 3. When the Cassis payment arrives at the gateway, the gateway already knows it can talk to that same preimage server: it locks a long-lived HTLC to the final payee, presents it to the preimage server, gets the preimage back, and settles the incoming route.
 4. Just as in the first mode, the preimage server stores the HTLC descriptors and parameters for every payment that arrived. When the final payee comes back online, they connect to the preimage server and claim all their pending payments.
 
+## Choosing a gateway and a preimage server
+
+You pick both yourself, and they should be run by different people: together they could steal a payment. In a wallet that supports receiving offline, each one can be given as:
+
+- **a web address**, such as `gateway.example.com`. The wallet fetches that page over HTTPS and reads the address its operator published in it;
+- **its own address**, such as `cassis-gateway://<key>` or `cassis-preimage-server://<key>`, optionally with `?_relay=<relay>`;
+- **its key** alone, 64 hexadecimal characters.
+
+The wallet looks a web address up only once, when you register, and keeps the key it found. If the page changes later, nothing changes for you.
+
+Once registered, the wallet has a `cop://` link that anyone can open to pay you while you are offline, any number of times. It can ask for a fixed amount, in bitcoin or in a currency the gateway converts from, or let the payer choose. When the wallet opens again, it claims what arrived.
+
+With the [command-line wallet](@/docs/quickstart.md), `authorize` registers and prints the link, and `redeem` claims:
+
+```text
+$ cassis-wallet authorize \
+    --gateway gateway.example.com \
+    --preimage-server preimage-server.example.com \
+    --max-amount-msat 100000000
+$ cassis-wallet redeem
+```
+
+### For operators
+
+`cassis-gateway` and `cassis-preimage-server` serve a page with their address, on `127.0.0.1:8081` and `127.0.0.1:8082` unless `listen` under `[web]` in their `config.toml` says otherwise. Put an HTTPS proxy in front of it and share its address. Any other page works too, with one of these in its `<head>`:
+
+```html
+<link rel="cassis-gateway" href="cassis-gateway://<key>?_relay=<relay>">
+<link rel="cassis-preimage-server" href="cassis-preimage-server://<key>?_relay=<relay>">
+```
+
+Serve it with the header `Access-Control-Allow-Origin: *`, or wallets that run in a browser cannot read it.
+
 ## Trust model and future improvements
 
 This design splits responsibilities so that no single party has custody of the payee's funds:
