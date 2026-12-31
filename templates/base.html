@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{{ get_url(path='site.css') }}" />
+    {% block head %}{% endblock head %}
     <script data-goatcounter="https://andunie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
@@ -76,7 +77,7 @@
               <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="{{ get_url(path='@/docs/how-it-works.md') }}">How it works</a></li>
               <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="{{ get_url(path='@/docs/layers.md') }}">Supported layers</a></li>
               <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="{{ get_url(path='@/docs/offline-payments.md') }}">Offline payments</a></li>
-              <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="{{ get_url(path='@/docs/cop.md') }}">Order Protocol (COP)</a></li>
+              <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://cop.cassis.cash">Cassis Order Protocol</a></li>
               <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="{{ get_url(path='@/docs/privacy.md') }}">Privacy</a></li>
             </ul>
             <ul class="m-0 list-none p-0">

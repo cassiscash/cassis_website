@@ -48,6 +48,11 @@
   }
 }
 
+html:not([data-variant="b"]) [data-only="b"],
+html[data-variant="b"] [data-only="a"] {
+  display: none !important;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

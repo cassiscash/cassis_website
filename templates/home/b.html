@@ -1,0 +1,113 @@
+{# ============================ FOR USERS ============================ #}
+<section class="border-b-[3px] border-ink bg-bg py-16 md:py-24">
+  <div class="mx-auto max-w-[1400px] px-6 md:px-12">
+    <div class="mb-5 flex items-center gap-3">
+      <span class="inline-block h-3 w-3 bg-cassis"></span>
+      <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-ink2">For users</p>
+    </div>
+    <h2 class="m-0 max-w-[760px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Pick your tradeoffs</h2>
+    <p class="mt-6 max-w-[640px] text-base leading-[1.75] text-ink2">
+      No Bitcoin layer is best at everything. Choose the one that fits how you use your money, and the people you pay can choose differently.
+    </p>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <article class="border-[3px] border-ink bg-card p-6 shadow-s">
+        <div class="flex flex-wrap gap-2">
+          <span class="border-2 border-ink px-2.5 py-1 font-fira text-[0.65rem] font-bold uppercase text-white" style="background: var(--color-cashu);">Cashu</span>
+          <span class="border-2 border-ink px-2.5 py-1 font-fira text-[0.65rem] font-bold uppercase text-white" style="background: var(--color-fedimint);">Fedimint</span>
+        </div>
+        <h3 class="mt-5 mb-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Private and simple</h3>
+        <p class="mt-2 mb-0 text-[0.88rem] leading-[1.65] text-ink2">Blinded signatures hide your balance and who you pay from the mint or federation. In return, you trust them to hold the coin.</p>
+      </article>
+      <article class="border-[3px] border-ink bg-card p-6 shadow-s">
+        <div class="flex flex-wrap gap-2">
+          <span class="border-2 border-ink px-2.5 py-1 font-fira text-[0.65rem] font-bold uppercase text-white" style="background: var(--color-arkade);">Arkade</span>
+          <span class="border-2 border-ink px-2.5 py-1 font-fira text-[0.65rem] font-bold uppercase text-white" style="background: var(--color-bark);">Bark</span>
+        </div>
+        <h3 class="mt-5 mb-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Your own keys, off-chain</h3>
+        <p class="mt-2 mb-0 text-[0.88rem] leading-[1.65] text-ink2">A contract with an Ark provider gives you VTXOs that you can spend as if they were real Bitcoin UTXOs, but instantly and for free, without touching the chain.</p>
+      </article>
+      <article class="border-[3px] border-ink bg-card p-6 shadow-s">
+        <div class="flex flex-wrap gap-2">
+          <span class="border-2 border-ink px-2.5 py-1 font-fira text-[0.65rem] font-bold uppercase text-ink" style="background: var(--color-liquid);">Liquid</span>
+          <span class="border-2 border-ink px-2.5 py-1 font-fira text-[0.65rem] font-bold uppercase text-ink" style="background: var(--color-rootstock);">Rootstock</span>
+        </div>
+        <h3 class="mt-5 mb-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Federated Sidechains</h3>
+        <p class="mt-2 mb-0 text-[0.88rem] leading-[1.65] text-ink2">HSM-powered multisigs with reputable parties that give you access to blockchains with extended privacy or scripting functionality.</p>
+      </article>
+      <article class="border-[3px] border-ink bg-card p-6 shadow-s">
+        <div class="flex flex-wrap gap-2">
+          <span class="border-2 border-ink px-2.5 py-1 font-fira text-[0.65rem] font-bold uppercase text-ink" style="background: var(--color-licash);">Licash</span>
+          <span class="border-2 border-ink px-2.5 py-1 font-fira text-[0.65rem] font-bold uppercase text-ink" style="background: var(--color-citrea);">Citrea</span>
+        </div>
+        <h3 class="mt-5 mb-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">BitVM-style constructions</h3>
+        <p class="mt-2 mb-0 text-[0.88rem] leading-[1.65] text-ink2">Use your sats in new arrangements managed by an operator and secured by zero-knowledge proofs executed in Bitcoin script itself.</p>
+      </article>
+    </div>
+    <p class="mt-8 max-w-[640px] text-base leading-[1.75] text-ink2">
+      Obviously, Cassis also supports Lightning and Bitcoin itself, and any new layers that show up can be easily added as long as they can make an HTLC. <a href="{{ get_url(path='@/docs/layers.md') }}" class="font-semibold text-ink underline decoration-2 underline-offset-[3px] hover:text-cassis">See all layers</a>.
+    </p>
+  </div>
+</section>
+
+{% include "home/swaps.html" %}
+
+{# ========================== FOR MERCHANTS ========================== #}
+<section class="border-b-[3px] border-ink bg-alt py-16 md:py-24">
+  <div class="mx-auto grid max-w-[1400px] items-center gap-12 px-6 md:px-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <div>
+    <div class="mb-5 flex items-center gap-3">
+      <span class="inline-block h-3 w-3 bg-cassis"></span>
+      <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-ink2">For merchants</p>
+    </div>
+      <h2 class="m-0 max-w-[760px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Open a shop without a website</h2>
+      <p class="mt-6 max-w-[600px] text-base leading-[1.75] text-ink2">
+        With the <a class="font-semibold text-ink underline decoration-2 underline-offset-[3px] hover:text-cassis" href="https://cop.cassis.cash">Cassis Order Protocol (COP)</a>, customers scan a code, order and pay without leaving their wallet.
+      </p>
+      <ul class="mt-8 mb-0 list-none border-b-2 border-ink p-0">
+        <li class="border-t-2 border-ink py-4">
+          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Customers order inside their wallet</h3>
+          <p class="mt-1 mb-0 text-[0.9rem] leading-[1.65] text-ink2">Menus, carts, delivery details and fiat prices appear in the wallet&rsquo;s own interface. No account, no checkout page.</p>
+        </li>
+        <li class="border-t-2 border-ink py-4">
+          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">No website or server to expose</h3>
+          <p class="mt-1 mb-0 text-[0.9rem] leading-[1.65] text-ink2">Your shop&rsquo;s address is a public key in a QR code. It needs no domain name, and can run on a phone or a computer at home.</p>
+        </li>
+        <li class="border-t-2 border-ink py-4">
+          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Refunds and subscriptions included</h3>
+          <p class="mt-1 mb-0 text-[0.9rem] leading-[1.65] text-ink2">Customers can reopen an order to see its receipt or delivery status, and you can send refunds or cashback to the same wallet.</p>
+        </li>
+        <li class="border-t-2 border-ink py-4">
+          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Get paid while you&rsquo;re offline</h3>
+          <p class="mt-1 mb-0 text-[0.9rem] leading-[1.65] text-ink2">On most layers, payments can be locked to your key while your wallet is off. You claim them when you&rsquo;re back, and nobody holds your money in between.</p>
+        </li>
+        <li class="border-t-2 border-ink py-4">
+          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Accept every supported layer at once</h3>
+          <p class="mt-1 mb-0 text-[0.9rem] leading-[1.65] text-ink2">Customers pay from their layer and you receive on yours.</p>
+        </li>
+      </ul>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a class="inline-flex items-center justify-center border-[3px] border-ink px-6 py-3 font-space text-xs font-bold tracking-[0.08em] uppercase no-underline shadow-s transition-[transform,box-shadow] duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#2b2b2b] bg-ink text-white" href="https://demo-stores.cassis.cash/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="home-b-demo-stores">Try the demo stores</a>
+        <a class="inline-flex items-center justify-center border-[3px] border-ink px-6 py-3 font-space text-xs font-bold tracking-[0.08em] uppercase no-underline shadow-s transition-[transform,box-shadow] duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#2b2b2b] bg-card text-ink" href="{{ get_url(path='@/docs/cop.md') }}" data-goatcounter-click="home-b-cop">How COP works</a>
+      </div>
+    </div>
+    <div class="flex justify-center">
+      <img class="min-w-0 max-w-[320px] flex-1 self-start border-[3px] border-ink shadow-m" src="{{ get_url(path='quickstart/creme-order.webp') }}" alt="Ordering pizza inside the Crème wallet" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+{# ========================== UNDER THE HOOD ========================= #}
+<section class="border-b-[3px] border-ink bg-dark py-14 text-white">
+  <div class="mx-auto grid max-w-[1400px] gap-8 px-6 md:px-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <h2 class="m-0 font-outfit text-[clamp(1.7rem,3vw,2.4rem)] leading-[0.95] font-black tracking-[-0.03em] uppercase">An open protocol underneath</h2>
+    <div>
+      <p class="m-0 max-w-[680px] text-base leading-[1.75] text-white/70">
+        Independent routers connect the layers, and anyone with liquidity on two of them can run one. Every hop is locked to the same hash, so either the payment completes or the locks expire and refund. Any layer that supports hash time-locked contracts can join.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-x-8 gap-y-3 font-space text-sm font-bold">
+        <a class="text-white underline decoration-2 underline-offset-[4px] hover:text-amber" href="{{ get_url(path='@/docs/how-it-works.md') }}">How it works</a>
+        <a class="text-white underline decoration-2 underline-offset-[4px] hover:text-amber" href="{{ get_url(path='@/docs/wallets.md') }}">Add it to your wallet</a>
+      </div>
+    </div>
+  </div>
+</section>
