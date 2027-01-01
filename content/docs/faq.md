@@ -43,7 +43,7 @@ Lightning works great as one hop in Cassis, and will likely carry plenty of volu
 - Most Fedimints share the same Lightning gateway.
 - Running a Cashu mint today forces every mint operator to manage a Lightning node and channel liquidity.
 
-And some networks aren't connected to Lightning at all: Rootstock and Citrea wallets generally have no Lightning integration, and Arkade has had trouble with its own and remains with no easy way to pay or receive over Lightning at the time of writing.
+And some networks aren't connected to Lightning at all: Rootstock and Citrea wallets generally have no Lightning integration, and Arkade has had trouble with its own and still has no easy way to pay or receive over Lightning at the time of writing.
 
 Cassis replaces single-gateway bottlenecks with an open market of routers and doesn't force two non-Lightning layers to detour through Lightning when a direct router exists.
 
@@ -63,9 +63,9 @@ Boltz and Atomiq are single-operator swap services; Kaleidoswap is a DEX app whe
 
 ## Can Cashu mints benefit from Cassis if they're already Lightning gateways anyway?
 
-Cashu has recently merged support for on-chain deposits and withdrawals, so it's possible now to run a Cashu mint with no attached Lightning node. Mints ran this way can be much safer than those that expose Lightning payments, and are a great match for Cassis.
+Cashu has recently merged support for on-chain deposits and withdrawals, so it's now possible to run a Cashu mint with no attached Lightning node. Mints run this way can be much safer than those that expose Lightning payments, and are a great match for Cassis.
 
-But of course Cassis can operate in any other mint without the mint operator not even knowing, as long as the mint supports HTLCs.
+But of course Cassis can operate on any other mint without the mint operator even knowing, as long as the mint supports HTLCs.
 
 ## Is Cassis ready for mainnet money?
 
