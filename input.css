@@ -121,6 +121,10 @@ html[data-variant="b"] [data-only="a"] {
 
     ul, ol { padding-left: 1.4rem; }
 
+    ul { list-style: disc; }
+
+    ol { list-style: decimal; }
+
     li { margin: 0.35rem 0; }
 
     blockquote {

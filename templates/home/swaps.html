@@ -1,39 +1,89 @@
-{# ====================== SWAPS VS PAYMENTS ====================== #}
-<section class="border-b-[3px] border-ink bg-cream py-16 md:py-24">
-  <div class="mx-auto grid max-w-[1400px] items-center gap-12 px-6 md:px-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-    <div>
-    <div class="mb-5 flex items-center gap-3">
-      <span class="inline-block h-3 w-3 bg-cassis"></span>
-      <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-ink2">Payments, not swaps</p>
-    </div>
-      <h2 class="m-0 max-w-[760px] font-outfit text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Swaps are not a payment experience</h2>
-      <p class="mt-6 max-w-[600px] text-base leading-[1.75] text-ink2">
+{# ================ SWAPS VS PAYMENTS / LIGHTNING AS GLUE ================ #}
+<section class="border-b-[3px] border-ink bg-cream">
+  <div class="mx-auto grid max-w-[1400px] lg:grid-cols-2">
+    <div class="flex min-w-0 flex-col px-6 py-16 md:px-12 md:py-24">
+      <div class="mb-5 flex items-center gap-3">
+        <span class="inline-block h-3 w-3 bg-cassis"></span>
+        <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-ink2">Payments, not swaps</p>
+      </div>
+      <h2 class="m-0 font-outfit text-[clamp(2.1rem,3.7vw,3.2rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Swaps are not a payment experience</h2>
+      <p class="mt-6 mb-0 max-w-[600px] text-base leading-[1.75] text-ink2">
         To pay someone, you shouldn&rsquo;t have to know which wallet or network they use. Payment addresses should be universal.
       </p>
-      <p class="mt-5 max-w-[600px] text-base leading-[1.75] text-ink2">
+      <p class="mt-5 mb-0 max-w-[600px] text-base leading-[1.75] text-ink2">
         Atomic swap providers and markets assume you use both networks yourself, or that you know the payee&rsquo;s network and will go to another app to do the swap first.
       </p>
-      <p class="mt-5 max-w-[600px] text-base leading-[1.75] text-ink2">
-        With Cassis, your wallet can do all of that directly. It reads the payment request and finds a route, including through networks neither you nor your wallet has ever heard of.
+      <p class="mt-5 mb-0 max-w-[600px] text-base leading-[1.75] text-ink2">
+        <strong class="text-ink">Boltz, Atomiq and Kaleidoswap are places you go to exchange. Cassis is what a normal &ldquo;Pay&rdquo; button does when the other person is on a different network.</strong> Your wallet reads the payment request and finds a route, including through networks neither you nor your wallet has ever heard of.
       </p>
+      <div class="mt-auto grid gap-6 pt-10 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <article class="border-[3px] border-ink bg-alt p-4">
+          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">With a swap app</h3>
+          <ol class="mt-4 mb-0 flex list-none flex-col gap-2 p-0 text-[0.92rem] leading-[1.6] text-ink2">
+            <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-ink2">1</span><span>Ask which network they use</span></li>
+            <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-ink2">2</span><span>Find a swap app that supports both networks</span></li>
+            <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-ink2">3</span><span>Swap your sats</span></li>
+            <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-ink2">4</span><span>Pay from the other network</span></li>
+          </ol>
+        </article>
+        <article class="border-[3px] border-ink bg-alt p-4 shadow-m">
+          <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">With Cassis</h3>
+          <ol class="mt-4 mb-0 flex list-none flex-col gap-2 p-0 text-[0.92rem] leading-[1.6] text-ink">
+            <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-cassis">1</span><span>Scan the payment request</span></li>
+            <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-cassis">2</span><span>Confirm</span></li>
+          </ol>
+        </article>
+      </div>
     </div>
-    <div class="grid gap-6 sm:grid-cols-2">
-      <article class="border-[3px] border-ink bg-card p-6">
-        <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">With a swap app</h3>
-        <ol class="mt-5 mb-0 flex list-none flex-col gap-3 p-0 text-[0.92rem] leading-[1.6] text-ink2">
-        <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-ink2">1</span><span>Ask which network they use</span></li>
-        <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-ink2">2</span><span>Find a swap app that supports both networks</span></li>
-        <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-ink2">3</span><span>Swap your sats</span></li>
-        <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-ink2">4</span><span>Pay from the other network</span></li>
-        </ol>
-      </article>
-      <article class="border-[3px] border-ink bg-card p-6 shadow-m">
-        <h3 class="m-0 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">With Cassis</h3>
-        <ol class="mt-5 mb-0 flex list-none flex-col gap-3 p-0 text-[0.92rem] leading-[1.6] text-ink">
-        <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-cassis">1</span><span>Scan the payment request</span></li>
-        <li class="flex items-baseline gap-3"><span class="font-fira text-xs font-bold text-cassis">2</span><span>Confirm</span></li>
-        </ol>
-      </article>
+
+    <div class="flex min-w-0 flex-col border-t-[3px] border-ink px-6 py-16 md:px-12 md:py-24 lg:border-t-0 lg:border-l-[3px]">
+      <div class="mb-5 flex items-center gap-3">
+        <span class="inline-block h-3 w-3 bg-lightning"></span>
+        <p class="m-0 font-fira text-[0.7rem] font-bold tracking-[0.18em] uppercase text-ink2">Lightning+</p>
+      </div>
+      <h2 class="m-0 font-outfit text-[clamp(2.1rem,3.7vw,3.2rem)] leading-[0.95] font-black tracking-[-0.04em] uppercase">Like Lightning, but across every layer</h2>
+      <p class="mt-6 mb-0 max-w-[600px] text-base leading-[1.75] text-ink2">
+        Lightning showed that HTLCs can carry instant payments across many hops. Cassis takes the same idea and lets each hop be on a different network, Lightning included.
+      </p>
+      <p class="mt-5 mb-0 max-w-[600px] text-base leading-[1.75] text-ink2">
+        Payments can jump directly between layers, with no fixed swap gateway in the middle. Running a router is simpler too: accept Iroh connections and create HTLCs on the networks you choose, with no public server needed. <a href="{{ get_url(path='@/docs/faq.md') }}#why-not-just-use-lightning-as-the-bridge" class="font-semibold text-ink underline decoration-2 underline-offset-[3px] hover:text-cassis">Why not just bridge through Lightning?</a>
+      </p>
+      <div class="mt-auto grid grid-cols-2 gap-4 pt-10 sm:gap-6">
+        <article class="flex flex-col border-[3px] border-ink bg-alt p-4">
+          <h3 class="mt-0 mb-4 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Lightning as the glue</h3>
+          <svg class="mx-auto mt-auto block h-auto w-full max-w-[142px]" viewBox="0 0 156 156" role="img" aria-label="Eight layers, each connected only to Lightning in the center">
+            <path fill="none" stroke="var(--color-ink)" stroke-width="2" d="M78 78 L78 12 M78 78 L125 31 M78 78 L144 78 M78 78 L125 125 M78 78 L78 144 M78 78 L31 125 M78 78 L12 78 M78 78 L31 31" />
+            <g stroke="var(--color-ink)" stroke-width="3">
+              <rect x="70" y="4" width="16" height="16" fill="var(--color-arkade)" />
+              <rect x="117" y="23" width="16" height="16" fill="var(--color-liquid)" />
+              <rect x="136" y="70" width="16" height="16" fill="var(--color-fedimint)" />
+              <rect x="117" y="117" width="16" height="16" fill="var(--color-rootstock)" />
+              <rect x="70" y="136" width="16" height="16" fill="var(--color-bark)" />
+              <rect x="23" y="117" width="16" height="16" fill="var(--color-cashu)" />
+              <rect x="4" y="70" width="16" height="16" fill="var(--color-citrea)" />
+              <rect x="23" y="23" width="16" height="16" fill="var(--color-spark)" />
+              <rect x="64" y="64" width="28" height="28" fill="var(--color-lightning)" />
+            </g>
+          </svg>
+        </article>
+        <article class="flex flex-col border-[3px] border-ink bg-alt p-4 shadow-m">
+          <h3 class="mt-0 mb-4 font-space text-[0.95rem] font-extrabold tracking-[0.04em] uppercase">Cassis as the mesh</h3>
+          <svg class="mx-auto mt-auto block h-auto w-full max-w-[142px]" viewBox="0 0 156 156" role="img" aria-label="The same layers and Lightning, connected directly to each other">
+            <path fill="none" stroke="var(--color-ink)" stroke-width="2" d="M78 78 L78 12 M78 78 L125 31 M78 78 L144 78 M78 78 L125 125 M78 78 L78 144 M78 78 L31 125 M78 78 L12 78 M78 78 L31 31 M78 12 L125 31 L144 78 L125 125 L78 144 L31 125 L12 78 L31 31 Z M78 12 L144 78 L78 144 L12 78 Z M125 31 L125 125 L31 125 L31 31 Z" />
+            <g stroke="var(--color-ink)" stroke-width="3">
+              <rect x="70" y="4" width="16" height="16" fill="var(--color-arkade)" />
+              <rect x="117" y="23" width="16" height="16" fill="var(--color-liquid)" />
+              <rect x="136" y="70" width="16" height="16" fill="var(--color-fedimint)" />
+              <rect x="117" y="117" width="16" height="16" fill="var(--color-rootstock)" />
+              <rect x="70" y="136" width="16" height="16" fill="var(--color-bark)" />
+              <rect x="23" y="117" width="16" height="16" fill="var(--color-cashu)" />
+              <rect x="4" y="70" width="16" height="16" fill="var(--color-citrea)" />
+              <rect x="23" y="23" width="16" height="16" fill="var(--color-spark)" />
+              <rect x="70" y="70" width="16" height="16" fill="var(--color-lightning)" />
+            </g>
+          </svg>
+        </article>
+      </div>
     </div>
   </div>
 </section>
