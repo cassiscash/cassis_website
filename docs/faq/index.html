@@ -16,6 +16,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cassis.cash/site.css" />
+    
+    <script data-goatcounter="https://andunie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <a href="#main-content" class="fixed top-4 left-4 z-[100] -translate-y-[200%] border-[3px] border-ink bg-card px-5 py-3 font-bold no-underline shadow-s focus:translate-y-0">Skip to main content</a>
@@ -32,8 +34,8 @@
           <li><a class="font-space text-[0.82rem] font-semibold tracking-[0.1em] uppercase no-underline text-ink2 hover:text-ink hover:underline" href="https://cassis.cash/docs/">Docs</a></li>
         </ul>
         <div class="hidden gap-3.5 md:flex">
-          <a class="inline-flex items-center justify-center gap-2.5 border-[3px] border-ink bg-card px-5 py-2.5 font-space text-xs font-bold tracking-[0.08em] uppercase text-ink no-underline shadow-s transition-[transform,box-shadow] duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#2b2b2b]" href="https://t.me/cassis_btc" target="_blank" rel="noopener noreferrer">Community</a>
-          <a class="inline-flex items-center justify-center gap-2.5 border-[3px] border-ink bg-ink px-5 py-2.5 font-space text-xs font-bold tracking-[0.08em] uppercase text-white no-underline shadow-s transition-[transform,box-shadow] duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#2b2b2b]" href="https://github.com/cassiscash/cassis" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="inline-flex items-center justify-center gap-2.5 border-[3px] border-ink bg-card px-5 py-2.5 font-space text-xs font-bold tracking-[0.08em] uppercase text-ink no-underline shadow-s transition-[transform,box-shadow] duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#2b2b2b]" data-goatcounter-click="click-telegram" href="https://t.me/cassis_btc" target="_blank" rel="noopener noreferrer">Community</a>
+          <a class="inline-flex items-center justify-center gap-2.5 border-[3px] border-ink bg-ink px-5 py-2.5 font-space text-xs font-bold tracking-[0.08em] uppercase text-white no-underline shadow-s transition-[transform,box-shadow] duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#2b2b2b]" data-goatcounter-click="click-github" href="https://github.com/cassiscash/cassis" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
         <div class="relative flex items-center md:hidden">
           <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation" class="peer sr-only" />
@@ -46,8 +48,8 @@
             <a class="border-b-2 border-ink px-6 py-4 font-space text-sm font-bold tracking-[0.1em] uppercase no-underline text-ink" href="https://cassis.cash/docs/how-it-works/">How it works</a>
             <a class="border-b-2 border-ink px-6 py-4 font-space text-sm font-bold tracking-[0.1em] uppercase no-underline text-ink" href="https://cassis.cash/docs/layers/">Layers</a>
             <a class="border-b-2 border-ink px-6 py-4 font-space text-sm font-bold tracking-[0.1em] uppercase no-underline text-ink" href="https://cassis.cash/docs/">Docs</a>
-            <a class="border-b-2 border-ink px-6 py-4 font-space text-sm font-bold tracking-[0.1em] uppercase no-underline text-ink" href="https://t.me/cassis_btc" target="_blank" rel="noopener noreferrer">Community</a>
-            <a class="px-6 py-4 font-space text-sm font-bold tracking-[0.1em] uppercase no-underline text-ink" href="https://github.com/cassiscash/cassis" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="border-b-2 border-ink px-6 py-4 font-space text-sm font-bold tracking-[0.1em] uppercase no-underline text-ink" data-goatcounter-click="click-telegram" href="https://t.me/cassis_btc" target="_blank" rel="noopener noreferrer">Community</a>
+            <a class="px-6 py-4 font-space text-sm font-bold tracking-[0.1em] uppercase no-underline text-ink" data-goatcounter-click="click-github" href="https://github.com/cassiscash/cassis" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </nav>
@@ -212,14 +214,32 @@
 <p>No. Single-layer wallets keep their existing keys and SDK and embed Cassis purely for routing and orders.</p>
 <h2 id="can-merchants-receive-while-offline">Can merchants receive while offline?</h2>
 <p>Yes, on layers with async HTLCs (Cashu, Arkade, Fedimint, Rootstock, Liquid, Citrea, Bark, and Bitcoin). A gateway accepts incoming routes noncustodially while your wallet stays offline. See <a href="https://cassis.cash/docs/offline-payments/">offline payments</a>.</p>
+<h2 id="isn-t-this-perilous-for-routers">Isn't this perilous for routers?</h2>
+<p>Can someone make routers lock HTLCs and then vanish?</p>
+<p>They can try, but routers have a few defenses:</p>
+<ul>
+<li><strong>Upfront fees per HTLC:</strong> routers can charge for <a href="https://cassis.cash/docs/fees/#upfront-fees">creating and refunding an HTLC</a>, even if the payment fails. By default this only covers the network's own cost, which is zero or about a sat on many layers.</li>
+<li><strong>Upfront fees for locked time:</strong> routers can also charge for how long their funds stay locked. This is zero by default, but might become important in the future.</li>
+<li><strong>Asking first:</strong> the payer asks every router before locking anything, and any router can refuse.</li>
+<li><strong>Stable identities:</strong> each payer has a permanent key with each router, so more sophisticated routers could learn to filter out bad actors.</li>
+</ul>
 <h2 id="why-not-just-use-lightning-as-the-bridge">Why not just use Lightning as the bridge?</h2>
 <p>Lightning works great as one hop in Cassis, and will likely carry plenty of volume. In practice, though, "bridging via Lightning" today usually means hardcoding a single swap provider (like Boltz) or relying on a mandatory operator gateway:</p>
 <ul>
 <li>Bark and Spark route Lightning through fixed operator gateways.</li>
-<li>Most Fedimints share the same handful of Lightning gateways.</li>
+<li>Most Fedimints share the same Lightning gateway.</li>
 <li>Running a Cashu mint today forces every mint operator to manage a Lightning node and channel liquidity.</li>
 </ul>
+<p>And some networks aren't connected to Lightning at all: Rootstock and Citrea wallets generally have no Lightning integration, and Arkade has had trouble with its own and still has no easy way to pay or receive over Lightning at the time of writing.</p>
 <p>Cassis replaces single-gateway bottlenecks with an open market of routers and doesn't force two non-Lightning layers to detour through Lightning when a direct router exists.</p>
+<p>It borrows HTLCs and multi-hop routing from Lightning, but generalizes them to any network and improves on some weak spots:</p>
+<ul>
+<li><strong>Fewer failed payments:</strong> payers check with every router before locking anything.</li>
+<li><strong>Fewer liquidity concerns:</strong> on most layers a router just has a balance, not funds split across channels.</li>
+<li><strong>Simpler routes:</strong> most networks are flat, so a router is only needed to cross from one to another.</li>
+<li><strong>Easier to run a router:</strong> it just accepts <a rel="external" href="https://iroh.computer">Iroh</a> connections and creates HTLCs, with no public server needed.</li>
+<li><strong>Offline receiving:</strong> most layers let you <a href="https://cassis.cash/docs/offline-payments/">get paid while your wallet is offline</a>.</li>
+</ul>
 <h2 id="how-is-cassis-different-from-boltz-atomiq-or-kaleidoswap">How is Cassis different from Boltz, Atomiq, or Kaleidoswap?</h2>
 <figure class="doc-video">
   <div class="doc-video-bar" aria-hidden="true"><i style="background: #ff5f56"></i><i style="background: #ffbd2e"></i><i style="background: #27c93f"></i><span>One provider, or many?</span></div>
@@ -228,7 +248,10 @@
   </video>
 </figure>
 <p>Boltz and Atomiq are single-operator swap services; Kaleidoswap is a DEX app where users go to trade assets. Cassis is an open <strong>payment routing protocol</strong> embedded inside regular wallets: paying someone on another layer looks just like paying someone on your own.</p>
-<h2 id="is-it-ready-for-mainnet-money">Is it ready for mainnet money?</h2>
+<h2 id="can-cashu-mints-benefit-from-cassis-if-they-re-already-lightning-gateways-anyway">Can Cashu mints benefit from Cassis if they're already Lightning gateways anyway?</h2>
+<p>Cashu has recently merged support for on-chain deposits and withdrawals, so it's now possible to run a Cashu mint with no attached Lightning node. Mints run this way can be much safer than those that expose Lightning payments, and are a great match for Cassis.</p>
+<p>But of course Cassis can operate on any other mint without the mint operator even knowing, as long as the mint supports HTLCs.</p>
+<h2 id="is-cassis-ready-for-mainnet-money">Is Cassis ready for mainnet money?</h2>
 <p>Cassis is experimental software under active development. The core protocol is small, but the codebase is young, so only risk sats you're fine losing. Start on testnet via the <a href="https://cassis.cash/docs/quickstart/">quickstart</a>.</p>
 <h2 id="what-happens-if-a-payment-gets-stuck">What happens if a payment gets stuck?</h2>
 <p>Nobody can take your funds without the payee's preimage, so failed routes always refund after timeout. Depending on hop count and layers, that lock can last anywhere from minutes to several hours (see <a href="https://cassis.cash/docs/how-it-works/#timeouts">timeouts</a>). Run <code>cassis-wallet sync</code> once expired to sweep refunds. Refusals during <code>PREPARE</code> lock nothing, cost nothing, and automatically fall over to the next route; failures <em>after</em> hops lock cost only small <a href="https://cassis.cash/docs/fees/">upfront fees</a>.</p>
@@ -271,7 +294,7 @@
               <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://cassis.cash/docs/how-it-works/">How it works</a></li>
               <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://cassis.cash/docs/layers/">Supported layers</a></li>
               <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://cassis.cash/docs/offline-payments/">Offline payments</a></li>
-              <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://cassis.cash/docs/cop/">Order Protocol (COP)</a></li>
+              <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://cop.cassis.cash">Cassis Order Protocol</a></li>
               <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://cassis.cash/docs/privacy/">Privacy</a></li>
             </ul>
             <ul class="m-0 list-none p-0">
@@ -282,8 +305,8 @@
             </ul>
             <ul class="m-0 list-none p-0">
               <li class="mb-3 font-space text-[0.68rem] font-extrabold tracking-[0.18em] uppercase text-[#e0e0e0]">Community</li>
-              <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://t.me/cassis_btc" target="_blank" rel="noopener noreferrer">Telegram</a></li>
-              <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://github.com/cassiscash/cassis" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" data-goatcounter-click="click-telegram" href="https://t.me/cassis_btc" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+              <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" data-goatcounter-click="click-github" href="https://github.com/cassiscash/cassis" target="_blank" rel="noopener noreferrer">GitHub</a></li>
               <li><a class="mb-2 block text-sm text-white/60 no-underline hover:text-white" href="https://github.com/cassiscash/cassis/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
             </ul>
           </nav>
